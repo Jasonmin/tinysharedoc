@@ -45,7 +45,7 @@ node scripts/dev-server.js
 ## pip 安装
 
 ```bash
-pip install tinyshare --extra-index-url https://tinysharedoc.pages.dev/simple/ -U
+pip install tinyshare --extra-index-url https://tinydoc.pages.dev/simple/ -U
 ```
 
 发布新 wheel：放入 `packages/tinyshare/`，执行 `node scripts/sync-pip-simple.js`，再部署。
@@ -55,7 +55,7 @@ pip install tinyshare --extra-index-url https://tinysharedoc.pages.dev/simple/ -
 静态根目录为本仓库；`functions/` 提供 `/api/*` 反代至 `TTQUERY_ORIGIN`（默认 `http://ts.mintree.site:9091`）。
 
 ```bash
-npx wrangler pages deploy . --project-name=tinysharedoc
+npx wrangler pages deploy . --project-name=tinysharedoc  # 或发布到已存在的 tinydoc 项目
 ```
 
 或通过 Git 连接 Pages 后 push 自动部署。
