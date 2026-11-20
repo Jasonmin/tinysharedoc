@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>tinyshare 数据接口服务</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="站点侧栏">
+      <div class="sidebar-brand">
+        <h1 class="logo">tinyshare 数据接口服务</h1>
+      </div>
+
+      <section class="sidebar-tools" aria-label="授权码">
+        <label class="token-label" for="sidebar-token">授权码</label>
+        <div class="token-input-row">
+          <input type="password" id="sidebar-token" class="token-input" placeholder="填入授权码" autocomplete="off">
+          <button type="button" class="token-toggle-btn" id="sidebar-token-toggle" title="显示/隐藏">显示</button>
+        </div>
+      </section>
+
+      <div class="sidebar-search">
+        <input type="search" id="nav-search" class="nav-search" placeholder="搜索接口…" autocomplete="off" aria-label="搜索接口">
+      </div>
+
+      <nav class="sidebar-menu" id="sidebar-nav" aria-label="文档目录">
+        <ul class="nav-list" id="nav-list"></ul>
+      </nav>
+    </aside>
+    <div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整侧栏宽度" tabindex="0"></div>
+
+    <div class="main-column">
+      <header class="mobile-topbar">
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="sidebar">
+          <span class="mobile-nav-toggle-icon" aria-hidden="true"></span>
+          <span class="mobile-nav-toggle-label">打开导航</span>
+        </button>
+        <div class="mobile-topbar-text">
+          <span class="mobile-topbar-title" id="mobile-topbar-title">tinyshare 数据接口服务</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <article class="api-detail" id="api-detail">
+          <div class="welcome" id="welcome">
+            <h2>欢迎使用 tinyshare 数据接口服务</h2>
+            <p>
+              本服务提供数据接口能力，分两条线：<strong>积分接口</strong>（按档位授权）与 <strong>独立权限</strong>（按接口逐个授权）。
+              HTTP 使用 <code>POST /api</code> 或 <code>POST /api/{接口名}</code>，基址 <strong>http://ts.mintree.site:9091</strong>；也可用 <strong>tinyshare Python SDK</strong>（详见「Python 调用」「HTTP 调用」）。
+            </p>
+            <p>
+              初次使用请先看 <a href="#quick-start" class="welcome-quick-link">快速开始</a>
+              <a href="#python-api" class="welcome-quick-link">Python 调用</a>
+              与 <a href="#http-api" class="welcome-quick-link">HTTP 调用</a>。
+              已拿到授权码的，在左侧填入后，打开菜单里的「有效期与权限查询」查看到期时间与可调用的接口。
+            </p>
+            <div class="welcome-catalog" id="welcome-catalog" aria-label="接口目录"></div>
+          </div>
+          <div class="api-content hidden" id="api-content"></div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script src="api-config.js"></script>
+  <script src="doc-data/quick-start.js"></script>
+  <script src="doc-data/http-api.js"></script>
+  <script src="doc-data/rate-limit.js"></script>
+  <script src="doc-data/python-api.js"></script>
+  <script src="doc-data/mcp.js"></script>
+  <script src="doc-data/credit-playground.js"></script>
+  <script src="doc-data/mini-playground.js"></script>
+  <script src="doc-data/overview.js"></script>
+  <script src="doc-data/apis.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
