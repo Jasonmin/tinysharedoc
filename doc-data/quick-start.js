@@ -102,9 +102,9 @@ print(df)`,
 }`,
       paragraphs2: [
         '<code>code</code> 为 0 表示成功；其余为错误码，具体原因见 <code>msg</code>。分页时看 <code>has_more</code>。',
-        '调用过密返回 429，频次规则见「调用频次与限流」。',
+        '调用过密返回 429，频次规则见「调用频次限制」。',
       ],
-      link: { id: 'rate-limit', text: '调用频次与限流' },
+      link: { id: 'rate-limit', text: '调用频次限制' },
     },
   ],
 });

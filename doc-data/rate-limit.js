@@ -1,17 +1,17 @@
 /**
- * 调用频次与限流（手工维护）
+ * 调用频次限制（手工维护）
  */
 API_CONFIG.push({
   id: 'rate-limit',
-  title: '调用频次与限流',
-  description: '分钟级限流规则、429 错误含义，以及积分与独立权限是否共用合计额度。',
+  title: '调用频次限制',
+  description: '分钟级调用频次限制、429 错误含义，以及积分与独立权限是否共用合计额度。',
   guideOnly: true,
   sections: [
     {
-      title: '1. 两套分钟限流同时生效',
+      title: '1. 两套分钟频次限制同时生效',
       paragraphs: [
-        '每次请求都会先校验授权，再检查<strong>单接口</strong>与（仅积分线）<strong>合计</strong>两套分钟限流。超限返回 HTTP <strong>429</strong>，JSON 里 <code>code</code> 非 0，<code>msg</code> 会写明触发了哪条规则及<strong>频次要求</strong>（具体次数以下方表格为准）。',
-        '限流按授权码计数；配置了 Redis 时多实例共享计数，否则在单查询节点进程内计数（发布瞬间计数会清零）。',
+        '每次请求都会先校验授权，再检查<strong>单接口</strong>与（仅积分线）<strong>合计</strong>两套分钟频次限制。超出限制返回 HTTP <strong>429</strong>，JSON 里 <code>code</code> 非 0，<code>msg</code> 会写明触发了哪条规则及<strong>频次要求</strong>（具体次数以下方表格为准）。',
+        '频次按授权码计数；配置了 Redis 时多实例共享计数，否则在单查询节点进程内计数（发布瞬间计数会清零）。',
       ],
     },
     {
@@ -41,8 +41,8 @@ API_CONFIG.push({
         ],
       },
       paragraphs2: [
-        '独立权限只受<strong>本接口</strong>分钟限额约束，<strong>不占用</strong>积分线的 200/240 合计桶。可同时高频调用 <code>rt_k</code> 与低频调用积分接口，互不影响合计统计。',
-        '独立权限另有<strong>每日次数</strong>上限（后台按接口配置），用尽返回 403，与 429 分钟限流不同。',
+        '独立权限只受<strong>本接口</strong>分钟频次约束，<strong>不占用</strong>积分线的 200/240 合计桶。可同时高频调用 <code>rt_k</code> 与低频调用积分接口，互不影响合计统计。',
+        '独立权限另有<strong>每日次数</strong>上限（后台按接口配置），用尽返回 403，与 429 分钟频次限制不同。',
       ],
     },
     {
