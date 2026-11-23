@@ -63,7 +63,7 @@ curl -s -X POST "${'${PUBLIC_BASE}'}/api" \\
         headers: ['HTTP', 'code', '含义与处理'],
         rows: [
           ['400', '0 以外的业务码', '参数不合法或接口名不正确'],
-          ['401', '0 以外的业务码', '授权码无效 / 已停用 / 已过期 / 不适用于这条产品线'],
+          ['401', '0 以外的业务码', '授权码无效 / 已停用 / 不适用于这条产品线；数据类接口在 Key <strong>已过期</strong>或积分<strong>全局日额度</strong>用尽时亦返回 401（<code>user</code> / <code>day_call</code> 除外，见下）'],
           ['403', '0 以外的业务码', '该接口未授权给这个 Key，或今日额度已用完，或该接口权限已过期'],
           ['429', '0 以外的业务码', '超出分钟调用频次限制；<code>msg</code> 含频次要求（见「调用频次限制」）'],
           ['500', '0 以外的业务码', '服务暂时不可用，请稍后重试'],
@@ -79,6 +79,7 @@ curl -s -X POST "${'${PUBLIC_BASE}'}/api" \\
       title: '4. 查可用接口与有效期',
       paragraphs: [
         '不确定自己有哪些权限时，先查一下：',
+        'Key <strong>已过期</strong>或当日总次数用尽后，仍可调用 <code>user</code>（及 <code>day_call</code>）查看 Key 与各独立权限的有效期与状态；其它数据接口仍按 401/403 拒绝。',
       ],
       codeHttp: `curl -s -X POST "${'${PUBLIC_BASE}'}/api" \\
   -H 'Content-Type: application/json' \\
