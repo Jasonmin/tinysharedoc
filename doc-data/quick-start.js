@@ -28,7 +28,7 @@ API_CONFIG.push({
       paragraphs: [
         '使用下面的命令安装或升级 Python SDK。',
       ],
-      codePy: `pip install tinyshare --extra-index-url https://tinydoc.pages.dev/simple/ -U`,
+      codePy: `pip install tinyshare --extra-index-url https://tinysharedoc.pages.dev/simple/ -U`,
     },
     {
       title: '3. 用 tinyshare SDK 调用',

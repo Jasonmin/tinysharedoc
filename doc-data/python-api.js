@@ -12,7 +12,7 @@ API_CONFIG.push({
       paragraphs: [
         'Python 3.8+。安装后只需配置授权码，<strong>无需</strong>再设置服务器地址（SDK 默认对接文档站所列公网网关）。',
       ],
-      codePy: `pip install tinyshare --extra-index-url https://tinydoc.pages.dev/simple/ -U
+      codePy: `pip install tinyshare --extra-index-url https://tinysharedoc.pages.dev/simple/ -U
 
 import tinyshare as ts
 
