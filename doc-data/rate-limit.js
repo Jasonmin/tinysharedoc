@@ -11,7 +11,6 @@ API_CONFIG.push({
       title: '1. 两套分钟频次限制同时生效',
       paragraphs: [
         '每次请求都会先校验授权，再检查<strong>单接口</strong>与（仅积分线）<strong>合计</strong>两套分钟频次限制。超出限制返回 HTTP <strong>429</strong>，JSON 里 <code>code</code> 非 0，<code>msg</code> 会写明触发了哪条规则及<strong>频次要求</strong>（具体次数以下方表格为准）。',
-        '频次按授权码计数；配置了 Redis 时多实例共享计数，否则在单查询节点进程内计数（发布瞬间计数会清零）。',
       ],
     },
     {
