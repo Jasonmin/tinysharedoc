@@ -27,6 +27,7 @@ API_CONFIG.push({
       title: '2. 安装 SDK',
       paragraphs: [
         '使用下面的命令安装或升级 Python SDK。',
+        '添加微信 <strong>Aimuen2</strong> 获取授权码（首页与左侧有醒目入口，可一键复制）。',
       ],
       codePy: `pip install tinyshare --extra-index-url https://tinysharedoc.pages.dev/simple/ -U`,
     },

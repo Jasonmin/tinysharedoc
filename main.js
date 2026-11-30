@@ -1711,8 +1711,46 @@
     });
   }
 
+  function copyWeChatId(triggerBtn) {
+    const root = triggerBtn?.closest?.('.wechat-contact');
+    const idEl = root?.querySelector('.wechat-contact-id');
+    const fromMobile = triggerBtn?.classList?.contains('mobile-wechat-btn');
+    const mobileId = triggerBtn?.querySelector?.('.mobile-wechat-btn-id');
+    const text = (
+      idEl?.textContent ||
+      (fromMobile ? mobileId?.textContent : '') ||
+      'Aimuen2'
+    ).trim();
+    if (!text || !navigator.clipboard?.writeText) return;
+    navigator.clipboard.writeText(text).then(() => {
+      if (triggerBtn.classList.contains('wechat-contact-copy')) {
+        const orig = triggerBtn.textContent;
+        triggerBtn.textContent = '已复制';
+        triggerBtn.classList.add('copied');
+        setTimeout(() => {
+          triggerBtn.textContent = orig;
+          triggerBtn.classList.remove('copied');
+        }, 1500);
+      } else if (triggerBtn.classList.contains('mobile-wechat-btn')) {
+        triggerBtn.classList.add('copied');
+        setTimeout(() => triggerBtn.classList.remove('copied'), 1500);
+      }
+    });
+  }
+
+  function bindWeChatContact() {
+    document.querySelectorAll('.wechat-contact-copy').forEach(btn => {
+      btn.addEventListener('click', () => copyWeChatId(btn));
+    });
+    const mobileWechatBtn = document.getElementById('mobile-wechat-btn');
+    if (mobileWechatBtn) {
+      mobileWechatBtn.addEventListener('click', () => copyWeChatId(mobileWechatBtn));
+    }
+  }
+
   function init() {
     initSidebarResize();
+    bindWeChatContact();
 
     // Token 记忆
     const tokenInput = document.getElementById('sidebar-token');

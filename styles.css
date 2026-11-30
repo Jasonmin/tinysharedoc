@@ -11,6 +11,9 @@
   --text-3: #94a3b8;
   --accent: #2563eb;
   --accent-soft: #eff6ff;
+  --wechat: #07c160;
+  --wechat-bg: #ecfdf3;
+  --wechat-border: #86efac;
   --ok: #059669;
   --ok-soft: #ecfdf5;
   --warn: #b45309;
@@ -327,6 +330,88 @@ a.nav-link-title {
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
+}
+
+.wechat-contact {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--wechat-bg);
+  border: 1px solid var(--wechat-border);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--wechat);
+}
+
+.wechat-contact--featured {
+  margin: 20px 0 8px;
+  padding: 18px 20px;
+}
+
+.wechat-contact-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #047857;
+}
+
+.wechat-contact--featured .wechat-contact-label {
+  font-size: 0.9rem;
+}
+
+.wechat-contact-hint {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.wechat-contact--featured .wechat-contact-hint {
+  font-size: 0.88rem;
+}
+
+.wechat-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.wechat-contact-id {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.wechat-contact--featured .wechat-contact-id {
+  font-size: 1.35rem;
+}
+
+.wechat-contact-copy {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--wechat);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter 0.15s ease;
+}
+
+.wechat-contact-copy:hover {
+  filter: brightness(0.95);
+}
+
+.wechat-contact-copy.copied {
+  background: #047857;
+}
+
+.mobile-wechat-btn {
+  display: none;
 }
 
 .sidebar-resizer {
@@ -1068,6 +1153,38 @@ body.sidebar-resize-active .sidebar-resizer::after {
   .mobile-nav-toggle-icon::after { top: 4px; }
 
   .mobile-topbar-title { font-size: 14px; font-weight: 600; }
+
+  .mobile-wechat-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    padding: 4px 8px;
+    font: inherit;
+    border: 1px solid var(--wechat-border);
+    border-radius: 8px;
+    background: var(--wechat-bg);
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .mobile-wechat-btn-label {
+    font-size: 10px;
+    color: #047857;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .mobile-wechat-btn-id {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .mobile-wechat-btn.copied {
+    outline: 2px solid var(--wechat);
+  }
 
   .content { padding: 20px 16px 60px; }
 

@@ -21,6 +21,14 @@
           <input type="password" id="sidebar-token" class="token-input" placeholder="填入授权码" autocomplete="off">
           <button type="button" class="token-toggle-btn" id="sidebar-token-toggle" title="显示/隐藏">显示</button>
         </div>
+        <div class="wechat-contact" role="note" aria-label="联系微信">
+          <p class="wechat-contact-label">联系微信</p>
+          <div class="wechat-contact-row">
+            <span class="wechat-contact-id">Aimuen2</span>
+            <button type="button" class="wechat-contact-copy" aria-label="复制微信号">复制</button>
+          </div>
+          <p class="wechat-contact-hint">获取授权码、购买与咨询</p>
+        </div>
       </section>
 
       <div class="sidebar-search">
@@ -42,6 +50,10 @@
         <div class="mobile-topbar-text">
           <span class="mobile-topbar-title" id="mobile-topbar-title">tinyshare 数据接口服务</span>
         </div>
+        <button type="button" class="mobile-wechat-btn" id="mobile-wechat-btn" aria-label="复制微信号 Aimuen2">
+          <span class="mobile-wechat-btn-label">微信</span>
+          <span class="mobile-wechat-btn-id">Aimuen2</span>
+        </button>
       </header>
 
       <main class="content">
@@ -58,6 +70,14 @@
               与 <a href="#http-api" class="welcome-quick-link">HTTP 调用</a>。
               已拿到授权码的，在左侧填入后，打开菜单里的「有效期与权限查询」查看到期时间与可调用的接口。
             </p>
+            <div class="wechat-contact wechat-contact--featured" role="note" aria-label="联系微信">
+              <p class="wechat-contact-label">联系微信 · 获取授权码</p>
+              <div class="wechat-contact-row">
+                <span class="wechat-contact-id">Aimuen2</span>
+                <button type="button" class="wechat-contact-copy" aria-label="复制微信号">复制微信号</button>
+              </div>
+              <p class="wechat-contact-hint">添加微信咨询购买与技术支持，授权码也可通过微信获取。</p>
+            </div>
             <div class="welcome-catalog" id="welcome-catalog" aria-label="接口目录"></div>
           </div>
           <div class="api-content hidden" id="api-content"></div>
