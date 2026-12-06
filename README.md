@@ -21,17 +21,28 @@ tinysharedoc/
 ├── packages/tinyshare/     # tinyshare wheel / sdist
 ├── simple/tinyshare/       # pip PEP 503 索引
 ├── tinyshare/index.html    # 安装跳转
+├── scripts/
+│   ├── export-api-links-dir.js   # 导出 api-links/（独立权限文档 URL）
+│   ├── export-api-links.js
+│   └── lib/doc-export-shared.js
 └── doc-data/               # 指南 + 生成的接口页
 ```
 
 ## 重新生成接口数据
 
 ```bash
-# 本目录
+# 本目录（从服务仓 gen-doc 生成后同步到本仓库，示例为 tinyshare SDK）
 node scripts/gen-doc.js
+```
 
-# 或手动指定（在服务仓 scripts/gen-doc.js）
-DOC_OUT=/path/to/tinysharedoc DOC_PY_SDK=tinyshare node scripts/gen-doc.js
+## 导出独立权限文档链接
+
+生成物默认写入 `api-links.txt` 与 `api-links/`（已在 `.gitignore`，本地按需生成）：
+
+```bash
+node scripts/export-api-links-dir.js              # 每接口一个文件 → api-links/<id>.txt
+node scripts/export-api-links.js                  # 汇总 → api-links.txt
+node scripts/export-api-links-dir.js --base-url https://你的文档域名
 ```
 
 ## 本地预览

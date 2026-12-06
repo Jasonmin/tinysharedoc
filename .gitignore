@@ -1,3 +1,5 @@
 .DS_Store
 *.log
 node_modules/
+api-links/
+api-links.txt

@@ -9,6 +9,7 @@
   'use strict';
 
   const TOKEN_STORAGE_KEY = 'tinyshare_doc_token';
+  const DEVICE_ID_STORAGE_KEY = 'tinyshare_doc_device_id';
   const PLAYGROUND_STORAGE_PREFIX = 'tinyshare_doc_playground_';
   const SIDEBAR_W_KEY = 'tinyshare_doc_sidebar_w';
   const SIDEBAR_W_MIN = 220;
@@ -89,6 +90,71 @@
 
   function setToken(v) {
     try { localStorage.setItem(TOKEN_STORAGE_KEY, v || ''); } catch (e) { /* ignore */ }
+  }
+
+  function randomDeviceId() {
+    const a = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+    return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function getDeviceId() {
+    try {
+      let id = (localStorage.getItem(DEVICE_ID_STORAGE_KEY) || '').trim();
+      if (!/^[a-zA-Z0-9_-]{8,64}$/.test(id)) {
+        id = randomDeviceId();
+        localStorage.setItem(DEVICE_ID_STORAGE_KEY, id);
+      }
+      return id;
+    } catch (e) {
+      return randomDeviceId();
+    }
+  }
+
+  function docTrialClaimUrl() {
+    if (shouldUseApiProxy()) return '/api/doc-trial';
+    const base = publicQueryBase() || trialBase();
+    if (base) return `${base}/api/doc-trial`;
+    return '/api/doc-trial';
+  }
+
+  async function claimDocTrial() {
+    const btn = document.getElementById('doc-trial-claim');
+    const hint = document.getElementById('doc-trial-hint');
+    const showHint = (text, cls) => {
+      if (!hint) return;
+      hint.hidden = !text;
+      hint.textContent = text || '';
+      hint.className = 'doc-trial-hint' + (cls ? ` ${cls}` : '');
+    };
+    if (btn) btn.disabled = true;
+    showHint('正在领取…', '');
+    try {
+      const res = await fetch(docTrialClaimUrl(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ device_id: getDeviceId() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      let msg = sanitizeUserFacingText(data.msg || data.message || data.error || '');
+      if (!res.ok || !data.ok || !data.auth_code) {
+        if (res.status === 403 && !msg) {
+          msg = '您已经领取过试用码';
+        }
+        showHint(msg || `领取失败（${res.status}）`, 'is-error');
+        return;
+      }
+      try { localStorage.setItem('tinyshare_doc_trial_claimed', String(Date.now())); } catch (e) { /* ignore */ }
+      const tokenInput = document.getElementById('sidebar-token');
+      setToken(data.auth_code);
+      if (tokenInput) tokenInput.value = data.auth_code;
+      showHint(data.msg || '试用码已写入左侧授权码', 'is-ok');
+    } catch (e) {
+      showHint('网络错误，请稍后重试', 'is-error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   /* ------------------------------------------------------------ 导航渲染 */
@@ -1760,6 +1826,9 @@
       const id = normalizeRouteId((location.hash || '').replace(/^#/, ''));
       if (id && apiById(id)) showApi(id);
     });
+
+    const trialBtn = document.getElementById('doc-trial-claim');
+    if (trialBtn) trialBtn.addEventListener('click', () => { claimDocTrial(); });
 
     const toggleBtn = document.getElementById('sidebar-token-toggle');
     toggleBtn.addEventListener('click', () => {

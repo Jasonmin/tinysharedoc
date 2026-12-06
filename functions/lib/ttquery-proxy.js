@@ -57,15 +57,32 @@ export async function proxyRequest(request, env) {
   }
 }
 
+function clientIpHeaders(clientRequest) {
+  const headers = {};
+  if (!clientRequest || !clientRequest.headers) return headers;
+  const cf = clientRequest.headers.get('CF-Connecting-IP');
+  const xff = clientRequest.headers.get('X-Forwarded-For');
+  const xri = clientRequest.headers.get('X-Real-IP');
+  if (cf) headers['CF-Connecting-IP'] = cf;
+  if (xff) headers['X-Forwarded-For'] = xff;
+  else if (cf) headers['X-Forwarded-For'] = cf;
+  if (xri) headers['X-Real-IP'] = xri;
+  return headers;
+}
+
 /** POST JSON 到上游指定路径，统一返回 tt-query 结构。 */
-export async function postJson(env, upstreamPath, body) {
+export async function postJson(env, upstreamPath, body, clientRequest) {
   const base = upstreamBase(env);
   const url = `${base}${upstreamPath.startsWith('/') ? upstreamPath : `/${upstreamPath}`}`;
 
   try {
     const upstream = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...clientIpHeaders(clientRequest),
+      },
       body: JSON.stringify(body),
     });
     const text = await upstream.text();

@@ -145,6 +145,51 @@ code {
   font-family: inherit;
 }
 
+.doc-trial-claim-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--accent);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.doc-trial-claim-btn:hover:not(:disabled) {
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.doc-trial-claim-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.doc-trial-scope {
+  margin: 6px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.doc-trial-hint {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.doc-trial-hint.is-error {
+  color: #b91c1c;
+}
+
+.doc-trial-hint.is-ok {
+  color: #15803d;
+}
+
 .token-toggle-btn:hover { background: var(--bg-muted); }
 
 .token-query-btn {

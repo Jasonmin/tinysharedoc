@@ -10,7 +10,7 @@ const SITE_CONFIG = {
   // 文档站：试调默认同源 /api（Cloudflare Pages 用 functions 转发）；示例里的接入地址用公网网关
   queryBase: '',
   publicBase: 'http://ts.mintree.site:9091',
-  serviceName: 'tinyshare',
+  serviceName: 'ttshare',
 };
 
 const NAV_STRUCTURE = [
@@ -376,6 +376,21 @@ const NAV_STRUCTURE = [
             "id": "research_report",
             "title": "research_report",
             "subtitle": "券商研报"
+          },
+          {
+            "title": "调研与盘前纪要",
+            "children": [
+              {
+                "id": "org_survey",
+                "title": "org_survey",
+                "subtitle": "机构调研纪要"
+              },
+              {
+                "id": "wealth_posts",
+                "title": "wealth_posts",
+                "subtitle": "盘前纪要"
+              }
+            ]
           }
         ]
       },

@@ -2,11 +2,11 @@
  * 接口总览（由 scripts/gen-doc.js 生成，勿手工修改）
  */
 const OVERVIEW_SUMMARY = {
-  "total": 58,
-  "catalogCredit": 103,
+  "total": 60,
+  "catalogCredit": 104,
   "bySource": {
-    "credit": 103,
-    "solo": 54
+    "credit": 104,
+    "solo": 56
   },
   "overlap_credit_hidden": [],
   "mini_doc_excluded": [
@@ -241,7 +241,7 @@ const OVERVIEW_SUMMARY = {
     },
     {
       "title": "资讯信息",
-      "count": 11,
+      "count": 13,
       "apis": [
         {
           "id": "news",
@@ -297,6 +297,16 @@ const OVERVIEW_SUMMARY = {
           "id": "research_report",
           "code": "research_report",
           "name": "券商研报"
+        },
+        {
+          "id": "org_survey",
+          "code": "org_survey",
+          "name": "机构调研纪要"
+        },
+        {
+          "id": "wealth_posts",
+          "code": "wealth_posts",
+          "name": "盘前纪要"
         }
       ]
     },
@@ -342,7 +352,7 @@ const OVERVIEW_SUMMARY = {
     "基础信息": 7,
     "实时": 26,
     "港美股": 9,
-    "资讯": 12,
+    "资讯": 14,
     "其他": 1
   },
   "bySourceGroup": {
@@ -350,7 +360,7 @@ const OVERVIEW_SUMMARY = {
       "实时": 26,
       "港美股": 9,
       "基础信息": 6,
-      "资讯": 12,
+      "资讯": 14,
       "其他": 1
     }
   },

@@ -18,7 +18,7 @@ API_CONFIG.push({
       table: {
         headers: ['维度', '默认频次', '说明'],
         rows: [
-          ['单接口', '<strong>120 次/分钟</strong>', '同一授权码、同一接口名'],
+          ['单接口', '<strong>120 次/分钟</strong>', '同一授权码、同一接口名；账户类接口为 <strong>5 次/分钟</strong>'],
           ['积分接口合计', '<strong>200 次/分钟</strong>', '同一授权码下<strong>仅积分接口</strong>加总（2000–10000 积分档）'],
           ['积分接口合计', '<strong>240 次/分钟</strong>', '15000 积分档'],
         ],
@@ -36,6 +36,7 @@ API_CONFIG.push({
           ['普通接口', '<strong>100 次/分钟</strong>', '<strong>否</strong>'],
           ['实时行情 <code>rt_*</code>、<code>bid_*</code>', '<strong>60 次/分钟</strong>', '<strong>否</strong>'],
           ['实时分钟 <code>rt_min</code>、<code>rt_hk_min</code> 等', '<strong>60 次/分钟</strong>', '<strong>否</strong>'],
+          ['账户类', '<strong>5 次/分钟</strong>', '<strong>否</strong>'],
         ],
       },
       paragraphs2: [

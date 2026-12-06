@@ -24,15 +24,33 @@ API_CONFIG.push({
       ],
     },
     {
-      title: '2. 安装 SDK',
+      title: '2. 文档站自助试用',
+      paragraphs: [
+        '左侧栏可<strong>领取独立权限试用码</strong>（不含积分接口，可先体验再购买）。规则：',
+      ],
+      table: {
+        headers: ['项', '说明'],
+        rows: [
+          ['每日次数', '30 次（自然日 0 点重置当日次数）'],
+          ['有效期', '24 小时（<strong>首次调用数据接口</strong>后开始计时）'],
+          ['权限', '仅独立权限（不含积分接口）'],
+          ['防刷', '同一公网 IP 或同一浏览器 30 天内仅可领 1 次'],
+        ],
+      },
+      paragraphs2: [
+        '领取后授权码会自动填入左侧；建议打开「有效期与权限查询」核对权限与到期时间。购买积分或续费可加售后微信 <strong>Aimuen2</strong>（首页与左侧可一键复制）。',
+      ],
+    },
+    {
+      title: '3. 安装 SDK',
       paragraphs: [
         '使用下面的命令安装或升级 Python SDK。',
-        '购买与售后请添加微信 <strong>Aimuen2</strong>（首页与左侧可一键复制）。',
+        '获取授权码后填入左侧栏，再打开「有效期与权限查询」核对权限。',
       ],
       codePy: `pip install tinyshare --extra-index-url https://tinysharedoc.pages.dev/simple/ -U`,
     },
     {
-      title: '3. 用 tinyshare SDK 调用',
+      title: '4. 用 tinyshare SDK 调用',
       paragraphs: [
         '把 <code>your_token</code> 换成你的授权码即可，<strong>不需要</strong>再配置服务器地址。',
         '积分目录较大，示例见「积分接口 → 自定义调用」；独立权限见「独立权限接口 → 自定义调用」。均可手填 <code>api_name</code> 与 <code>params</code> 试调。',
@@ -51,7 +69,7 @@ df = pro.hk_daily(ts_code="00001.HK")
 print(df)`,
     },
     {
-      title: '4. 参数与分页',
+      title: '5. 参数与分页',
       paragraphs: [
         '日期一般是 <code>YYYYMMDD</code>。三个通用参数：',
       ],
@@ -68,7 +86,7 @@ print(df)`,
       ],
     },
     {
-      title: '5. 查询有效期与可用接口',
+      title: '6. 查询有效期与可用接口',
       paragraphs: [
         '左侧填好授权码后，打开菜单「有效期与权限查询」即可看到：积分档位、激活与到期时间、剩余天数、可访问的产品线，以及**每个已单独授权的接口及其到期时间**。',
         '也可以用独立权限 <code>user</code> 接口查询（见「有效期与权限查询」）。',
@@ -83,7 +101,7 @@ print(df)`,
       link: { id: 'user', text: '查看有效期查询文档' },
     },
     {
-      title: '6. 返回结构',
+      title: '7. 返回结构',
       paragraphs: [
         '所有接口统一返回 <code>data.fields</code> + <code>data.items</code>（二维数组），与常见行情 SDK 的表格结构一致：',
       ],
