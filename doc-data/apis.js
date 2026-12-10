@@ -1,6 +1,6 @@
 /**
  * 接口文档（由 scripts/gen-doc.js 生成，勿手工修改）
- * 共 160 个接口。
+ * 共 159 个接口。
  */
 API_CONFIG.push({
   "id": "daily",
@@ -50,7 +50,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261204"
+    "trade_date": "20261209"
   },
   "defaultFields": [
     "ts_code",
@@ -65,8 +65,8 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261204\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261204\"}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261209\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261209\"}\n  }'"
 });
 
 API_CONFIG.push({
@@ -117,15 +117,15 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261204"
+    "trade_date": "20261209"
   },
   "defaultFields": [
     "ts_code",
     "trade_date",
     "adj_factor"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.adj_factor(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261204\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"adj_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261204\"}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.adj_factor(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261209\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"adj_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261209\"}\n  }'"
 });
 
 API_CONFIG.push({
@@ -348,7 +348,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261204"
+    "trade_date": "20261209"
   },
   "defaultFields": [
     "ts_code",
@@ -363,8 +363,8 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261204\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261204\"}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261209\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261209\"}\n  }'"
 });
 
 API_CONFIG.push({
@@ -740,7 +740,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261204"
+    "trade_date": "20261209"
   },
   "defaultFields": [
     "ts_code",
@@ -756,8 +756,8 @@ API_CONFIG.push({
     "seq",
     "trade_date"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261204'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bid_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261204\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261209'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bid_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261209\"}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -821,7 +821,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "        ts_code  name  pre_close  bid_price  pct_chg   vol   amount  unmatched_vol  unmatched_amt  trend  seq trade_date\n0     000001.SZ  平安银行      10.50      10.46    -0.38  5586  5843000             90          94140     -1    0   20260707\n1     000002.SZ   万科A       3.07       3.06    -0.33  5072  1552000            774         236844     -1    0   20260707",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261204'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261209'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -1225,7 +1225,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "date": "20261204",
+    "date": "20261209",
     "limit": 5
   },
   "defaultFields": [
@@ -1244,8 +1244,8 @@ API_CONFIG.push({
     "turnover",
     "date"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_lof_k(\n    ts_code=\"600000.SH\",\n    date=\"20261204\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_lof_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261204\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_lof_k(\n    ts_code=\"600000.SH\",\n    date=\"20261209\",\n    limit=\"5\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_lof_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261209\",\"limit\":5}\n  }'"
 });
 
 API_CONFIG.push({
@@ -1608,7 +1608,17 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "       ts_code                 time     open    close     high      low     vol     amount\n0    600519.SH  2026-03-16 11:30:00  1453.95  1452.46  1453.95  1452.46    31    4504717\n1    600519.SH  2026-03-16 11:29:00  1453.97  1453.95  1453.98  1452.39    28    4068349",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时行情\n# 全市场最新一分钟（ts_code 不传、传空或传 all 等价）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_min(\n    ts_code='all',\n    freq='1MIN',\n)\nprint(df)\n\n# 当日最近一根分钟 K（单次最多 300 支）\ndf = pro.rt_min(\n    ts_code='600000.SH,000001.SZ,000002.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时行情\n# 全市场最新一分钟（ts_code 不传、传空或传 all 等价）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_min(\n    ts_code='all',\n    freq='1MIN',\n)\nprint(df)\n\n# 当日最近一根分钟 K（单次最多 300 支）\ndf = pro.rt_min(\n    ts_code='600000.SH,000001.SZ,000002.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_min",
+      "apiName": "rt_min"
+    },
+    {
+      "id": "rt_min_daily",
+      "apiName": "rt_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -1621,7 +1631,7 @@ API_CONFIG.push({
   "method": "POST",
   "tokenKey": "auth_code",
   "apiName": "rt_min_daily",
-  "description": "A股当日分钟日快照。独立权限，POST /api。vol 为股",
+  "description": "获取实时分钟行情数据；ts_code 不传/空/all 返回最新一分钟全市场；支持按代码取最近一根，或按 trade_time 取当日某一分钟全市场截面（可 freq 聚合）；rt_min_daily 支持当日全量或 start_date/end_date 当日范围查询",
   "meta": {
     "group": "实时",
     "dateField": "trade_time",
@@ -1634,32 +1644,37 @@ API_CONFIG.push({
     {
       "name": "ts_code",
       "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+      "desc": "股票代码，多个用逗号分隔。不传/空/all 返回最新一分钟全市场；按代码查询时：rt_min/rt_min 最多500支，rt_min_daily 最多10支"
     },
     {
       "name": "trade_time",
       "type": "string",
-      "desc": "可选。交易时间，如 20260105103000"
+      "desc": "可选。交易时间点，格式 YYYYMMDD HH:MM:SS 或 YYYY-MM-DD HH:MM:SS；指定当日某一分钟全市场截面时使用，须为对应 freq 的 K 线结束时刻（如 5MIN 用 14:45:00）"
+    },
+    {
+      "name": "freq",
+      "type": "string",
+      "desc": "可选。分钟周期：1MIN/5MIN/15MIN/30MIN/60MIN，缺省 1MIN。trade_time 截面按该周期聚合后返回"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。rt_min_daily 当日范围查询起始时间，格式 YYYY-MM-DD HH:MM:SS"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。rt_min_daily 当日范围查询结束时间，格式 YYYY-MM-DD HH:MM:SS"
     },
     {
       "name": "limit",
       "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
-    },
-    {
-      "name": "offset",
-      "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
-    },
-    {
-      "name": "fields",
-      "type": "string",
-      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+      "desc": "可选。全市场查询（ts_code 不传/空/all 或 trade_time 截面）输出条数上限，默认/最大 6000"
     }
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "limit": 5
+    "freq": "1MIN"
   },
   "defaultFields": [
     "ts_code",
@@ -1671,8 +1686,62 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_min_daily(\n    ts_code=\"600000.SH\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时行情\n# 全市场最新一分钟（ts_code 不传、传空或传 all 等价）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_min(\n    ts_code='all',\n    freq='1MIN',\n)\nprint(df)\n\n# 当日最近一根分钟 K（单次最多 300 支）\ndf = pro.rt_min(\n    ts_code='600000.SH,000001.SZ,000002.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"freq\":\"1MIN\"}\n  }'",
+  "returnFields": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "股票代码"
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "desc": "分钟时间"
+    },
+    {
+      "name": "open",
+      "type": "float",
+      "desc": "开盘价"
+    },
+    {
+      "name": "close",
+      "type": "float",
+      "desc": "收盘价"
+    },
+    {
+      "name": "high",
+      "type": "float",
+      "desc": "最高价"
+    },
+    {
+      "name": "low",
+      "type": "float",
+      "desc": "最低价"
+    },
+    {
+      "name": "vol",
+      "type": "int",
+      "desc": "成交量；rt_min 为股，rt_min 为手（1手=100股）"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "desc": "成交额"
+    }
+  ],
+  "returnExample": "       ts_code                 time     open    close     high      low     vol     amount\n0    600519.SH  2026-03-16 11:30:00  1453.95  1452.46  1453.95  1452.46    31    4504717\n1    600519.SH  2026-03-16 11:29:00  1453.97  1453.95  1453.98  1452.39    28    4068349",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时行情\n# 全市场最新一分钟（ts_code 不传、传空或传 all 等价）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_min(\n    ts_code='all',\n    freq='1MIN',\n)\nprint(df)\n\n# 当日最近一根分钟 K（单次最多 300 支）\ndf = pro.rt_min(\n    ts_code='600000.SH,000001.SZ,000002.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多10支\ndf = pro.rt_min_daily(\n    ts_code='600000.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_min",
+      "apiName": "rt_min"
+    },
+    {
+      "id": "rt_min_daily",
+      "apiName": "rt_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -1785,7 +1854,17 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "       ts_code                 time     open    close     high      low       vol     amount\n0  000001.SH  2026-04-20 14:58:00  4082.96  4083.19  4083.19  4082.96  27601900  430007518\n1  399300.SZ  2026-04-20 14:58:00  4758.77  4759.05  4759.05  4758.77  17444300  373720215",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 指数实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_idx_min(\n    ts_code='399300.SZ,000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_idx_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 指数实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_idx_min(\n    ts_code='399300.SZ,000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_idx_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_idx_min",
+      "apiName": "rt_idx_min"
+    },
+    {
+      "id": "rt_idx_min_daily",
+      "apiName": "rt_idx_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -1798,7 +1877,7 @@ API_CONFIG.push({
   "method": "POST",
   "tokenKey": "auth_code",
   "apiName": "rt_idx_min_daily",
-  "description": "指数当日分钟日快照。独立权限，POST /api",
+  "description": "获取指数实时分钟行情；支持按代码取最近一根，或按 trade_time 取当日某一分钟全市场截面（可 freq 聚合）；rt_idx_min_daily 支持当日全量或 start_date/end_date 当日范围查询。rt_idx_min 单次最多 300 支；rt_idx_min_daily 单次最多 10 支",
   "meta": {
     "group": "实时",
     "dateField": "trade_time",
@@ -1811,32 +1890,37 @@ API_CONFIG.push({
     {
       "name": "ts_code",
       "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+      "desc": "指数代码，多个用逗号分隔。与 trade_time 至少填一个。按代码查询时：rt_idx_min 最多 300 支，rt_idx_min_daily 最多 10 支"
     },
     {
       "name": "trade_time",
       "type": "string",
-      "desc": "可选。交易时间，如 20260105103000"
+      "desc": "交易时间点，格式 YYYYMMDD HH:MM:SS 或 YYYY-MM-DD HH:MM:SS（当日某一分钟全市场截面时必填；须为对应 freq 的 K 线结束时刻，如 5MIN 用 14:45:00）"
+    },
+    {
+      "name": "freq",
+      "type": "string",
+      "desc": "可选。分钟周期：1MIN/5MIN/15MIN/30MIN/60MIN，缺省 1MIN。trade_time 截面按该周期聚合后返回"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。rt_idx_min_daily 当日范围查询起始时间，格式 YYYY-MM-DD HH:MM:SS"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。rt_idx_min_daily 当日范围查询结束时间，格式 YYYY-MM-DD HH:MM:SS"
     },
     {
       "name": "limit",
       "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
-    },
-    {
-      "name": "offset",
-      "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
-    },
-    {
-      "name": "fields",
-      "type": "string",
-      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+      "desc": "可选。trade_time 截面输出条数上限，默认/最大 6000"
     }
   ],
   "exampleParams": {
     "ts_code": "000001.SH",
-    "limit": 5
+    "freq": "1MIN"
   },
   "defaultFields": [
     "ts_code",
@@ -1848,8 +1932,62 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_idx_min_daily(\n    ts_code=\"000001.SH\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_idx_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"000001.SH\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 指数实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_idx_min(\n    ts_code='399300.SZ,000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_idx_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_idx_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"000001.SH\",\"freq\":\"1MIN\"}\n  }'",
+  "returnFields": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "指数代码"
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "desc": "分钟时间"
+    },
+    {
+      "name": "open",
+      "type": "float",
+      "desc": "开盘价"
+    },
+    {
+      "name": "close",
+      "type": "float",
+      "desc": "收盘价"
+    },
+    {
+      "name": "high",
+      "type": "float",
+      "desc": "最高价"
+    },
+    {
+      "name": "low",
+      "type": "float",
+      "desc": "最低价"
+    },
+    {
+      "name": "vol",
+      "type": "int",
+      "desc": "成交量"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "desc": "成交额"
+    }
+  ],
+  "returnExample": "       ts_code                 time     open    close     high      low       vol     amount\n0  000001.SH  2026-04-20 14:58:00  4082.96  4083.19  4083.19  4082.96  27601900  430007518\n1  399300.SZ  2026-04-20 14:58:00  4758.77  4759.05  4759.05  4758.77  17444300  373720215",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 指数实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_idx_min(\n    ts_code='399300.SZ,000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_idx_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日一分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_idx_min_daily(\n    ts_code='000001.SH',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_idx_min",
+      "apiName": "rt_idx_min"
+    },
+    {
+      "id": "rt_idx_min_daily",
+      "apiName": "rt_idx_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -1962,7 +2100,17 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "       ts_code                 time    open   close    high     low       vol     amount\n0  510300.SH  2026-05-18 11:30:00  4.125  4.128  4.128  4.124  12500000  51562500\n1  510300.SH  2026-05-18 11:29:00  4.124  4.125  4.126  4.123  11800000  48695000",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - ETF 实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_etf_min(\n    ts_code='510300.SH',\n    freq='5MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_etf_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - ETF 实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_etf_min(\n    ts_code='510300.SH',\n    freq='5MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_etf_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_etf_min",
+      "apiName": "rt_etf_min"
+    },
+    {
+      "id": "rt_etf_min_daily",
+      "apiName": "rt_etf_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -1975,7 +2123,7 @@ API_CONFIG.push({
   "method": "POST",
   "tokenKey": "auth_code",
   "apiName": "rt_etf_min_daily",
-  "description": "ETF 当日分钟日快照。独立权限，POST /api",
+  "description": "获取 ETF 实时分钟行情数据；支持按代码取最近一根，或按 trade_time 取当日某一分钟全市场截面（可 freq 聚合）；rt_etf_min_daily 支持当日全量或 start_date/end_date 当日范围查询",
   "meta": {
     "group": "实时",
     "dateField": "trade_time",
@@ -1988,32 +2136,37 @@ API_CONFIG.push({
     {
       "name": "ts_code",
       "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+      "desc": "ETF 代码，多个用逗号分隔。与 trade_time 至少填一个。按代码查询时：rt_etf_min 最多 300 支，rt_etf_min_daily 最多 10 支"
     },
     {
       "name": "trade_time",
       "type": "string",
-      "desc": "可选。交易时间，如 20260105103000"
+      "desc": "交易时间点，格式 YYYYMMDD HH:MM:SS 或 YYYY-MM-DD HH:MM:SS（当日某一分钟全市场截面时必填；须为对应 freq 的 K 线结束时刻，如 5MIN 用 14:45:00）"
+    },
+    {
+      "name": "freq",
+      "type": "string",
+      "desc": "可选。分钟周期：1MIN/5MIN/15MIN/30MIN/60MIN，缺省 1MIN。trade_time 截面按该周期聚合后返回"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。rt_etf_min_daily 当日范围查询起始时间，格式 YYYY-MM-DD HH:MM:SS"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。rt_etf_min_daily 当日范围查询结束时间，格式 YYYY-MM-DD HH:MM:SS"
     },
     {
       "name": "limit",
       "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
-    },
-    {
-      "name": "offset",
-      "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
-    },
-    {
-      "name": "fields",
-      "type": "string",
-      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+      "desc": "可选。trade_time 截面输出条数上限，默认/最大 6000"
     }
   ],
   "exampleParams": {
-    "ts_code": "600000.SH",
-    "limit": 5
+    "ts_code": "510300.SH",
+    "freq": "5MIN"
   },
   "defaultFields": [
     "ts_code",
@@ -2025,8 +2178,62 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_etf_min_daily(\n    ts_code=\"600000.SH\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_etf_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - ETF 实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_etf_min(\n    ts_code='510300.SH',\n    freq='5MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_etf_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_etf_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"510300.SH\",\"freq\":\"5MIN\"}\n  }'",
+  "returnFields": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "ETF 代码"
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "desc": "分钟时间"
+    },
+    {
+      "name": "open",
+      "type": "float",
+      "desc": "开盘价"
+    },
+    {
+      "name": "close",
+      "type": "float",
+      "desc": "收盘价"
+    },
+    {
+      "name": "high",
+      "type": "float",
+      "desc": "最高价"
+    },
+    {
+      "name": "low",
+      "type": "float",
+      "desc": "最低价"
+    },
+    {
+      "name": "vol",
+      "type": "int",
+      "desc": "成交量"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "desc": "成交额"
+    }
+  ],
+  "returnExample": "       ts_code                 time    open   close    high     low       vol     amount\n0  510300.SH  2026-05-18 11:30:00  4.125  4.128  4.128  4.124  12500000  51562500\n1  510300.SH  2026-05-18 11:29:00  4.124  4.125  4.126  4.123  11800000  48695000",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - ETF 实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_etf_min(\n    ts_code='510300.SH',\n    freq='5MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_etf_min(\n    trade_time='20260724 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_etf_min_daily(\n    ts_code='159915.SZ',\n    freq='1MIN',\n    start_date='2026-07-31 14:02:00',\n    end_date='2026-07-31 23:59:59'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_etf_min",
+      "apiName": "rt_etf_min"
+    },
+    {
+      "id": "rt_etf_min_daily",
+      "apiName": "rt_etf_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -2139,7 +2346,17 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "       ts_code                 time    open   close    high     low       vol     amount\n0  127061.SZ  2026-09-14 10:09:00  112.085  112.280  112.285  112.085       644   722700.0\n1  110073.SH  2026-09-14 10:09:00  106.915  106.920  106.950  106.900      1200   128400.0",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 可转债实时分钟\n# 当日最近一根分钟 K（单次最多 500 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_cb_min(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_cb_min(\n    trade_time='20260914 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN',\n    start_date='2026-09-14 14:02:00',\n    end_date='2026-09-14 15:00:00'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 可转债实时分钟\n# 当日最近一根分钟 K（单次最多 500 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_cb_min(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_cb_min(\n    trade_time='20260914 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN',\n    start_date='2026-09-14 14:02:00',\n    end_date='2026-09-14 15:00:00'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_cb_min",
+      "apiName": "rt_cb_min"
+    },
+    {
+      "id": "rt_cb_min_daily",
+      "apiName": "rt_cb_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -2152,7 +2369,7 @@ API_CONFIG.push({
   "method": "POST",
   "tokenKey": "auth_code",
   "apiName": "rt_cb_min_daily",
-  "description": "可转债当日分钟日快照。独立权限，POST /api",
+  "description": "获取沪深可转债实时分钟行情；支持按代码取最近一根，或按 trade_time 取当日某一分钟全市场截面（可 freq 聚合）；rt_cb_min_daily 支持当日全量或 start_date/end_date 当日范围查询。按代码查询时：rt_cb_min 最多 500 支，rt_cb_min_daily 最多 10 支",
   "meta": {
     "group": "实时",
     "dateField": "trade_time",
@@ -2165,32 +2382,37 @@ API_CONFIG.push({
     {
       "name": "ts_code",
       "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+      "desc": "可转债代码，多个用逗号分隔。与 trade_time 至少填一个。不传/空/all 可表示全市场最新一分钟截面（与 rt_min 同类语义）。按代码查询时：rt_cb_min 最多 500 支，rt_cb_min_daily 最多 10 支"
     },
     {
       "name": "trade_time",
       "type": "string",
-      "desc": "可选。交易时间，如 20260105103000"
+      "desc": "交易时间点，格式 YYYYMMDD HH:MM:SS 或 YYYY-MM-DD HH:MM:SS（当日某一分钟全市场截面时必填；须为对应 freq 的 K 线结束时刻）"
+    },
+    {
+      "name": "freq",
+      "type": "string",
+      "desc": "可选。分钟周期：1MIN/5MIN/15MIN/30MIN/60MIN，缺省 1MIN"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。rt_cb_min_daily 当日范围查询起始时间，格式 YYYY-MM-DD HH:MM:SS"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。rt_cb_min_daily 当日范围查询结束时间，格式 YYYY-MM-DD HH:MM:SS"
     },
     {
       "name": "limit",
       "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
-    },
-    {
-      "name": "offset",
-      "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
-    },
-    {
-      "name": "fields",
-      "type": "string",
-      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+      "desc": "可选。trade_time 截面输出条数上限，默认/最大 6000"
     }
   ],
   "exampleParams": {
-    "ts_code": "600000.SH",
-    "limit": 5
+    "ts_code": "127061.SZ",
+    "freq": "1MIN"
   },
   "defaultFields": [
     "ts_code",
@@ -2202,8 +2424,62 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_cb_min_daily(\n    ts_code=\"600000.SH\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_cb_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 可转债实时分钟\n# 当日最近一根分钟 K（单次最多 500 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_cb_min(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_cb_min(\n    trade_time='20260914 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN',\n    start_date='2026-09-14 14:02:00',\n    end_date='2026-09-14 15:00:00'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_cb_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"127061.SZ\",\"freq\":\"1MIN\"}\n  }'",
+  "returnFields": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可转债代码"
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "desc": "分钟时间（K 线结束时刻）"
+    },
+    {
+      "name": "open",
+      "type": "float",
+      "desc": "开盘价"
+    },
+    {
+      "name": "close",
+      "type": "float",
+      "desc": "收盘价"
+    },
+    {
+      "name": "high",
+      "type": "float",
+      "desc": "最高价"
+    },
+    {
+      "name": "low",
+      "type": "float",
+      "desc": "最低价"
+    },
+    {
+      "name": "vol",
+      "type": "int",
+      "desc": "成交量"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "desc": "成交额"
+    }
+  ],
+  "returnExample": "       ts_code                 time    open   close    high     low       vol     amount\n0  127061.SZ  2026-09-14 10:09:00  112.085  112.280  112.285  112.085       644   722700.0\n1  110073.SH  2026-09-14 10:09:00  106.915  106.920  106.950  106.900      1200   128400.0",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 可转债实时分钟\n# 当日最近一根分钟 K（单次最多 500 支）；freq：1MIN/5MIN/15MIN/30MIN/60MIN\ndf = pro.rt_cb_min(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日某一分钟全市场截面（可不传 ts_code）；trade_time 须为该 freq 的 K 线结束时刻\ndf = pro.rt_cb_min(\n    trade_time='20260914 14:45:00',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN'\n)\nprint(df)\n\n# 当日范围查询（start_date/end_date），支持同时拉取最多 10 支\ndf = pro.rt_cb_min_daily(\n    ts_code='127061.SZ',\n    freq='1MIN',\n    start_date='2026-09-14 14:02:00',\n    end_date='2026-09-14 15:00:00'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_cb_min",
+      "apiName": "rt_cb_min"
+    },
+    {
+      "id": "rt_cb_min_daily",
+      "apiName": "rt_cb_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -2296,7 +2572,17 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "       ts_code                 time   open  close   high    low     vol    amount\n0   00001.HK  2026-05-18 11:50:00  72.85  72.95  72.95  72.85   10000    729312\n1   00001.HK  2026-05-18 11:45:00  72.95  72.90  73.00  72.90   18000   1313104\n2   00001.HK  2026-05-18 11:40:00  72.95  72.95  72.95  72.90   36500   2662704\n3   00001.HK  2026-05-18 11:35:00  72.85  72.90  72.90  72.80   98000   7141392\n4   00001.HK  2026-05-18 11:30:00  72.85  72.90  72.90  72.80   17500   1275008\n5   00001.HK  2026-05-18 11:25:00  72.85  72.85  72.85  72.85    3520    256496\n6   00001.HK  2026-05-18 11:20:00  72.85  72.85  72.85  72.85    1700    123808\n7   00001.HK  2026-05-18 11:15:00  72.80  72.85  72.85  72.80   23000   1674592",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 港股实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1/5/15/… （ '5MIN'），仅 rt_hk_min\ndf = pro.rt_hk_min(\n    ts_code='00001.HK',\n    freq='30MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多10支\ndf = pro.rt_hk_min_daily(\n    ts_code='00001.HK',\n    freq='5MIN'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 港股实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1/5/15/… （ '5MIN'），仅 rt_hk_min\ndf = pro.rt_hk_min(\n    ts_code='00001.HK',\n    freq='30MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多10支\ndf = pro.rt_hk_min_daily(\n    ts_code='00001.HK',\n    freq='5MIN'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_hk_min",
+      "apiName": "rt_hk_min"
+    },
+    {
+      "id": "rt_hk_min_daily",
+      "apiName": "rt_hk_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -2309,7 +2595,7 @@ API_CONFIG.push({
   "method": "POST",
   "tokenKey": "auth_code",
   "apiName": "rt_hk_min_daily",
-  "description": "港股当日分钟日快照。独立权限，POST /api",
+  "description": "获取港股实时分钟行情数据",
   "meta": {
     "group": "实时",
     "dateField": "trade_time",
@@ -2322,32 +2608,17 @@ API_CONFIG.push({
     {
       "name": "ts_code",
       "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+      "desc": "港股代码，多个用逗号分隔。rt_hk_min 最多300支，rt_hk_min_daily 最多10支"
     },
     {
-      "name": "trade_time",
+      "name": "freq",
       "type": "string",
-      "desc": "可选。交易时间，如 20260105103000"
-    },
-    {
-      "name": "limit",
-      "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
-    },
-    {
-      "name": "offset",
-      "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
-    },
-    {
-      "name": "fields",
-      "type": "string",
-      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+      "desc": "可选。rt_hk_min（及 rt_hk_min_daily）分钟周期：1MIN/5MIN/15MIN/30MIN/60MIN，缺省 1MIN"
     }
   ],
   "exampleParams": {
     "ts_code": "00001.HK",
-    "limit": 5
+    "freq": "30MIN"
   },
   "defaultFields": [
     "ts_code",
@@ -2359,8 +2630,62 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_hk_min_daily(\n    ts_code=\"00001.HK\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 港股实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1/5/15/… （ '5MIN'），仅 rt_hk_min\ndf = pro.rt_hk_min(\n    ts_code='00001.HK',\n    freq='30MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多10支\ndf = pro.rt_hk_min_daily(\n    ts_code='00001.HK',\n    freq='5MIN'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_min_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"freq\":\"30MIN\"}\n  }'",
+  "returnFields": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "股票代码"
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "desc": "分钟时间"
+    },
+    {
+      "name": "open",
+      "type": "float",
+      "desc": "开盘价"
+    },
+    {
+      "name": "close",
+      "type": "float",
+      "desc": "收盘价"
+    },
+    {
+      "name": "high",
+      "type": "float",
+      "desc": "最高价"
+    },
+    {
+      "name": "low",
+      "type": "float",
+      "desc": "最低价"
+    },
+    {
+      "name": "vol",
+      "type": "int",
+      "desc": "成交量（股）"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "desc": "成交额"
+    }
+  ],
+  "returnExample": "       ts_code                 time   open  close   high    low     vol    amount\n0   00001.HK  2026-05-18 11:50:00  72.85  72.95  72.95  72.85   10000    729312\n1   00001.HK  2026-05-18 11:45:00  72.95  72.90  73.00  72.90   18000   1313104\n2   00001.HK  2026-05-18 11:40:00  72.95  72.95  72.95  72.90   36500   2662704\n3   00001.HK  2026-05-18 11:35:00  72.85  72.90  72.90  72.80   98000   7141392\n4   00001.HK  2026-05-18 11:30:00  72.85  72.90  72.90  72.80   17500   1275008\n5   00001.HK  2026-05-18 11:25:00  72.85  72.85  72.85  72.85    3520    256496\n6   00001.HK  2026-05-18 11:20:00  72.85  72.85  72.85  72.85    1700    123808\n7   00001.HK  2026-05-18 11:15:00  72.80  72.85  72.85  72.80   23000   1674592",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 港股实时分钟\n# 当日最近一根分钟 K（单次最多 300 支）；freq：1/5/15/… （ '5MIN'），仅 rt_hk_min\ndf = pro.rt_hk_min(\n    ts_code='00001.HK',\n    freq='30MIN'\n)\nprint(df)\n\n# 当日分钟全量，支持同时拉取最多10支\ndf = pro.rt_hk_min_daily(\n    ts_code='00001.HK',\n    freq='5MIN'\n)\nprint(df)",
+  "apiPeers": [
+    {
+      "id": "rt_hk_min",
+      "apiName": "rt_hk_min"
+    },
+    {
+      "id": "rt_hk_min_daily",
+      "apiName": "rt_hk_min_daily"
+    }
+  ]
 });
 
 API_CONFIG.push({
@@ -2411,7 +2736,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "00001.HK",
-    "date": "20261204",
+    "date": "20261209",
     "limit": 5
   },
   "defaultFields": [
@@ -2425,8 +2750,8 @@ API_CONFIG.push({
     "amount",
     "preClose"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_hk_k(\n    ts_code=\"00001.HK\",\n    date=\"20261204\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"date\":\"20261204\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_hk_k(\n    ts_code=\"00001.HK\",\n    date=\"20261209\",\n    limit=\"5\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"date\":\"20261209\",\"limit\":5}\n  }'"
 });
 
 API_CONFIG.push({
@@ -2472,7 +2797,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "00001.HK",
-    "trade_date": "20261204",
+    "trade_date": "20261209",
     "limit": 5
   },
   "defaultFields": [
@@ -2488,8 +2813,8 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261204\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261204\",\n    end_date=\"20261204\"\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"trade_date\":\"20261204\",\"limit\":5}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261209\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261209\",\n    end_date=\"20261209\"\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"trade_date\":\"20261209\",\"limit\":5}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -2548,82 +2873,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "     ts_code  trade_date   open     high      low    close  pre_close  change  pct_change        vol        amount\n0    00001.HK   20260617  48.55    49.55   48.550   49.500    48.550   0.950     1.9567  111373865  5.489237e+09\n1    00002.HK   20260617  65.40    65.85   65.250   65.700    65.400   0.300     0.4587   15234567  1.000123e+09\n2    00003.HK   20260617   6.12     6.18    6.110    6.150     6.120   0.030     0.4902    8234567  5.064289e+07",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261204\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261204\",\n    end_date=\"20261204\"\n)\nprint(df)"
-});
-
-API_CONFIG.push({
-  "id": "hk_daily_adj",
-  "title": "港股复权日线",
-  "subtitle": "hk_daily_adj",
-  "source": "solo",
-  "sourceLabel": "独立权限",
-  "endpoint": "/api",
-  "method": "POST",
-  "tokenKey": "auth_code",
-  "apiName": "hk_daily_adj",
-  "description": "港股复权日线。独立权限，POST /api",
-  "meta": {
-    "group": "港美股",
-    "dateField": "trade_date",
-    "codeField": "ts_code",
-    "keyFields": "ts_code, trade_date",
-    "account": "否",
-    "note": "-"
-  },
-  "params": [
-    {
-      "name": "ts_code",
-      "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
-    },
-    {
-      "name": "trade_date",
-      "type": "string",
-      "desc": "可选。交易日期，格式 YYYYMMDD"
-    },
-    {
-      "name": "limit",
-      "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
-    },
-    {
-      "name": "offset",
-      "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
-    },
-    {
-      "name": "fields",
-      "type": "string",
-      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
-    }
-  ],
-  "exampleParams": {
-    "ts_code": "00001.HK",
-    "trade_date": "20261204",
-    "limit": 5
-  },
-  "defaultFields": [
-    "ts_code",
-    "trade_date",
-    "close",
-    "open",
-    "high",
-    "low",
-    "pre_close",
-    "change",
-    "pct_change",
-    "vol",
-    "amount",
-    "vwap",
-    "adj_factor",
-    "turnover_ratio",
-    "free_share",
-    "total_share",
-    "free_mv",
-    "total_mv"
-  ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hk_daily_adj(\n    ts_code=\"00001.HK\",\n    trade_date=\"20261204\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_daily_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"trade_date\":\"20261204\",\"limit\":5}\n  }'"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261209\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261209\",\n    end_date=\"20261209\"\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -2683,7 +2933,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261204",
+    "trade_date": "20261209",
     "limit": 5000,
     "offset": 0
   },
@@ -2701,8 +2951,8 @@ API_CONFIG.push({
     "transactions",
     "timestamp_ms"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261204',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261204\", end_date=\"20261204\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261204\",\"limit\":5000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261209',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261209\", end_date=\"20261209\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261209\",\"limit\":5000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -2771,7 +3021,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "     ts_code trade_date     open     high       low   close  pre_close  adj_factor       vol      vwap  transactions   timestamp_ms\n0       AAPL   20260831  319.600  321.235  312.8000  316.85     319.70           1  41254526  316.2301        847267  1788206400000\n1       AAPL   20260828  316.845  322.370  315.4504  319.70     314.58           1  38649399  319.5134        760062  1787947200000\n2       AAPL   20260827  310.545  315.400  309.4001  314.58     313.45           1  32419234  313.5291        716529  1787860800000",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261204',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261204\", end_date=\"20261204\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261209',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261209\", end_date=\"20261209\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -2858,7 +3108,7 @@ API_CONFIG.push({
     "distribution_type",
     "dividend_factor"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261204\",\n    end_date=\"20261204\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261204\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261204\",\n    end_date=\"20261204\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261209\",\n    end_date=\"20261209\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261209\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261209\",\n    end_date=\"20261209\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_dividends\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"AAPL\",\"start_date\":\"20240101\",\"end_date\":\"20251231\"}\n  }'",
   "returnFields": [
     {
@@ -2918,7 +3168,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code ex_dividend_date  cash_amount  split_adjusted_cash_amount currency declaration_date record_date   pay_date  frequency distribution_type  dividend_factor\n0    AAPL         20250815         0.26                      0.26      USD         20250731    20250818   20250814          4           recurring           0.997412\n1    AAPL         20250515         0.26                      0.26      USD         20250501    20250515   20250515          4           recurring           0.997412\n2    AAPL         20250214         0.25                      0.25      USD         20250130    20250218   20250213          4           recurring           0.997510",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261204\",\n    end_date=\"20261204\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261204\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261204\",\n    end_date=\"20261204\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261209\",\n    end_date=\"20261209\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261209\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261209\",\n    end_date=\"20261209\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -4700,16 +4950,16 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261204"
+    "date": "20261209"
   },
   "defaultFields": [
     "date",
     "title",
     "content"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261204'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cctv_news\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261204\"}\n  }'",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261204'\n)\nprint(df)"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261209'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cctv_news\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261209\"}\n  }'",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261209'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -4764,7 +5014,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261204"
+    "ann_date": "20261209"
   },
   "defaultFields": [
     "ann_date",
@@ -4773,8 +5023,8 @@ API_CONFIG.push({
     "title",
     "url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261204', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261204', end_date='20261204')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"anns_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261204\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261209', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261209', end_date='20261209')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"anns_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261209\"}\n  }'",
   "returnFields": [
     {
       "name": "ann_date",
@@ -4803,7 +5053,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "      ann_date    ts_code  name                        title                                                url\n0     20260331  920505.BJ  九菱科技                  2025年年度报告摘要  https://s....\n1     20260331  002024.SZ  ST易购                    2025年年度报告  https://s....\n2     20260331  002024.SZ  ST易购                  2025年年度报告摘要  https://s....\n3     20260331  300750.SZ  宁德时代              H股公告（董事会会议召开日期）  https://s....",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261204', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261204', end_date='20261204')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261209', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261209', end_date='20261209')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -4868,7 +5118,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261204"
+    "trade_date": "20261209"
   },
   "defaultFields": [
     "trade_date",
@@ -4881,8 +5131,8 @@ API_CONFIG.push({
     "ind_name",
     "url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261204')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261204', end_date='20261204')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261204',\n    end_date='20261204',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"research_report\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261204\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261209')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261209', end_date='20261209')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261209',\n    end_date='20261209',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"research_report\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261209\"}\n  }'",
   "returnFields": [
     {
       "name": "trade_date",
@@ -4936,7 +5186,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  trade_date                                       title report_type  ...   inst_csname ind_name                                                url\n0   20260516                        北京市稀缺算力资源，北京数据集团控股赋能        个股研报  ...          中邮证券    IT服务Ⅱ  https://pdf.dfcfw.com/pdf/H3_AP202605151822359...\n1   20260516                                   科技行情结束了吗？        宏观研究  ...          华金证券      NaN  https://pdf.dfcfw.com/pdf/H3_AP202605161822376...",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261204')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261204', end_date='20261204')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261204',\n    end_date='20261204',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261209')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261209', end_date='20261209')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261209',\n    end_date='20261209',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5601,7 +5851,7 @@ API_CONFIG.push({
     "url",
     "pdf_url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261204', end_date='20261204')\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261209', end_date='20261209')\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"monetary_policy\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"start_date\":\"20240101\",\"end_date\":\"20260630\"}\n  }'",
   "returnFields": [
     {
@@ -5631,7 +5881,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "    pub_date                                              title                                                url                                            pdf_url\n0  20250213                            2024年第四季度中国货币政策执行报告  https://www.pbc.gov.cn/...  https://www.pbc.gov.cn/.../2025021315525735121.pdf\n1  20241108                            2024年第三季度中国货币政策执行报告  https://www.pbc.gov.cn/...  https://www.pbc.gov.cn/.../2024110815525735121.pdf",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261204', end_date='20261204')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261209', end_date='20261209')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5696,7 +5946,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261204",
+    "trade_date": "20261209",
     "limit": 1000,
     "offset": 0
   },
@@ -5708,8 +5958,8 @@ API_CONFIG.push({
     "a",
     "pub_time"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261204', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261204', end_date='20261204')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261204', end_date='20261204')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261204', end_date='20261204')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sh\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261204\",\"limit\":1000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261209', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261209', end_date='20261209')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261209', end_date='20261209')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261209', end_date='20261209')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sh\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261209\",\"limit\":1000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -5743,7 +5993,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code   name trade_date                                                  q                                                  a \n0  600509.SH 天富能源   20260512  请问董秘贵公司供应云计算基地电力有多大规模了，公司有计划自己做云计算吗这样不是更好的切合公司...  投资者您好，公司暂无相关计划，目前公司大数据服务相关的供电客户包括新疆泽峰云谷智算科技有限公...   \n1  600704.SH 物产中大   20260512              公司旗下元通电缆是否已参与浙江1000千伏特高压交流环网工程的投标或供货？  截至目前，公司旗下元通电缆暂未参与浙江1000千伏特高压交流环网工程的投标或供货。感谢您的关...   ",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261204', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261204', end_date='20261204')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261204', end_date='20261204')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261204', end_date='20261204')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261209', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261209', end_date='20261209')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261209', end_date='20261209')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261209', end_date='20261209')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5808,7 +6058,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261204",
+    "trade_date": "20261209",
     "limit": 1000,
     "offset": 0
   },
@@ -5821,8 +6071,8 @@ API_CONFIG.push({
     "pub_time",
     "industry"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261204', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261204', end_date='20261204')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261204', end_date='20261204')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261204', end_date='20261204')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sz\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261204\",\"limit\":1000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261209', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261209', end_date='20261209')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261209', end_date='20261209')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261209', end_date='20261209')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sz\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261209\",\"limit\":1000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -5861,7 +6111,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code    name trade_date                                                  q                                                  a             pub_time industry\n0  002916.SZ  深南电路   20260512  您好，贵司在近期的调研以及2025年的年报中均提到“FC-BGA 类封装基板已实现 22 层...  尊敬的投资者，您好。公司广州封装基板项目分两期建设，该项目一期已于2023年10月下旬连线，...  2026-05-12 20:27:39      制造业\n1  300857.SZ  协创数据   20260512                              公司深耕存储产品包括消费级和企业级两大类吗  您好，公司深耕存储产品领域，产品覆盖消费级和企业级两大类，具体情况您可参考公司定期报告和相关...  2026-05-12 20:21:40      制造业",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261204', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261204', end_date='20261204')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261204', end_date='20261204')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261204', end_date='20261204')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261209', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261209', end_date='20261209')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261209', end_date='20261209')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261209', end_date='20261209')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5937,7 +6187,7 @@ API_CONFIG.push({
     "curve_term",
     "yield"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261204',\n    end_date='20261204'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261204')\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261209',\n    end_date='20261209'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261209')\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"yc_cb\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"start_date\":\"20260701\",\"end_date\":\"20260707\"}\n  }'",
   "returnFields": [
     {
@@ -5972,7 +6222,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "   trade_date  ts_code curve_name curve_type  curve_term   yield\n0   20260302  1001.CB  中债国债收益率曲线          0        0.25  1.2900\n1   20260302  1001.CB  中债国债收益率曲线          0        0.50  1.2830\n2   20260302  1001.CB  中债国债收益率曲线          0        1.00  1.3093\n3   20260302  1001.CB  中债国债收益率曲线          0        3.00  1.3727\n4   20260302  1001.CB  中债国债收益率曲线          0        5.00  1.5379\n5   20260302  1001.CB  中债国债收益率曲线          0        7.00  1.6589\n6   20260302  1001.CB  中债国债收益率曲线          0       10.00  1.7761\n7   20260302  1001.CB  中债国债收益率曲线          0       30.00  2.2696",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261204',\n    end_date='20261204'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261204')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261209',\n    end_date='20261209'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261209')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -6032,7 +6282,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261204"
+    "trade_date": "20261209"
   },
   "defaultFields": [
     "trade_date",
@@ -6044,8 +6294,8 @@ API_CONFIG.push({
     "float_mv",
     "pre_close"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261204')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_premarket\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261204\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261209')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_premarket\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261209\"}\n  }'",
   "returnFields": [
     {
       "name": "trade_date",
@@ -6089,7 +6339,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  trade_date    ts_code        name  total_share   float_share      total_mv       float_mv  pre_close\n0   20260522  000001.SZ      平安银行  19405918198  19405685028  2.076433e+11  2.076399e+11      10.77",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261204')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261209')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -6107,9 +6357,9 @@ API_CONFIG.push({
     "group": "其他",
     "dateField": "-",
     "codeField": "-",
-    "keyFields": "todayCount, dayCallMax",
+    "keyFields": "todayCount, dayCallMax, todaySolo, todayCredit, todayMinishare, todayTinyshare",
     "account": "是",
-    "note": "-"
+    "note": "账户类接口：today_solo/total_solo=独立权限；today_credit=积分；*独立权限/*积分 为废弃别名"
   },
   "params": [],
   "exampleParams": {},
@@ -6126,7 +6376,15 @@ API_CONFIG.push({
     "remain_days",
     "permissions",
     "apis",
-    "sources"
+    "sources",
+    "today_solo",
+    "total_solo",
+    "today_credit",
+    "total_credit",
+    "today_minishare",
+    "total_minishare",
+    "today_tinyshare",
+    "total_tinyshare"
   ],
   "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.user()\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"user\",\n    \"auth_code\": \"your_token\"\n  }'",
@@ -6171,7 +6429,37 @@ API_CONFIG.push({
     {
       "name": "apis",
       "type": "array",
-      "desc": "已配置的独立权限列表"
+      "desc": "已配置的独立权限列表（含 used_today / day_call_max）"
+    },
+    {
+      "name": "today_solo",
+      "type": "int",
+      "desc": "独立权限今日调用合计（与 sources 中 solo 一致）"
+    },
+    {
+      "name": "total_solo",
+      "type": "int",
+      "desc": "独立权限累计调用"
+    },
+    {
+      "name": "today_credit",
+      "type": "int",
+      "desc": "积分接口今日调用合计"
+    },
+    {
+      "name": "total_credit",
+      "type": "int",
+      "desc": "积分接口累计调用"
+    },
+    {
+      "name": "today_minishare",
+      "type": "int",
+      "desc": "（废弃）同 today_solo"
+    },
+    {
+      "name": "total_minishare",
+      "type": "int",
+      "desc": "（废弃）同 total_solo"
     }
   ]
 });

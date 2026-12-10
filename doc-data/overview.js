@@ -2,17 +2,18 @@
  * 接口总览（由 scripts/gen-doc.js 生成，勿手工修改）
  */
 const OVERVIEW_SUMMARY = {
-  "total": 60,
+  "total": 59,
   "catalogCredit": 104,
   "bySource": {
     "credit": 104,
-    "solo": 56
+    "solo": 55
   },
   "overlap_credit_hidden": [],
   "mini_doc_excluded": [
     "stock_list",
     "rt_k_v2",
     "rt_hk_k_v2",
+    "hk_daily_adj",
     "day_call",
     "stk_mins_v2"
   ],
@@ -169,7 +170,7 @@ const OVERVIEW_SUMMARY = {
     },
     {
       "title": "港股",
-      "count": 6,
+      "count": 5,
       "apis": [
         {
           "id": "rt_hk_k",
@@ -190,11 +191,6 @@ const OVERVIEW_SUMMARY = {
           "id": "hk_daily",
           "code": "hk_daily",
           "name": "港股日线"
-        },
-        {
-          "id": "hk_daily_adj",
-          "code": "hk_daily_adj",
-          "name": "港股复权日线"
         },
         {
           "id": "hk_mins",
@@ -351,14 +347,14 @@ const OVERVIEW_SUMMARY = {
     "行情": 3,
     "基础信息": 7,
     "实时": 26,
-    "港美股": 9,
+    "港美股": 8,
     "资讯": 14,
     "其他": 1
   },
   "bySourceGroup": {
     "solo": {
       "实时": 26,
-      "港美股": 9,
+      "港美股": 8,
       "基础信息": 6,
       "资讯": 14,
       "其他": 1

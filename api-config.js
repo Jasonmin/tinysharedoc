@@ -258,11 +258,6 @@ const NAV_STRUCTURE = [
             "subtitle": "港股日线"
           },
           {
-            "id": "hk_daily_adj",
-            "title": "hk_daily_adj",
-            "subtitle": "港股复权日线"
-          },
-          {
             "id": "hk_mins",
             "title": "hk_mins",
             "subtitle": "港股历史分钟"

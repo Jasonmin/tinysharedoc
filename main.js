@@ -210,6 +210,22 @@
     return normalizeRouteId(String(raw));
   }
 
+  /** 页顶接口名：实时分钟成对时与侧栏一致，展示 rt_min, rt_min_daily 等链接。 */
+  function renderApiKeyHeader(api) {
+    const peers = api && api.apiPeers;
+    if (peers && peers.length > 1) {
+      const links = peers.map((p) => {
+        const cur = api.id === p.id ? ' is-current' : '';
+        return `<a href="#${escapeHtml(p.id)}" class="api-key-link${cur}"><code>${escapeHtml(p.apiName)}</code></a>`;
+      }).join('<span class="nav-code-sep">, </span>');
+      return `<p class="api-key api-key-pair">${links}</p>`;
+    }
+    if (api && (api.subtitle || api.apiName)) {
+      return `<p class="api-key"><code>${escapeHtml(displayApiName(api))}</code></p>`;
+    }
+    return '';
+  }
+
   /** 归一化导航节点：叶子既可能是 id 字符串，也可能是 {id,title,subtitle} 对象。 */
   function leafApi(node) {
     if (typeof node === 'string') return apiById(node);
@@ -768,9 +784,7 @@
       const httpEx = api.httpCode || api.codeHttp || '';
       const parts = [];
       parts.push(`<h2>${escapeHtml(api.title)}</h2>`);
-      if (api.subtitle || api.apiName) {
-        parts.push(`<p class="api-key"><code>${escapeHtml(displayApiName(api))}</code></p>`);
-      }
+      parts.push(renderApiKeyHeader(api));
       if (api.description) parts.push(`<p class="api-desc">${escapeHtml(api.description)}</p>`);
       if (isUserValidityPage(api)) {
         parts.push(renderUserValidityRun(api));
@@ -812,9 +826,7 @@
 
     const parts = [];
     parts.push(`<h2>${escapeHtml(api.title)}</h2>`);
-    if (api.subtitle || api.apiName) {
-      parts.push(`<p class="api-key"><code>${escapeHtml(displayApiName(api))}</code></p>`);
-    }
+    parts.push(renderApiKeyHeader(api));
     parts.push(`<p class="api-desc">${escapeHtml(api.description || '')}</p>`);
 
     parts.push(renderMetaTable(api));
