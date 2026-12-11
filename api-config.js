@@ -178,17 +178,12 @@ const NAV_STRUCTURE = [
         ]
       },
       {
-        "title": "可转债 / LOF",
+        "title": "可转债",
         "children": [
           {
             "id": "rt_cb_k",
             "title": "rt_cb_k",
             "subtitle": "可转债实时日线"
-          },
-          {
-            "id": "rt_lof_k",
-            "title": "rt_lof_k",
-            "subtitle": "LOF 实时日线"
           },
           {
             "id": "rt_cb_min",

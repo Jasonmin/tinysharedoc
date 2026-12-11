@@ -2,17 +2,18 @@
  * 接口总览（由 scripts/gen-doc.js 生成，勿手工修改）
  */
 const OVERVIEW_SUMMARY = {
-  "total": 59,
+  "total": 58,
   "catalogCredit": 104,
   "bySource": {
     "credit": 104,
-    "solo": 55
+    "solo": 54
   },
   "overlap_credit_hidden": [],
   "mini_doc_excluded": [
     "stock_list",
     "rt_k_v2",
     "rt_hk_k_v2",
+    "rt_lof_k",
     "hk_daily_adj",
     "day_call",
     "stk_mins_v2"
@@ -122,18 +123,13 @@ const OVERVIEW_SUMMARY = {
       ]
     },
     {
-      "title": "可转债 / LOF",
-      "count": 5,
+      "title": "可转债",
+      "count": 4,
       "apis": [
         {
           "id": "rt_cb_k",
           "code": "rt_cb_k",
           "name": "可转债实时日线"
-        },
-        {
-          "id": "rt_lof_k",
-          "code": "rt_lof_k",
-          "name": "LOF 实时日线"
         },
         {
           "id": "rt_cb_min",
@@ -346,14 +342,14 @@ const OVERVIEW_SUMMARY = {
   "byGroup": {
     "行情": 3,
     "基础信息": 7,
-    "实时": 26,
+    "实时": 25,
     "港美股": 8,
     "资讯": 14,
     "其他": 1
   },
   "bySourceGroup": {
     "solo": {
-      "实时": 26,
+      "实时": 25,
       "港美股": 8,
       "基础信息": 6,
       "资讯": 14,
