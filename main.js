@@ -743,7 +743,7 @@
   const EXAMPLE_PARAM_KEYS = new Set([
     'ts_code', 'trade_date', 'cal_date', 'date', 'start_date', 'end_date',
     'ann_date', 'month', 'period', 'limit', 'offset', 'exchange',
-    'trade_time', 'freq', 'src', 'keyword', 'fields', 'extFields',
+    'trade_time', 'freq', 'src', 'keyword', 'fields',
     'name', 'market', 'list_status', 'is_hs',
   ]);
 

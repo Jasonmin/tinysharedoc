@@ -11797,11 +11797,6 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "股票代码，支持通配符如 *、3*.SZ、6*.SH 等，或多个代码逗号分隔"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选）：英文段名逗号分隔、中间勿加空格；常用如 date（日期）；买卖五档各档均可追加，如 ask1_p/ask1_v～ask5_p/ask5_v（卖价/量）、bid1_p/bid1_v～bid5_p/bid5_v（买价/量）"
     }
   ],
   "exampleParams": {
@@ -11906,82 +11901,82 @@ API_CONFIG.push({
     {
       "name": "ask2_p",
       "type": "float",
-      "desc": "卖二价，需通过 extFields 请求"
+      "desc": "卖二价"
     },
     {
       "name": "ask2_v",
       "type": "int",
-      "desc": "卖二量，需通过 extFields 请求"
+      "desc": "卖二量"
     },
     {
       "name": "bid2_p",
       "type": "float",
-      "desc": "买二价，需通过 extFields 请求"
+      "desc": "买二价"
     },
     {
       "name": "bid2_v",
       "type": "int",
-      "desc": "买二量，需通过 extFields 请求"
+      "desc": "买二量"
     },
     {
       "name": "ask3_p",
       "type": "float",
-      "desc": "卖三价，需通过 extFields 请求"
+      "desc": "卖三价"
     },
     {
       "name": "ask3_v",
       "type": "int",
-      "desc": "卖三量，需通过 extFields 请求"
+      "desc": "卖三量"
     },
     {
       "name": "bid3_p",
       "type": "float",
-      "desc": "买三价，需通过 extFields 请求"
+      "desc": "买三价"
     },
     {
       "name": "bid3_v",
       "type": "int",
-      "desc": "买三量，需通过 extFields 请求"
+      "desc": "买三量"
     },
     {
       "name": "ask4_p",
       "type": "float",
-      "desc": "卖四价，需通过 extFields 请求"
+      "desc": "卖四价"
     },
     {
       "name": "ask4_v",
       "type": "int",
-      "desc": "卖四量，需通过 extFields 请求"
+      "desc": "卖四量"
     },
     {
       "name": "bid4_p",
       "type": "float",
-      "desc": "买四价，需通过 extFields 请求"
+      "desc": "买四价"
     },
     {
       "name": "bid4_v",
       "type": "int",
-      "desc": "买四量，需通过 extFields 请求"
+      "desc": "买四量"
     },
     {
       "name": "ask5_p",
       "type": "float",
-      "desc": "卖五价，需通过 extFields 请求"
+      "desc": "卖五价"
     },
     {
       "name": "ask5_v",
       "type": "int",
-      "desc": "卖五量，需通过 extFields 请求"
+      "desc": "卖五量"
     },
     {
       "name": "bid5_p",
       "type": "float",
-      "desc": "买五价，需通过 extFields 请求"
+      "desc": "买五价"
     },
     {
       "name": "bid5_v",
       "type": "int",
-      "desc": "买五量，需通过 extFields 请求"
+      "desc": "买五量"
     }
   ],
   "returnExample": "         ts_code   name  pre_close    high    open     low   close        vol     amount  change  pct_chg                 date  ask1_p  ask1_v  bid1_p  bid1_v\n0     000001.SZ   平安银行      10.99   10.97   10.91   10.77   10.82   86927100  943329280   -0.17    -1.55  2026-06-04 15:00:00   10.83   87500   10.82  204900\n1     000002.SZ    万科Ａ       3.28    3.32    3.26    3.17    3.21  181654400  589220670   -0.07    -2.13  2026-06-04 15:00:00    3.22  674600    3.21  262100",
@@ -12012,16 +12007,10 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "股票代码，支持逗号分隔多支，或使用通配符如 *、3*.SZ、6*.SH 等；具体通配规则以服务端/SDK 为准"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选）：英文段名逗号分隔、中间勿加空格；在基础列之外追加返回对应列。常用如 date（数据时间）。"
     }
   ],
   "exampleParams": {
-    "ts_code": "*",
-    "extFields": "date"
+    "ts_code": "*"
   },
   "defaultFields": [
     "ts_code",
@@ -12036,8 +12025,8 @@ API_CONFIG.push({
     "trend",
     "seq"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时集合竞价（通配拉全市场；extFields 追加 date 等扩展列）\ndf = pro.rt_bid(\n    ts_code='*',\n    extFields='date'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_bid\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"*\",\"extFields\":\"date\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时集合竞价（通配拉全市场）\ndf = pro.rt_bid(\n    ts_code='*'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_bid\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"*\"}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -12097,11 +12086,11 @@ API_CONFIG.push({
     {
       "name": "date",
       "type": "string",
-      "desc": "数据时间（通常含日期与时分秒），需通过 extFields 请求"
+      "desc": "数据时间（通常含日期与时分秒）"
     }
   ],
   "returnExample": "        ts_code   name  pre_close  bid_price  pct_chg   vol   amount  unmatched_vol  unmatched_amt  trend  seq                 date\n0     000001.SZ   平安银行      10.99      10.96    -0.27  5249  5752900            784         859264     -1    0  2026-05-18 09:25:00\n1     000002.SZ    万科Ａ       3.78       3.78     0.00  6632  2506900           2995        1132110      0    0  2026-05-18 09:25:00",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时集合竞价（通配拉全市场；extFields 追加 date 等扩展列）\ndf = pro.rt_bid(\n    ts_code='*',\n    extFields='date'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 实时集合竞价（通配拉全市场）\ndf = pro.rt_bid(\n    ts_code='*'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -12372,11 +12361,6 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "ETF 代码，支持通配符如 *、*.SZ、*.SH，或多个代码逗号分隔"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选）：英文段名逗号分隔、中间勿加空格；在基础行情列之外追加返回对应列。常用如 date（数据时间）"
     }
   ],
   "exampleParams": {
@@ -12456,7 +12440,7 @@ API_CONFIG.push({
     {
       "name": "date",
       "type": "string",
-      "desc": "数据时间（含日期与时分秒），需通过 extFields 请求"
+      "desc": "数据时间（含日期与时分秒）"
     }
   ],
   "returnExample": "       ts_code         name  pre_close     high     open     low    close       vol     amount  change  pct_chg                 date\n0     159001.SZ     货币ETF易方达     99.999  100.000  100.000  99.999  100.000   1576100  157612304   0.001   0.0010  2026-07-21 11:30:00\n1     159003.SZ      招商快线ETF     99.999  100.000   99.999  99.999   99.999     77800    7780900   0.000   0.0000  2026-07-21 11:30:00",
@@ -12487,11 +12471,6 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "可转债代码，如 127061.SZ、110073.SH；支持通配符 *、*.SZ、*.SH，或多个代码逗号分隔"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选）：英文段名逗号分隔；在基础行情列之外追加返回对应列。常用如 date（数据时间）、trade_date"
     }
   ],
   "exampleParams": {
@@ -12571,12 +12550,12 @@ API_CONFIG.push({
     {
       "name": "date",
       "type": "string",
-      "desc": "数据时间，需通过 extFields 请求"
+      "desc": "数据时间"
     },
     {
       "name": "trade_date",
       "type": "string",
-      "desc": "交易日期 YYYYMMDD，需通过 extFields 请求"
+      "desc": "交易日期 YYYYMMDD"
     }
   ],
   "returnExample": "       ts_code    name  pre_close     high     open      low    close      vol      amount  change  pct_chg                 date\n0  127061.SZ          112.482  112.794  112.794  112.052  112.194  2746800  30841600.0  -0.288  -0.2560  2026-09-14 10:41:51",
@@ -12724,11 +12703,6 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "板块代码，支持通配符如 * 表示全部，或多个代码逗号分隔"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选）：英文段名逗号分隔、中间勿加空格；在基础行情列之外追加返回对应列。常用如 date（行情时间）。"
     }
   ],
   "exampleParams": {
@@ -12826,7 +12800,7 @@ API_CONFIG.push({
     {
       "name": "date",
       "type": "string",
-      "desc": "时间，需通过 extFields 请求"
+      "desc": "时间"
     }
   ],
   "returnExample": "    ts_code      name category  pre_close     high     open      low    close          vol         amount  change  pct_chg    vr  turnover_rate                 date\n0   BK1713    科技风格  CONCEPT    1157.65  1166.56  1149.66  1122.60  1134.92  11659232100  811927249258  -22.73  -1.9635  3.42           0.99  2026-06-23 15:30:48\n1   BK1714  金融地产风格  CONCEPT    1037.20  1059.53  1035.92  1034.80  1041.55  13463742500  153846688322    4.35   0.4194  0.78           1.42  2026-06-23 15:30:48\n2   BK1715     趋势股  CONCEPT    1121.61  1116.55  1116.55  1073.63  1081.76  13907805400  593577414818  -39.85  -3.5529  7.90           1.27  2026-06-23 15:30:48",
@@ -14661,11 +14635,6 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "美股代码，多个用逗号分隔，如 AAPL,TSLA,GOOGL"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选），如 name"
     }
   ],
   "exampleParams": {
@@ -14771,11 +14740,6 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "指数代码，多个用逗号分隔，如 SPX,DJI,IXIC,NDX；不传或空返回全部"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选），如 name"
     }
   ],
   "exampleParams": {
@@ -14891,11 +14855,6 @@ API_CONFIG.push({
       "name": "fields",
       "type": "string",
       "desc": "返回字段（可选），逗号分隔"
-    },
-    {
-      "name": "extFields",
-      "type": "string",
-      "desc": "扩展字段（可选），如 name、vol_ratio"
     }
   ],
   "exampleParams": {
@@ -17692,35 +17651,12 @@ API_CONFIG.push({
     "group": "其他",
     "dateField": "-",
     "codeField": "-",
-    "keyFields": "todayCount, dayCallMax, todaySolo, todayCredit, todayMinishare, todayTinyshare",
+    "keyFields": "auth_code",
     "account": "是",
-    "note": "账户类接口：today_solo/total_solo=独立权限；today_credit=积分；*独立权限/*积分 为废弃别名"
+    "note": "账户类接口：today_solo/total_solo 为独立权限调用；today_credit/total_credit 为积分调用"
   },
   "params": [],
   "exampleParams": {},
-  "defaultFields": [
-    "auth_code",
-    "masked_key",
-    "active",
-    "status",
-    "credit_tier",
-    "validity_period",
-    "validity_label",
-    "activated_at",
-    "expires_at",
-    "remain_days",
-    "permissions",
-    "apis",
-    "sources",
-    "today_solo",
-    "total_solo",
-    "today_credit",
-    "total_credit",
-    "today_minishare",
-    "total_minishare",
-    "today_tinyshare",
-    "total_tinyshare"
-  ],
   "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.user()\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"user\",\n    \"auth_code\": \"your_token\"\n  }'",
   "liveQueryPanel": {
@@ -17785,16 +17721,6 @@ API_CONFIG.push({
       "name": "total_credit",
       "type": "int",
       "desc": "积分接口累计调用"
-    },
-    {
-      "name": "today_minishare",
-      "type": "int",
-      "desc": "（废弃）同 today_solo"
-    },
-    {
-      "name": "total_minishare",
-      "type": "int",
-      "desc": "（废弃）同 total_solo"
     }
   ]
 });
