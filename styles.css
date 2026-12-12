@@ -425,21 +425,23 @@ a.nav-link-title {
   padding: 12px 14px;
 }
 
-.wechat-contact--sidebar .wechat-contact-label {
+.wechat-contact--sidebar .wechat-contact-row--single {
+  margin-top: 0;
+  gap: 10px;
+  align-items: center;
+}
+
+.wechat-contact-label-inline {
+  flex-shrink: 0;
   font-size: 0.82rem;
   font-weight: 700;
   color: #047857;
 }
 
-.wechat-contact--sidebar .wechat-contact-row {
-  margin-top: 6px;
-  gap: 10px;
-}
-
 .wechat-contact--sidebar .wechat-contact-id {
   flex: 1;
   min-width: 0;
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
