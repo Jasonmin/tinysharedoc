@@ -16095,7 +16095,7 @@ API_CONFIG.push({
   "method": "POST",
   "tokenKey": "auth_code",
   "apiName": "news",
-  "description": "获取新闻短讯、快讯数据，支持按来源筛选；可通过 limit / offset 分批拉取（单次最多 1500 条）。可在下方「在线查询」预览最近 5 条",
+  "description": "获取新闻短讯、快讯数据，支持按来源筛选；来源含新浪财经、东方财富、同花顺、金十数据、华尔街见闻、财联社等。未传 src 时不限来源。可通过 limit / offset 分批拉取（单次最多 1500 条）。可在下方「在线查询」预览最近 5 条。",
   "meta": {
     "group": "资讯",
     "dateField": "datetime",
@@ -16118,7 +16118,7 @@ API_CONFIG.push({
     {
       "name": "src",
       "type": "string",
-      "desc": "可选。新闻来源：sina-新浪财经，wallstreetcn-华尔街见闻，10jqka-同花顺，cls-财联社，eastmoney-东方财富"
+      "desc": "可选。新闻来源：sina-新浪财经，eastmoney-东方财富，10jqka-同花顺，jin10-金十数据（别名 jinshi），wallstreetcn-华尔街见闻，cls-财联社；多个用英文逗号分隔"
     },
     {
       "name": "limit",
@@ -16147,7 +16147,7 @@ API_CONFIG.push({
     "datetime",
     "content"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 快讯\ndf = pro.news(\n    start_date='2025-12-29 00:00:00',\n    end_date='2025-12-29 24:00:00',\n    src='cls',  # 可选：sina/wallstreetcn/10jqka/cls/eastmoney\n    limit=500,\n    offset=0,\n    fields='datetime,content,src'  # 可选；默认 datetime,content\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 快讯\ndf = pro.news(\n    start_date='2025-12-29 00:00:00',\n    end_date='2025-12-29 24:00:00',\n    src='cls',  # 可选：sina/eastmoney/10jqka/jin10(jinshi)/wallstreetcn/cls，逗号可多选\n    limit=500,\n    offset=0,\n    fields='datetime,content,src'  # 可选；默认 datetime,content\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"news\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"start_date\":\"2025-12-29 00:00:00\",\"end_date\":\"2025-12-29 24:00:00\",\"src\":\"cls\",\"limit\":500,\"offset\":0}\n  }'",
   "returnFields": [
     {
@@ -16163,11 +16163,11 @@ API_CONFIG.push({
     {
       "name": "src",
       "type": "string",
-      "desc": "新闻来源代码（默认不返回，需通过 fields 指定）：sina / wallstreetcn / 10jqka / cls / eastmoney"
+      "desc": "新闻来源代码（默认不返回，需通过 fields 指定）：sina / eastmoney / 10jqka / jin10 / wallstreetcn / cls"
     }
   ],
   "returnExample": "   datetime                                            content\n0  2026-03-01 12:08:38  美以开打伊朗 中东航班大乱 受美国与以色列2月28日对伊朗发动袭击影响，中东地区多个国家关闭...\n1  2026-03-01 12:04:58  【特朗普宣称外交解决伊朗问题将\"比以前容易得多\"】财联社3月1日电，在美国和以色列袭击造成伊...\n2  2026-03-01 12:04:41  特朗普宣称外交解决伊朗问题将\"比以前容易得多\" 在美国和以色列袭击造成伊朗最高领袖哈梅内伊遇...",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 快讯\ndf = pro.news(\n    start_date='2025-12-29 00:00:00',\n    end_date='2025-12-29 24:00:00',\n    src='cls',  # 可选：sina/wallstreetcn/10jqka/cls/eastmoney\n    limit=500,\n    offset=0,\n    fields='datetime,content,src'  # 可选；默认 datetime,content\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 快讯\ndf = pro.news(\n    start_date='2025-12-29 00:00:00',\n    end_date='2025-12-29 24:00:00',\n    src='cls',  # 可选：sina/eastmoney/10jqka/jin10(jinshi)/wallstreetcn/cls，逗号可多选\n    limit=500,\n    offset=0,\n    fields='datetime,content,src'  # 可选；默认 datetime,content\n)\nprint(df)"
 });
 
 API_CONFIG.push({
