@@ -24,9 +24,9 @@
         <button type="button" class="doc-trial-claim-btn" id="doc-trial-claim" title="仅独立权限，不含积分接口；每日 30 次，24 小时有效">领取独立权限试用码</button>
         <p class="doc-trial-scope" id="doc-trial-scope">不含积分接口 · 全独立权限 · 30 次/日 · 24h</p>
         <p class="doc-trial-hint" id="doc-trial-hint" hidden></p>
-        <div class="wechat-contact wechat-contact--sidebar" role="note" aria-label="售后微信">
+        <div class="wechat-contact wechat-contact--sidebar" role="note" aria-label="联系微信">
           <div class="wechat-contact-row wechat-contact-row--single">
-            <span class="wechat-contact-label-inline">售后微信</span>
+            <span class="wechat-contact-label-inline">联系微信</span>
             <span class="wechat-contact-id">Aimuen2</span>
             <button type="button" class="wechat-contact-copy" aria-label="复制微信号">复制</button>
           </div>
@@ -64,12 +64,11 @@
             <h2>欢迎使用 tinyshare 数据接口服务</h2>
             <p>
               本服务提供数据接口能力，分两条线：<strong>积分接口</strong>（按档位授权）与 <strong>独立权限</strong>（按接口逐个授权）。
-              HTTP 使用 <code>POST /api</code> 或 <code>POST /api/{接口名}</code>，基址 <strong>http://ts.mintree.site:9091</strong>；也可用 <strong>tinyshare Python SDK</strong>（详见「Python 调用」「HTTP 调用」）。
+              HTTP 使用 <code>POST /api</code> 或 <code>POST /api/{接口名}</code>，基址 <strong>http://ts.mintree.site:9091</strong>；也可用 <strong>tinyshare Python SDK</strong>（详见「调用说明」）。
             </p>
             <p>
               初次使用请先看 <a href="#quick-start" class="welcome-quick-link">快速开始</a>
-              <a href="#python-api" class="welcome-quick-link">Python 调用</a>
-              与 <a href="#http-api" class="welcome-quick-link">HTTP 调用</a>。
+              与 <a href="#call-api" class="welcome-quick-link">调用说明</a>（含 Python / HTTP）。
               已拿到授权码的，在左侧填入后，打开菜单里的「有效期与权限查询」查看到期时间与可调用的接口。
             </p>
             <div class="wechat-contact wechat-contact--featured" role="note" aria-label="售后微信">
@@ -90,9 +89,8 @@
 
   <script src="api-config.js"></script>
   <script src="doc-data/quick-start.js"></script>
-  <script src="doc-data/http-api.js"></script>
+  <script src="doc-data/call-api.js"></script>
   <script src="doc-data/rate-limit.js"></script>
-  <script src="doc-data/python-api.js"></script>
   <script src="doc-data/mcp.js"></script>
   <script src="doc-data/credit-playground.js"></script>
   <script src="doc-data/mini-playground.js"></script>

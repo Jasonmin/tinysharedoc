@@ -59,7 +59,7 @@ API_CONFIG.push({
         '独立权限接口超限时，<code>msg</code> 中会说明「<strong>独立权限调用不计入积分接口合计限额</strong>」，且不会出现 200/240 合计那条。',
         '批量拉数时请控制并发与重试间隔；遇 429 应退避 1 分钟再试，而不是提高 <code>limit</code>。',
       ],
-      link: { id: 'http-api', text: 'HTTP 调用与错误码表' },
+      link: { id: 'call-api', text: 'HTTP 调用与错误码表' },
     },
     {
       title: '5. 与 401 / 403 的区别',

@@ -15,8 +15,7 @@ const SITE_CONFIG = {
 
 const NAV_STRUCTURE = [
   "quick-start",
-  "python-api",
-  "http-api",
+  "call-api",
   "rate-limit",
   "mcp",
   "user",

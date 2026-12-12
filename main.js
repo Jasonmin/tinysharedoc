@@ -204,6 +204,14 @@
     return LEGACY_DOC_IDS[s] || s;
   }
 
+  /** 旧锚点 python-api / http-api 合并为 call-api 的对应标签。 */
+  function parseRouteFromHash(raw) {
+    const s = String(raw || '').trim();
+    if (s === 'http-api') return { id: 'call-api', guideTab: 'http' };
+    if (s === 'python-api') return { id: 'call-api', guideTab: 'python' };
+    return { id: normalizeRouteId(s), guideTab: null };
+  }
+
   /** 对外展示的接口名。 */
   function displayApiName(api) {
     const raw = (api && (api.apiName || api.subtitle)) || '';
@@ -396,6 +404,14 @@
           <td>${escapeHtml(f.desc || '')}</td>
         </tr>`).join('')}
       </tbody></table></div>`;
+  }
+
+  function renderSourceRibbon(api) {
+    const ribbon = api.sourceRibbon;
+    if (!ribbon || !Array.isArray(ribbon.sources) || !ribbon.sources.length) return '';
+    const title = ribbon.title ? `<p class="api-source-ribbon-title">${escapeHtml(ribbon.title)}</p>` : '';
+    const list = ribbon.sources.map((s) => escapeHtml(String(s))).join(' · ');
+    return `<div class="api-source-ribbon" role="note">${title}<p class="api-source-ribbon-sources">${list}</p></div>`;
   }
 
   function renderMetaTable(api) {
@@ -595,7 +611,7 @@
       ];
       parts.push(`<div class="section">
         <h3 class="section-title">积分接口 · 分类概况</h3>
-        <p class="hint">与左侧「积分接口」菜单分类一致；可逐接口查看请求参数与调用示例。</p>
+        <p class="hint">与左侧「积分接口」菜单分类一致；可逐接口查看请求参数与 Python / HTTP 调用示例。</p>
         <div class="overview-summary">${groupRows.map(([label, val]) =>
           `<div class="overview-summary-item"><span>${escapeHtml(String(label))}</span><b>${escapeHtml(String(val))}</b></div>`,
         ).join('')}</div>
@@ -674,13 +690,46 @@
     return parts.join('');
   }
 
-  function renderGuide(api) {
-    const parts = [`<h2>${escapeHtml(api.title)}</h2>`];
-    if (api.description) parts.push(`<p class="api-desc">${withBase(api.description)}</p>`);
+  function renderTabGroup(items) {
+    if (!items || !items.length) return '';
+    if (items.length === 1) return items[0].html;
+    return `<div class="example-tabs" data-example-tabs>
+      <div class="example-tabs-bar" role="tablist">
+        ${items.map((it, i) => `<button type="button" class="example-tab${i === 0 ? ' is-active' : ''}" role="tab" data-tab="${escapeHtml(it.id)}" aria-selected="${i === 0 ? 'true' : 'false'}">${escapeHtml(it.label)}</button>`).join('')}
+      </div>
+      ${items.map((it, i) => `<div class="example-tab-panel${i === 0 ? ' is-active' : ''}" role="tabpanel" data-panel="${escapeHtml(it.id)}">${it.html}</div>`).join('')}
+    </div>`;
+  }
 
-    if (api.overviewSummary) parts.push(renderOverview(api.overviewSummary));
+  function renderExampleCodeTabs(opts) {
+    const items = [];
+    if (opts.python) items.push({ id: 'python', label: 'Python', html: renderCodeBlock(opts.python) });
+    if (opts.httpHtml) items.push({ id: 'http', label: 'HTTP', html: opts.httpHtml });
+    return renderTabGroup(items);
+  }
 
-    for (const sec of api.sections || []) {
+  function renderCallExamplesForApi(api, options) {
+    const opts = options || {};
+    const python = opts.python != null ? opts.python : (api.codePy || api.code || '');
+    const httpEx = opts.http != null ? opts.http : (api.httpCode || api.codeHttp || '');
+    const apiRef = opts.apiRef || api;
+    const apiId = opts.apiIdOverride || api.id || api.apiName;
+    const staticHttp = opts.staticHttp != null ? opts.staticHttp : isUserValidityPage(api);
+    const usePlayground = !staticHttp && httpEx && (opts.playground != null
+      ? opts.playground
+      : apiRef.source === 'solo');
+    let httpHtml = '';
+    if (httpEx) {
+      httpHtml = usePlayground
+        ? renderHttpPlaygroundInner(apiRef, httpEx, apiId)
+        : renderCodeBlock(httpEx);
+    }
+    return renderExampleCodeTabs({ python, httpHtml });
+  }
+
+  function renderGuideSections(sections) {
+    const parts = [];
+    for (const sec of sections || []) {
       parts.push(`<div class="section"><h3 class="section-title">${escapeHtml(sec.title)}</h3>`);
       for (const p of sec.paragraphs || []) {
         parts.push(`<p>${inline(p)}</p>`);
@@ -695,13 +744,12 @@
         parts.push(`<p>${inline(p)}</p>`);
       }
       if (sec.code && !sec.codePy && !sec.codeHttp) parts.push(renderCodeBlock(sec.code));
-      if (sec.codePy) {
-        parts.push('<h4 class="example-subtitle">Python</h4>');
-        parts.push(renderCodeBlock(sec.codePy));
-      }
-      if (sec.codeHttp) {
-        parts.push('<h4 class="example-subtitle">HTTP</h4>');
-        parts.push(renderCodeBlock(sec.codeHttp));
+      if (sec.codePy || sec.codeHttp) {
+        const tabHtml = renderExampleCodeTabs({
+          python: sec.codePy || '',
+          httpHtml: sec.codeHttp ? renderCodeBlock(sec.codeHttp) : '',
+        });
+        if (tabHtml) parts.push(tabHtml);
       }
       if (sec.link) {
         const target = apiById(sec.link.id);
@@ -710,6 +758,25 @@
         }
       }
       parts.push('</div>');
+    }
+    return parts.join('');
+  }
+
+  function renderGuide(api) {
+    const parts = [`<h2>${escapeHtml(api.title)}</h2>`];
+    if (api.description) parts.push(`<p class="api-desc">${withBase(api.description)}</p>`);
+
+    if (api.overviewSummary) parts.push(renderOverview(api.overviewSummary));
+
+    if (api.guideTabs && api.guideTabs.length) {
+      const tabs = api.guideTabs.map((t, i) => ({
+        id: t.id,
+        label: t.label,
+        html: renderGuideSections(t.sections),
+      }));
+      parts.push(`<div class="guide-tabs-wrap">${renderTabGroup(tabs)}</div>`);
+    } else {
+      parts.push(renderGuideSections(api.sections));
     }
     if (api.liveQueryPanel) parts.push(renderLivePanel(api));
     return parts.join('');
@@ -788,12 +855,11 @@
     return true;
   }
 
-  function renderHttpPlayground(api, httpCode, apiIdOverride) {
+  function renderHttpPlaygroundInner(api, httpCode, apiIdOverride) {
     if (!httpCode) return '';
     const id = apiIdOverride || api.id || api.apiName;
     const initial = escapeHtml(curlEditorInitialText(httpCode));
-    return `<h4 class="example-subtitle">HTTP</h4>
-    <div class="http-example-playground" data-example-api="${escapeHtml(id)}">
+    return `<div class="http-example-playground" data-example-api="${escapeHtml(id)}">
       <p class="hint" style="margin:0 0 8px">在下方 curl 的 <code>params</code> 中直接增删改参数；发起调用时使用左侧授权码覆盖请求体中的 <code>auth_code</code>。</p>
       <textarea class="pg-textarea http-curl-editor" rows="10" spellcheck="false">${initial}</textarea>
       <div class="credit-pg-actions">
@@ -802,10 +868,6 @@
       </div>
       <div class="live-query-result hidden" data-example-result></div>
     </div>`;
-  }
-
-  function renderHttpExample(api, httpCode, apiIdOverride) {
-    return renderHttpPlayground(api, httpCode, apiIdOverride);
   }
 
   function renderApi(api) {
@@ -822,8 +884,7 @@
         parts.push(renderUserValidityRun(api));
         parts.push(`<div class="section">
           <h3 class="section-title">调用示例</h3>
-          ${api.codePy ? `<h4 class="example-subtitle">Python</h4>${renderCodeBlock(api.codePy)}` : (api.code ? `<h4 class="example-subtitle">Python</h4>${renderCodeBlock(api.code)}` : '')}
-          ${httpEx ? `<h4 class="example-subtitle">HTTP</h4>${renderCodeBlock(httpEx)}` : ''}
+          ${renderCallExamplesForApi(api, { staticHttp: true })}
           <p class="hint">授权码填在页面左上角；请求体只需 <code>api_name</code> 与 <code>auth_code</code>，无需 <code>params</code>。</p>
         </div>`);
       } else {
@@ -833,23 +894,19 @@
           parts.push(renderUserValidityRun(liveApi));
           parts.push(`<div class="section">
           <h3 class="section-title">调用示例</h3>
-          ${api.codePy ? `<h4 class="example-subtitle">Python</h4>${renderCodeBlock(api.codePy)}` : (api.code ? `<h4 class="example-subtitle">Python</h4>${renderCodeBlock(api.code)}` : '')}
-          ${httpEx ? `<h4 class="example-subtitle">HTTP</h4>${renderCodeBlock(httpEx)}` : ''}
+          ${renderCallExamplesForApi(api, { staticHttp: true })}
         </div>`);
         } else {
           parts.push(`<div class="section">
         <h3 class="section-title">调用示例</h3>
-        ${api.codePy ? `<h4 class="example-subtitle">Python</h4>${renderCodeBlock(api.codePy)}` : (api.code ? `<h4 class="example-subtitle">Python</h4>${renderCodeBlock(api.code)}` : '')}
-        ${httpEx ? renderHttpExample(api, httpEx) : ''}
+        ${renderCallExamplesForApi(api)}
       </div>`);
         }
       }
       if (api.returnExample) {
         parts.push(`<div class="section"><h3 class="section-title">返回示例</h3>${renderCodeBlock(withBase(api.returnExample))}</div>`);
       }
-      if (!api.hideReturnFields) {
-        parts.push(renderReturnFieldsTable(api.returnFields));
-      }
+      parts.push(renderReturnFieldsTable(api.returnFields));
       for (const sec of api.sections || []) {
         parts.push(`<div class="section"><h3 class="section-title">${escapeHtml(sec.title)}</h3>`);
         for (const p of sec.paragraphs || []) parts.push(`<p>${inline(p)}</p>`);
@@ -861,6 +918,7 @@
     const parts = [];
     parts.push(`<h2>${escapeHtml(api.title)}</h2>`);
     parts.push(renderApiKeyHeader(api));
+    parts.push(renderSourceRibbon(api));
     parts.push(`<p class="api-desc">${escapeHtml(api.description || '')}</p>`);
 
     parts.push(renderMetaTable(api));
@@ -872,9 +930,7 @@
       parts.push(`<div class="section doc-variant">
         <h3 class="section-title">${escapeHtml(v0.label)} <code>${escapeHtml(v0.apiName)}</code></h3>
         ${renderParamTable(api.params)}
-        <h4 class="example-subtitle">Python</h4>
-        ${renderCodeBlock(api.code || '')}
-        ${httpEx ? renderHttpExample(api, httpEx) : ''}
+        ${renderCallExamplesForApi(api)}
       </div>`);
     } else {
       parts.push(renderParamTable(api.params));
@@ -887,9 +943,7 @@
       } else {
         parts.push(`<div class="section">
           <h3 class="section-title">调用示例</h3>
-          <h4 class="example-subtitle">Python</h4>
-          ${renderCodeBlock(api.code || '')}
-          ${httpEx ? renderHttpExample(api, httpEx) : ''}
+          ${renderCallExamplesForApi(api)}
         </div>`);
       }
     }
@@ -901,9 +955,13 @@
           <h3 class="section-title">${escapeHtml(v.label)} <code>${escapeHtml(v.apiName)}</code></h3>
           <p class="hint">试调或 HTTP 调用时将 <code>api_name</code> 设为 <code>${escapeHtml(v.apiName)}</code>。</p>
           ${renderParamTable(v.params)}
-          <h4 class="example-subtitle">Python</h4>
-          ${renderCodeBlock(v.code || '')}
-          ${v.httpCode ? renderHttpExample({ id: v.apiName, apiName: v.apiName, tokenKey: api.tokenKey, endpoint: api.endpoint, exampleParams: v.exampleParams || api.exampleParams }, v.httpCode) : ''}
+          ${renderCallExamplesForApi(
+            { code: v.code, httpCode: v.httpCode, codePy: v.code, source: api.source },
+            {
+              apiRef: { id: v.apiName, apiName: v.apiName, tokenKey: api.tokenKey, endpoint: api.endpoint, source: api.source, exampleParams: v.exampleParams || api.exampleParams },
+              apiIdOverride: v.apiName,
+            },
+          )}
         </div>`);
       }
     }
@@ -1200,6 +1258,16 @@
     return `<p class="hint">${baseHint}${extra ? ' ' + extra : ''}</p>`;
   }
 
+  function numField(obj, ...keys) {
+    if (obj == null) return 0;
+    for (const key of keys) {
+      if (obj[key] == null || obj[key] === '') continue;
+      const n = Number(obj[key]);
+      if (Number.isFinite(n)) return n;
+    }
+    return 0;
+  }
+
   /** 将 user 接口返回的一行转成授权信息卡片字段。 */
   function infoFromUserPayload(data) {
     const fields = data.fields || [];
@@ -1247,9 +1315,9 @@
       activated_at: activatedRaw,
       expires_at: expiresRaw,
       remain_days: remainDays,
-      today: 0,
-      total: 0,
-      day_call_max: null,
+      today_solo: numField(obj, 'today_solo', 'today_minishare'),
+      total_solo: numField(obj, 'total_solo', 'total_minishare'),
+      day_call_max: obj.day_call_max != null ? Number(obj.day_call_max) : null,
       sources: obj.sources || [],
       apis: normalizeUserApis(obj.apis, {
         activated_at: activatedRaw,
@@ -1392,8 +1460,10 @@
       const extra = [
         ['有效期', periodHtml, true],
       ];
-      if (info.day_call_max != null) extra.splice(2, 0, ['当日总上限', String(info.day_call_max)]);
-      if (info.today || info.total) extra.splice(extra.length - 1, 0, ['今日 / 累计调用', `${info.today || 0} / ${info.total || 0}`]);
+      extra.splice(2, 0, ['独立今日', String(info.today_solo ?? 0)]);
+      if (info.day_call_max != null && info.day_call_max > 0) {
+        extra.splice(3, 0, ['Key 日限额', String(info.day_call_max)]);
+      }
       rows.push(...extra);
     }
 
@@ -1409,13 +1479,13 @@
     let apisHtml = '';
     if (compact) {
       apisHtml = apis.length
-        ? `<p class="hint" style="margin-top:8px">独立权限 ${apis.length} 个。完整明细在本页下方。</p>`
-        : '';
+        ? `<p class="hint" style="margin-top:8px">独立今日 ${info.today_solo ?? 0} 次；独立权限 ${apis.length} 个。完整明细在本页下方。</p>`
+        : `<p class="hint" style="margin-top:8px">独立今日 ${info.today_solo ?? 0} 次。</p>`;
     } else if (apis.length) {
       apisHtml = `<div class="token-expiry-title" style="margin-top:14px">独立权限（${apis.length}）</div>
         <div class="key-info-table-wrap">
         <table class="params-table key-info-table">
-          <thead><tr><th>接口</th><th>状态</th><th>有效期</th><th>剩余天数</th></tr></thead>
+          <thead><tr><th>接口</th><th>状态</th><th>今日</th><th>有效期</th><th>剩余天数</th></tr></thead>
           <tbody>${apis.map(a => {
             const denied = a.allow === false;
             const state = denied ? '禁止' : (a.expired ? '已过期' : '可用');
@@ -1427,9 +1497,17 @@
             const remainCls = (!denied && !inactive && a.remain_days != null && a.remain_days <= 30)
               ? ' remain-warn' : '';
             const periodOpts = { expired: a.expired, inactive: inactive && !a.expires_at };
+            const used = a.used_today != null ? Number(a.used_today) : 0;
+            const cap = a.day_call_max != null ? Number(a.day_call_max) : 0;
+            let todayCell = String(used);
+            if (cap > 0) todayCell = `${used} / ${cap}`;
+            else if (cap === 0 && a.api_key === 'all' && info.day_call_max > 0) {
+              todayCell = `${used} / ${info.day_call_max}`;
+            }
             return `<tr class="${a.expired || denied ? 'row-expired' : ''}">
               <td><code>${escapeHtml(keyText)}</code>${a.title ? `<br><span class="hint">${escapeHtml(a.title)}</span>` : ''}</td>
               <td>${escapeHtml(state)}</td>
+              <td class="num">${escapeHtml(todayCell)}</td>
               <td class="period-cell">${fmtPeriodCell(a.activated_at, a.expires_at, periodOpts)}</td>
               <td class="remain-cell${remainCls}">${escapeHtml(remainText)}</td>
             </tr>`;
@@ -1618,15 +1696,46 @@
    */
   function navigateToDocHash(href) {
     const raw = decodeURIComponent(String(href || '').replace(/^#/, ''));
-    const id = normalizeRouteId(raw);
+    const { id, guideTab } = parseRouteFromHash(raw);
     if (!id) return;
     const next = '#' + id;
-    if (location.hash === next) showApi(id);
+    if (location.hash === next) showApi(id, guideTab);
     else location.hash = next;
   }
 
-  function showApi(id) {
-    id = normalizeRouteId(id);
+  function bindExampleTabs(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-example-tabs]').forEach((wrap) => {
+      const tabs = wrap.querySelectorAll('.example-tab');
+      const panels = wrap.querySelectorAll('.example-tab-panel');
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.dataset.tab;
+          tabs.forEach((t) => {
+            const on = t === btn;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tabId));
+        });
+      });
+    });
+  }
+
+  function activateExampleTab(root, tabId) {
+    if (!root || !tabId) return;
+    const btn = root.querySelector(`[data-example-tabs] .example-tab[data-tab="${tabId}"]`);
+    if (btn) btn.click();
+  }
+
+  function showApi(id, guideTab) {
+    if (guideTab == null && typeof id === 'string') {
+      const parsed = parseRouteFromHash(id);
+      id = parsed.id;
+      guideTab = parsed.guideTab;
+    } else {
+      id = normalizeRouteId(id);
+    }
     const welcome = document.getElementById('welcome');
     const content = document.getElementById('api-content');
     const api = apiById(id);
@@ -1655,13 +1764,18 @@
     content.innerHTML = renderApi(api);
     document.getElementById('mobile-topbar-title').textContent = api.title;
 
+    bindExampleTabs(content);
+    if (guideTab) activateExampleTab(content, guideTab);
+
     // 绑定复制按钮
     content.querySelectorAll('.code-copy-btn').forEach(btn => {
       btn.onclick = () => copyCode(btn);
     });
 
     content.querySelectorAll('.http-example-playground').forEach((pg) => {
-      bindHttpCurlPlayground(pg, api);
+      const apiId = pg.getAttribute('data-example-api');
+      const pgApi = apiId ? apiById(apiId) || api : api;
+      bindHttpCurlPlayground(pg, pgApi);
     });
 
     // 绑定试调按钮
@@ -1735,7 +1849,7 @@
   function renderWelcomeCatalog() {
     const box = document.getElementById('welcome-catalog');
     if (!box) return;
-    const quick = ['quick-start', 'python-api', 'http-api', 'rate-limit', 'mcp', 'user', 'overview']
+    const quick = ['quick-start', 'call-api', 'rate-limit', 'mcp', 'user', 'overview']
       .map(id => apiById(id)).filter(Boolean);
     box.innerHTML = `<div class="welcome-catalog-title">从这里开始</div>
       <div class="welcome-catalog-grid">
@@ -1931,19 +2045,20 @@
 
     window.addEventListener('hashchange', () => {
       const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
-      const id = normalizeRouteId(raw);
-      if (raw && raw !== id && location.hash !== '#' + id) {
-        location.replace('#' + id);
+      const { id, guideTab } = parseRouteFromHash(raw);
+      if ((raw === 'python-api' || raw === 'http-api') && location.hash !== '#call-api') {
+        location.replace('#call-api');
+        showApi('call-api', guideTab);
         return;
       }
-      showApi(id);
+      showApi(id, guideTab);
     });
 
     renderNav();
     renderWelcomeCatalog();
 
-    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
-    showApi(id || '');
+    const { id, guideTab } = parseRouteFromHash(decodeURIComponent(location.hash.replace(/^#/, '')));
+    showApi(id || '', guideTab);
   }
 
   if (document.readyState === 'loading') {

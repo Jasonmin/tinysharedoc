@@ -485,6 +485,54 @@ a.nav-link-title {
   background: #047857;
 }
 
+.example-tabs {
+  margin-top: 8px;
+}
+
+.guide-tabs-wrap .example-tabs {
+  margin-top: 16px;
+}
+
+.example-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.example-tab {
+  margin: 0 0 -1px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 6px 6px 0 0;
+}
+
+.example-tab:hover {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.example-tab.is-active {
+  color: var(--accent, #2563eb);
+  border-bottom-color: var(--accent, #2563eb);
+}
+
+.example-tab-panel {
+  display: none;
+}
+
+.example-tab-panel.is-active {
+  display: block;
+}
+
 .mobile-wechat-btn {
   display: none;
 }
