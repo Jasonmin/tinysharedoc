@@ -420,6 +420,34 @@ a.nav-link-title {
   margin-top: 8px;
 }
 
+.wechat-contact--sidebar {
+  margin-top: 12px;
+  padding: 12px 14px;
+}
+
+.wechat-contact--sidebar .wechat-contact-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #047857;
+}
+
+.wechat-contact--sidebar .wechat-contact-row {
+  margin-top: 6px;
+  gap: 10px;
+}
+
+.wechat-contact--sidebar .wechat-contact-id {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.wechat-contact--sidebar .wechat-contact-copy {
+  padding: 6px 14px;
+  font-size: 0.78rem;
+}
+
 .wechat-contact-id {
   flex: 1;
   min-width: 0;
