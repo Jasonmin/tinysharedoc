@@ -1,6 +1,6 @@
 /**
  * 接口文档（由 scripts/gen-doc.js 生成，勿手工修改）
- * 共 158 个接口。
+ * 共 264 个接口。
  */
 API_CONFIG.push({
   "id": "daily",
@@ -12,7 +12,7 @@ API_CONFIG.push({
   "method": "POST",
   "tokenKey": "auth_code",
   "apiName": "daily",
-  "description": "A股日线。积分接口，POST /api",
+  "description": "日线行情。积分接口，POST /api",
   "meta": {
     "group": "行情",
     "dateField": "trade_date",
@@ -23,24 +23,34 @@ API_CONFIG.push({
   },
   "params": [
     {
-      "name": "ts_code",
-      "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
-    },
-    {
       "name": "trade_date",
       "type": "string",
-      "desc": "可选。交易日期，格式 YYYYMMDD"
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
     },
     {
       "name": "limit",
       "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
     },
     {
       "name": "offset",
       "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
     },
     {
       "name": "fields",
@@ -49,24 +59,198 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ts_code": "600000.SH",
-    "trade_date": "20261210"
+    "trade_date": "20261211"
   },
-  "defaultFields": [
-    "ts_code",
-    "trade_date",
-    "open",
-    "high",
-    "low",
-    "close",
-    "pre_close",
-    "change",
-    "pct_chg",
-    "vol",
-    "amount"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "weekly",
+  "title": "A股周线",
+  "subtitle": "weekly",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "weekly",
+  "description": "周线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261210\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261210\"}\n  }'"
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.weekly(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"weekly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "monthly",
+  "title": "A股月线",
+  "subtitle": "monthly",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "monthly",
+  "description": "月线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "daily_basic",
+  "title": "每日指标",
+  "subtitle": "daily_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "daily_basic",
+  "description": "每日指标。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily_basic(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
 });
 
 API_CONFIG.push({
@@ -90,6 +274,719 @@ API_CONFIG.push({
   },
   "params": [
     {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.adj_factor(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"adj_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_factor_pro",
+  "title": "技术面因子(专业)",
+  "subtitle": "stk_factor_pro",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_factor_pro",
+  "description": "股票专业因子。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "复权 + 技术指标，体积大"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_weekly_monthly",
+  "title": "股票周/月线行情",
+  "subtitle": "stk_weekly_monthly",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_weekly_monthly",
+  "description": "周月线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date, freq",
+    "account": "否",
+    "note": "freq 必填 week/month；单页上限6000"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_weekly_monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_weekly_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "limit_list_d",
+  "title": "涨跌停列表",
+  "subtitle": "limit_list_d",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "limit_list_d",
+  "description": "涨跌停列表。 字段数 18。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, limit",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list_d(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "daily_info",
+  "title": "市场交易统计",
+  "subtitle": "daily_info",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "daily_info",
+  "description": "每日信息。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily_info(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily_info\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "sz_daily_info",
+  "title": "深圳市场统计",
+  "subtitle": "sz_daily_info",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "sz_daily_info",
+  "description": "深市每日信息。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sz_daily_info(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sz_daily_info\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "bak_daily",
+  "title": "备用行情",
+  "subtitle": "bak_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "bak_daily",
+  "description": "备用日线。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bak_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bak_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "block_trade",
+  "title": "大宗交易",
+  "subtitle": "block_trade",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "block_trade",
+  "description": "大宗交易。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, row_key",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.block_trade(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"block_trade\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "limit_step",
+  "title": "涨停连板",
+  "subtitle": "limit_step",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "limit_step",
+  "description": "涨停梯队。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_step(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_step\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_limit",
+  "title": "每日涨跌停价格",
+  "subtitle": "stk_limit",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_limit",
+  "description": "涨跌停价。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 8000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_limit(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_limit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "suspend_d",
+  "title": "每日停复牌",
+  "subtitle": "suspend_d",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "suspend_d",
+  "description": "每日停复牌。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date, suspend_type",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.suspend_d(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"suspend_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "namechange",
+  "title": "股票名称变更",
+  "subtitle": "namechange",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "namechange",
+  "description": "股票曾用名。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "start_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, start_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.namechange(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"namechange\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_auction",
+  "title": "每日集合竞价",
+  "subtitle": "stk_auction",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_auction",
+  "description": "每日集合竞价。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
       "name": "ts_code",
       "type": "string",
       "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
@@ -117,15 +1014,11 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261210"
+    "trade_date": "20261211"
   },
-  "defaultFields": [
-    "ts_code",
-    "trade_date",
-    "adj_factor"
-  ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.adj_factor(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261210\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"adj_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261210\"}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_auction(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_auction\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
 });
 
 API_CONFIG.push({
@@ -206,17 +1099,9 @@ API_CONFIG.push({
   "exampleParams": {
     "list_status": "L"
   },
-  "defaultFields": [
-    "ts_code",
-    "symbol",
-    "name",
-    "area",
-    "industry",
-    "market",
-    "list_date"
-  ],
   "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stock_basic(exchange='', list_status='L', fields='ts_code,symbol,name,area,industry,list_date')\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stock_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"list_status\":\"L\"}\n  }'",
+  "hideReturnFields": true,
   "returnFields": [
     {
       "name": "ts_code",
@@ -301,23 +1186,589 @@ API_CONFIG.push({
 });
 
 API_CONFIG.push({
-  "id": "index_daily",
-  "title": "指数日线",
-  "subtitle": "index_daily",
+  "id": "stock_company",
+  "title": "上市公司基本信息",
+  "subtitle": "stock_company",
   "source": "credit",
   "sourceLabel": "积分接口",
   "endpoint": "/api",
   "method": "POST",
   "tokenKey": "auth_code",
-  "apiName": "index_daily",
-  "description": "指数日线。积分接口，POST /api",
+  "apiName": "stock_company",
+  "description": "上市公司基本信息。积分接口，POST /api",
   "meta": {
-    "group": "行情",
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stock_company(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stock_company\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "trade_cal",
+  "title": "交易日历",
+  "subtitle": "trade_cal",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "trade_cal",
+  "description": "交易日历。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "cal_date",
+    "codeField": "exchange",
+    "keyFields": "exchange, cal_date",
+    "account": "否",
+    "note": "未传 exchange 默认 SSE"
+  },
+  "params": [
+    {
+      "name": "exchange",
+      "type": "string",
+      "desc": "交易所：SSE 上交所 / SZSE 深交所 / HKEX 港交所"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "exchange": "SSE",
+    "start_date": "20240101",
+    "end_date": "20241231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.trade_cal(\n    exchange=\"SSE\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"trade_cal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"exchange\":\"SSE\",\"start_date\":\"20240101\",\"end_date\":\"20241231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hs_const",
+  "title": "沪深股通成分",
+  "subtitle": "hs_const",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hs_const",
+  "description": "沪深港通成分。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "in_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, hs_type, in_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hs_const(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hs_const\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_basic",
+  "title": "指数基本信息",
+  "subtitle": "index_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_basic",
+  "description": "指数基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 8000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_classify",
+  "title": "申万行业分类",
+  "subtitle": "index_classify",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_classify",
+  "description": "指数分类。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "index_code",
+    "keyFields": "index_code, industry_name, level",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_classify(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_classify\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_basic",
+  "title": "基金列表",
+  "subtitle": "fund_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_basic",
+  "description": "基金基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 15000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "etf_basic",
+  "title": "ETF 列表",
+  "subtitle": "etf_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "etf_basic",
+  "description": "ETF 基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_basic",
+  "title": "可转债基本信息",
+  "subtitle": "cb_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_basic",
+  "description": "可转债基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_basic",
+  "title": "期货合约信息",
+  "subtitle": "fut_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_basic",
+  "description": "期货合约基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, list_status",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "opt_basic",
+  "title": "期权合约信息",
+  "subtitle": "opt_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "opt_basic",
+  "description": "期权基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.opt_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"opt_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow",
+  "title": "个股资金流向",
+  "subtitle": "moneyflow",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow",
+  "description": "个股资金流向。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
     "dateField": "trade_date",
     "codeField": "ts_code",
     "keyFields": "ts_code, trade_date",
     "account": "否",
     "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ccass_hold_detail",
+  "title": "沪深港通持股明细",
+  "subtitle": "ccass_hold_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ccass_hold_detail",
+  "description": "沪深港通持股明细。积分接口，POST /api。物理 尚未建表，策略里默认未开通",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, col_participant_code",
+    "account": "否",
+    "note": "物理 尚未建表，策略里默认未开通"
   },
   "params": [
     {
@@ -348,23 +1799,9978 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261210"
+    "trade_date": "20261211"
   },
-  "defaultFields": [
-    "ts_code",
-    "trade_date",
-    "close",
-    "open",
-    "high",
-    "low",
-    "pre_close",
-    "change",
-    "pct_chg",
-    "vol",
-    "amount"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ccass_hold_detail(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ccass_hold_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow_dc",
+  "title": "",
+  "subtitle": "moneyflow_dc",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow_dc",
+  "description": "积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261210\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261210\"}\n  }'"
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_dc(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow_hsgt",
+  "title": "沪深港通资金流向",
+  "subtitle": "moneyflow_hsgt",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow_hsgt",
+  "description": "沪深港通资金流向。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "-",
+    "keyFields": "trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_hsgt(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_hsgt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "margin",
+  "title": "融资融券汇总",
+  "subtitle": "margin",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "margin",
+  "description": "融资融券汇总。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "-",
+    "keyFields": "exchange_id, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "margin_secs",
+  "title": "融资融券标的",
+  "subtitle": "margin_secs",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "margin_secs",
+  "description": "融资融券标的。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_secs(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_secs\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "margin_detail",
+  "title": "融资融券明细",
+  "subtitle": "margin_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "margin_detail",
+  "description": "融资融券交易明细。 字段数 11。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "top_list",
+  "title": "龙虎榜每日明细",
+  "subtitle": "top_list",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "top_list",
+  "description": "龙虎榜每日明细。 字段数 15。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, reason",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top_list(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "top_inst",
+  "title": "龙虎榜机构成交明细",
+  "subtitle": "top_inst",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "top_inst",
+  "description": "龙虎榜机构席位。 字段数 10。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, exalter, side",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top_inst(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top_inst\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "limit_list_ths",
+  "title": "同花顺涨跌停榜单",
+  "subtitle": "limit_list_ths",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "limit_list_ths",
+  "description": "同花顺涨跌停。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, limit_type",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ggt_daily",
+  "title": "港股通每日成交",
+  "subtitle": "ggt_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ggt_daily",
+  "description": "港股通每日成交。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "-",
+    "keyFields": "trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ggt_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ggt_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ggt_top10",
+  "title": "港股通十大成交",
+  "subtitle": "ggt_top10",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ggt_top10",
+  "description": "港股通十大成交股。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, market_type",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ggt_top10(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ggt_top10\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hsgt_top10",
+  "title": "沪深股通十大成交",
+  "subtitle": "hsgt_top10",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hsgt_top10",
+  "description": "沪深股通十大成交。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, market_type",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hsgt_top10(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hsgt_top10\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_holdertrade",
+  "title": "股东增减持",
+  "subtitle": "stk_holdertrade",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_holdertrade",
+  "description": "股东增减持。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ann_date, ts_code, row_key",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_holdertrade(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_holdertrade\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "share_float",
+  "title": "限售股解禁",
+  "subtitle": "share_float",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "share_float",
+  "description": "限售股解禁。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, row_key",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.share_float(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"share_float\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "pledge_stat",
+  "title": "股权质押统计",
+  "subtitle": "pledge_stat",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "pledge_stat",
+  "description": "股权质押统计。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "报告期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "end_date": "20260630"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.pledge_stat(\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"pledge_stat\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"end_date\":\"20260630\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "pledge_detail",
+  "title": "股权质押明细",
+  "subtitle": "pledge_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "pledge_detail",
+  "description": "股权质押明细。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, holder_name",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.pledge_detail(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"pledge_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "repurchase",
+  "title": "股票回购",
+  "subtitle": "repurchase",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "repurchase",
+  "description": "股票回购。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, end_date, proc",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.repurchase(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"repurchase\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dividend",
+  "title": "分红送股",
+  "subtitle": "dividend",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dividend",
+  "description": "分红送股。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, div_proc, ann_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dividend(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dividend\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_holdernumber",
+  "title": "股东户数",
+  "subtitle": "stk_holdernumber",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_holdernumber",
+  "description": "股东户数。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_holdernumber(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_holdernumber\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "top10_holders",
+  "title": "前十大股东",
+  "subtitle": "top10_holders",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "top10_holders",
+  "description": "十大股东。 字段数 9。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date, holder_name",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top10_holders(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top10_holders\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "top10_floatholders",
+  "title": "前十大流通股东",
+  "subtitle": "top10_floatholders",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "top10_floatholders",
+  "description": "十大流通股东。 字段数 9。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date, holder_name",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top10_floatholders(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top10_floatholders\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_holding",
+  "title": "期货持仓明细",
+  "subtitle": "fut_holding",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_holding",
+  "description": "期货持仓。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "symbol",
+    "keyFields": "trade_date, symbol, broker",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_holding(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_holding\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_managers",
+  "title": "上市公司管理层",
+  "subtitle": "stk_managers",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_managers",
+  "description": "高管持股。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, name",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_managers(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_managers\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_rewards",
+  "title": "管理层薪酬和持股",
+  "subtitle": "stk_rewards",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_rewards",
+  "description": "股权激励。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, name",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "必填。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 4000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_rewards(\n    ts_code=\"600519.SH\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_rewards\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stock_st",
+  "title": "ST 股票列表",
+  "subtitle": "stock_st",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stock_st",
+  "description": "ST 标记。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stock_st(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stock_st\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "sw_daily",
+  "title": "申万行业日线",
+  "subtitle": "sw_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "sw_daily",
+  "description": "申万行业日线。 字段数 15。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sw_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sw_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ths_daily",
+  "title": "同花顺板块日线",
+  "subtitle": "ths_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ths_daily",
+  "description": "同花顺日线。 字段数 14。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ths_index",
+  "title": "同花顺板块指数",
+  "subtitle": "ths_index",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ths_index",
+  "description": "同花顺指数。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_index(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ths_member",
+  "title": "同花顺板块成分",
+  "subtitle": "ths_member",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ths_member",
+  "description": "同花顺板块成分。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, con_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_member(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cyq_perf",
+  "title": "每日筹码及胜率",
+  "subtitle": "cyq_perf",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cyq_perf",
+  "description": "筹码分布表现。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cyq_perf(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cyq_perf\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cyq_chips",
+  "title": "每日筹码分布",
+  "subtitle": "cyq_chips",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cyq_chips",
+  "description": "筹码分布。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date, price",
+    "account": "否",
+    "note": "全市场耗时长"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "必填。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cyq_chips(\n    ts_code=\"600519.SH\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cyq_chips\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dc_member",
+  "title": "",
+  "subtitle": "dc_member",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dc_member",
+  "description": "同步后仅保留最近 30 天。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, con_code",
+    "account": "否",
+    "note": "滚动窗口表"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 8000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_member(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dc_daily",
+  "title": "",
+  "subtitle": "dc_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dc_daily",
+  "description": "字段数 13。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 2000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "etf_sh_cons",
+  "title": "上交所 ETF 成分",
+  "subtitle": "etf_sh_cons",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "etf_sh_cons",
+  "description": "上交所 ETF 成分。 同步后仅保留最近 30 天。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, con_code, trade_date",
+    "account": "否",
+    "note": "滚动窗口表；单页上限3000条"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_sh_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_sh_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "etf_sz_cons",
+  "title": "深交所 ETF 成分",
+  "subtitle": "etf_sz_cons",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "etf_sz_cons",
+  "description": "深交所 ETF 成分。 同步后仅保留最近 30 天。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, con_code, trade_date",
+    "account": "否",
+    "note": "滚动窗口表；单页上限3000条"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_sz_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_sz_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "tdx_member",
+  "title": "通达信板块成分",
+  "subtitle": "tdx_member",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "tdx_member",
+  "description": "通达信板块成分。 同步后仅保留最近 30 天。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, con_code, trade_date",
+    "account": "否",
+    "note": "滚动窗口表"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tdx_member(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tdx_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "income",
+  "title": "利润表",
+  "subtitle": "income",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "income",
+  "description": "利润表。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, report_type, ann_date",
+    "account": "否",
+    "note": "按报告期整体拉取"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "desc": "报告期，格式 YYYYMMDD，如 20240630（优先于 start_date/end_date）"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。报告期开始，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。报告期结束，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH",
+    "period": "20260630"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.income(\n    ts_code=\"600519.SH\",\n    period=\"20260630\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"income\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\",\"period\":\"20260630\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "balancesheet",
+  "title": "资产负债表",
+  "subtitle": "balancesheet",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "balancesheet",
+  "description": "资产负债表。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, report_type, ann_date",
+    "account": "否",
+    "note": "按报告期整体拉取"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "desc": "报告期，格式 YYYYMMDD，如 20240630（优先于 start_date/end_date）"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。报告期开始，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。报告期结束，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH",
+    "period": "20260630"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.balancesheet(\n    ts_code=\"600519.SH\",\n    period=\"20260630\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"balancesheet\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\",\"period\":\"20260630\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cashflow",
+  "title": "现金流量表",
+  "subtitle": "cashflow",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cashflow",
+  "description": "现金流量表。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, report_type, ann_date",
+    "account": "否",
+    "note": "按报告期整体拉取"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "desc": "报告期，格式 YYYYMMDD，如 20240630（优先于 start_date/end_date）"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。报告期开始，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。报告期结束，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH",
+    "period": "20260630"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cashflow(\n    ts_code=\"600519.SH\",\n    period=\"20260630\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cashflow\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\",\"period\":\"20260630\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fina_indicator",
+  "title": "财务指标",
+  "subtitle": "fina_indicator",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fina_indicator",
+  "description": "财务指标。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date",
+    "account": "否",
+    "note": "按报告期整体拉取"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "desc": "报告期，格式 YYYYMMDD，如 20240630（优先于 start_date/end_date）"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。报告期开始，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。报告期结束，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH",
+    "period": "20260630"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_indicator(\n    ts_code=\"600519.SH\",\n    period=\"20260630\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_indicator\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\",\"period\":\"20260630\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fina_mainbz",
+  "title": "主营业务构成",
+  "subtitle": "fina_mainbz",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fina_mainbz",
+  "description": "主营业务构成。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, bz_item",
+    "account": "否",
+    "note": "按报告期整体拉取，type=P/D/I"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "desc": "报告期，格式 YYYYMMDD，如 20240630（优先于 start_date/end_date）"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。报告期开始，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。报告期结束，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH",
+    "period": "20260630"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_mainbz(\n    ts_code=\"600519.SH\",\n    period=\"20260630\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_mainbz\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\",\"period\":\"20260630\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fina_audit",
+  "title": "财务审计意见",
+  "subtitle": "fina_audit",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fina_audit",
+  "description": "财务审计意见。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_audit(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_audit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "forecast",
+  "title": "业绩预告",
+  "subtitle": "forecast",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "forecast",
+  "description": "业绩预告。 字段数 12。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, end_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.forecast(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"forecast\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "disclosure_date",
+  "title": "财报披露计划",
+  "subtitle": "disclosure_date",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "disclosure_date",
+  "description": "财报披露日期。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.disclosure_date(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"disclosure_date\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_daily",
+  "title": "基金日线",
+  "subtitle": "fund_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_daily",
+  "description": "基金日线行情。 字段数 11。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_nav",
+  "title": "基金净值",
+  "subtitle": "fund_nav",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_nav",
+  "description": "基金净值。 字段数 9。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "nav_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, nav_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "nav_date",
+      "type": "string",
+      "desc": "净值日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "nav_date": "20260828"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_nav(\n    nav_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_nav\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"nav_date\":\"20260828\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_share",
+  "title": "基金规模",
+  "subtitle": "fund_share",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_share",
+  "description": "基金份额。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_share(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_adj",
+  "title": "基金复权因子",
+  "subtitle": "fund_adj",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_adj",
+  "description": "基金复权因子。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_adj(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_portfolio",
+  "title": "基金持仓",
+  "subtitle": "fund_portfolio",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_portfolio",
+  "description": "基金持仓。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, end_date, symbol",
+    "account": "否",
+    "note": "按公告日拉取"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_portfolio(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_portfolio\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_daily",
+  "title": "指数日线",
+  "subtitle": "index_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_daily",
+  "description": "指数日线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 8000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_weekly",
+  "title": "指数周线",
+  "subtitle": "index_weekly",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_weekly",
+  "description": "指数周线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_weekly(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_weekly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_monthly",
+  "title": "指数月线",
+  "subtitle": "index_monthly",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_monthly",
+  "description": "指数月线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_global",
+  "title": "国际指数",
+  "subtitle": "index_global",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_global",
+  "description": "全球指数行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_global(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_global\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_weight",
+  "title": "指数成分和权重",
+  "subtitle": "index_weight",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_weight",
+  "description": "指数成分和权重。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "index_code",
+    "keyFields": "index_code, con_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_weight(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_weight\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ci_daily",
+  "title": "中信行业指数日线",
+  "subtitle": "ci_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ci_daily",
+  "description": "中证指数日线。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ci_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ci_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_daily",
+  "title": "期货日线",
+  "subtitle": "fut_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_daily",
+  "description": "期货日线行情。 字段数 15。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_settle",
+  "title": "期货结算参数",
+  "subtitle": "fut_settle",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_settle",
+  "description": "期货结算参数。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_settle(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_settle\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "opt_daily",
+  "title": "期权日线",
+  "subtitle": "opt_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "opt_daily",
+  "description": "期权日线行情。 字段数 13。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.opt_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"opt_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_factor_pro",
+  "title": "基金技术因子",
+  "subtitle": "fund_factor_pro",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_factor_pro",
+  "description": "基金专业因子。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_daily",
+  "title": "可转债日线",
+  "subtitle": "cb_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_daily",
+  "description": "可转债日线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "repo_daily",
+  "title": "债券回购日线",
+  "subtitle": "repo_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "repo_daily",
+  "description": "债券回购日行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.repo_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"repo_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fx_daily",
+  "title": "外汇日线",
+  "subtitle": "fx_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fx_daily",
+  "description": "外汇日线行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fx_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fx_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "sge_daily",
+  "title": "上海黄金交易所日线",
+  "subtitle": "sge_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "sge_daily",
+  "description": "上金所日行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sge_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sge_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "new_share",
+  "title": "IPO 新股列表",
+  "subtitle": "new_share",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "new_share",
+  "description": "新股上市。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "ipo_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ipo_date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 2000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.new_share(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"new_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "report_rc",
+  "title": "券商盈利预测",
+  "subtitle": "report_rc",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "report_rc",
+  "description": "研究报告。 字段数 23。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "report_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, report_date, org_name, quarter",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "report_date",
+      "type": "string",
+      "desc": "报告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 5000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "report_date": "20260828"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.report_rc(\n    report_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"report_rc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"report_date\":\"20260828\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "shibor",
+  "title": "Shibor 拆借利率",
+  "subtitle": "shibor",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "shibor",
+  "description": "上海银行间同业拆借利率。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "-",
+    "keyFields": "date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "shibor_lpr",
+  "title": "LPR 报价",
+  "subtitle": "shibor_lpr",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "shibor_lpr",
+  "description": "LPR 贷款市场报价利率。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "-",
+    "keyFields": "date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor_lpr(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor_lpr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hibor",
+  "title": "Hibor 利率",
+  "subtitle": "hibor",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hibor",
+  "description": "香港同业拆借利率。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "-",
+    "keyFields": "date",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hibor(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hibor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "libor",
+  "title": "Libor 利率",
+  "subtitle": "libor",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "libor",
+  "description": "伦敦同业拆借利率。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "-",
+    "keyFields": "date, curr_type",
+    "account": "否",
+    "note": "-"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.libor(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"libor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cn_cpi",
+  "title": "居民消费价格指数",
+  "subtitle": "cn_cpi",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cn_cpi",
+  "description": "居民消费价格指数。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "month",
+    "codeField": "-",
+    "keyFields": "month",
+    "account": "否",
+    "note": "按 m=YYYYMM 拉取"
+  },
+  "params": [
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "月份，格式 YYYYMM，如 202408"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "month": "202608"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_cpi(\n    month=\"202608\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_cpi\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"month\":\"202608\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cn_ppi",
+  "title": "工业生产者出厂价格指数",
+  "subtitle": "cn_ppi",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cn_ppi",
+  "description": "工业品出厂价格指数。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "month",
+    "codeField": "-",
+    "keyFields": "month",
+    "account": "否",
+    "note": "按 m=YYYYMM 拉取"
+  },
+  "params": [
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "月份，格式 YYYYMM，如 202408"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "month": "202608"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_ppi(\n    month=\"202608\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_ppi\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"month\":\"202608\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cn_m",
+  "title": "货币供应量",
+  "subtitle": "cn_m",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cn_m",
+  "description": "货币供应量。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "month",
+    "codeField": "-",
+    "keyFields": "month",
+    "account": "否",
+    "note": "按 m=YYYYMM 拉取"
+  },
+  "params": [
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "月份，格式 YYYYMM，如 202408"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "month": "202608"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_m(\n    month=\"202608\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_m\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"month\":\"202608\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cn_pmi",
+  "title": "采购经理指数",
+  "subtitle": "cn_pmi",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cn_pmi",
+  "description": "采购经理人指数。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "month",
+    "codeField": "-",
+    "keyFields": "month",
+    "account": "否",
+    "note": "按 m=YYYYMM 拉取"
+  },
+  "params": [
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "月份，格式 YYYYMM，如 202408"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "month": "202608"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_pmi(\n    month=\"202608\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_pmi\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"month\":\"202608\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cn_gdp",
+  "title": "国内生产总值",
+  "subtitle": "cn_gdp",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cn_gdp",
+  "description": "国内生产总值。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "quarter",
+    "codeField": "-",
+    "keyFields": "quarter",
+    "account": "否",
+    "note": "按 q=YYYYQn 拉取"
+  },
+  "params": [
+    {
+      "name": "q",
+      "type": "string",
+      "desc": "季度，格式 YYYYQn，如 2026Q1"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "q": "2026Q1"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_gdp(\n    q=\"2026Q1\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_gdp\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"q\":\"2026Q1\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "sf_month",
+  "title": "社融增量",
+  "subtitle": "sf_month",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "sf_month",
+  "description": "社会融资规模。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "month",
+    "codeField": "-",
+    "keyFields": "month",
+    "account": "否",
+    "note": "按 m=YYYYMM 拉取"
+  },
+  "params": [
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "月份，格式 YYYYMM，如 202408"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "month": "202608"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sf_month(\n    month=\"202608\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sf_month\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"month\":\"202608\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "bak_basic",
+  "title": "bak_basic",
+  "subtitle": "bak_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "bak_basic",
+  "description": "备用股票基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bak_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bak_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "balancesheet_vip",
+  "title": "balancesheet_vip",
+  "subtitle": "balancesheet_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "balancesheet_vip",
+  "description": "balancesheet_vip。积分接口，POST /api。按报告期整批拉取。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, report_type, comp_type, ann_date, update_flag",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "end_date": "20251231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.balancesheet_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"balancesheet_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "bc_bestotcqt",
+  "title": "bc_bestotcqt",
+  "subtitle": "bc_bestotcqt",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "bc_bestotcqt",
+  "description": "银行间债券最优报价。 字段数 11。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, row_key",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 2000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bc_bestotcqt(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bc_bestotcqt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "bc_otcqt",
+  "title": "bc_otcqt",
+  "subtitle": "bc_otcqt",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "bc_otcqt",
+  "description": "银行间债券行情。 字段数 14。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, id",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 2000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bc_otcqt(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bc_otcqt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "bond_blk",
+  "title": "bond_blk",
+  "subtitle": "bond_blk",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "bond_blk",
+  "description": "债券大宗交易。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bond_blk(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bond_blk\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "bond_blk_detail",
+  "title": "bond_blk_detail",
+  "subtitle": "bond_blk_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "bond_blk_detail",
+  "description": "债券大宗交易明细。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, price, vol, buyer",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bond_blk_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bond_blk_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "broker_recommend",
+  "title": "broker_recommend",
+  "subtitle": "broker_recommend",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "broker_recommend",
+  "description": "券商荐股。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "month",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, broker, rating",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "月份，格式 YYYYMM，如 202408"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "month": "202608"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.broker_recommend(\n    month=\"202608\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"broker_recommend\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"month\":\"202608\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "bse_mapping",
+  "title": "bse_mapping",
+  "subtitle": "bse_mapping",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "bse_mapping",
+  "description": "北交所代码映射。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "o_code, n_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bse_mapping(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bse_mapping\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cashflow_vip",
+  "title": "cashflow_vip",
+  "subtitle": "cashflow_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cashflow_vip",
+  "description": "cashflow_vip。积分接口，POST /api。按报告期整批拉取。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, report_type, comp_type, ann_date, update_flag",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "end_date": "20251231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cashflow_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cashflow_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_call",
+  "title": "cb_call",
+  "subtitle": "cb_call",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_call",
+  "description": "可转债赎回。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, call_type",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_call(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_call\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_factor_pro",
+  "title": "cb_factor_pro",
+  "subtitle": "cb_factor_pro",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_factor_pro",
+  "description": "可转债专业因子。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_issue",
+  "title": "cb_issue",
+  "subtitle": "cb_issue",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_issue",
+  "description": "可转债发行。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_issue(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_issue\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_price_chg",
+  "title": "可转债转股价变动",
+  "subtitle": "cb_price_chg",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_price_chg",
+  "description": "可转债转股价变动。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "其他",
+    "dateField": "change_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_price_chg(\n    ts_code=\"600000.SH\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_price_chg\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_rate",
+  "title": "cb_rate",
+  "subtitle": "cb_rate",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_rate",
+  "description": "可转债转股价。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 2000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_rate(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_rate\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_rating",
+  "title": "cb_rating",
+  "subtitle": "cb_rating",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_rating",
+  "description": "可转债评级。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, rating",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "必填。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600519.SH"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_rating(\n    ts_code=\"600519.SH\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_rating\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600519.SH\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cb_share",
+  "title": "cb_share",
+  "subtitle": "cb_share",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cb_share",
+  "description": "可转债股本。积分接口，POST /api",
+  "meta": {
+    "group": "其他",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, end_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_share(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ccass_hold",
+  "title": "ccass_hold",
+  "subtitle": "ccass_hold",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ccass_hold",
+  "description": "ccass_hold。积分接口，POST /api。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "可选。交易日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ccass_hold(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ccass_hold\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ci_index_member",
+  "title": "ci_index_member",
+  "subtitle": "ci_index_member",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ci_index_member",
+  "description": "中证指数成分。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "l3_code, ts_code, in_date",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ci_index_member(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ci_index_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "cn_schedule",
+  "title": "cn_schedule",
+  "subtitle": "cn_schedule",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "cn_schedule",
+  "description": "经济数据发布日程。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date, time, title",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_schedule(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_schedule\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "concept",
+  "title": "concept",
+  "subtitle": "concept",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "concept",
+  "description": "概念股行情。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.concept(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"concept\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "concept_detail",
+  "title": "概念股成分",
+  "subtitle": "concept_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "concept_detail",
+  "description": "概念股成分。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, concept_name",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.concept_detail(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"concept_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dc_concept",
+  "title": "dc_concept",
+  "subtitle": "dc_concept",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dc_concept",
+  "description": "dc_concept。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_concept(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_concept\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dc_concept_cons",
+  "title": "dc_concept_cons",
+  "subtitle": "dc_concept_cons",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dc_concept_cons",
+  "description": "dc_concept_cons。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, con_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_concept_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_concept_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dc_hot",
+  "title": "dc_hot",
+  "subtitle": "dc_hot",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dc_hot",
+  "description": "dc_hot。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_hot(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_hot\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dc_index",
+  "title": "dc_index",
+  "subtitle": "dc_index",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dc_index",
+  "description": "dc_index。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, idx_type",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_index(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "dividend_vip",
+  "title": "dividend_vip",
+  "subtitle": "dividend_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "dividend_vip",
+  "description": "分红送股。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, end_date, div_proc",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dividend_vip(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dividend_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "eco_cal",
+  "title": "eco_cal",
+  "subtitle": "eco_cal",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "eco_cal",
+  "description": "财经日历。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.eco_cal(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"eco_cal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "etf_index",
+  "title": "etf_index",
+  "subtitle": "etf_index",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "etf_index",
+  "description": "ETF 指数。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_index(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "etf_share_size",
+  "title": "etf_share_size",
+  "subtitle": "etf_share_size",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "etf_share_size",
+  "description": "ETF 份额。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_share_size(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_share_size\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "express",
+  "title": "express",
+  "subtitle": "express",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "express",
+  "description": "express。积分接口，POST /api。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, end_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "可选。交易日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.express(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"express\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "express_vip",
+  "title": "express_vip",
+  "subtitle": "express_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "express_vip",
+  "description": "业绩快报。积分接口，POST /api",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, end_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "报告期，格式 YYYYMMDD"
+    },
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，支持逗号分隔多个，如 600519.SH,000001.SZ"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "end_date": "20260630"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.express_vip(\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"express_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"end_date\":\"20260630\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fina_audit_vip",
+  "title": "fina_audit_vip",
+  "subtitle": "fina_audit_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fina_audit_vip",
+  "description": "fina_audit_vip。积分接口，POST /api。按报告期整批拉取。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "可选。交易日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "end_date": "20251231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_audit_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_audit_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fina_indicator_vip",
+  "title": "fina_indicator_vip",
+  "subtitle": "fina_indicator_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fina_indicator_vip",
+  "description": "fina_indicator_vip。积分接口，POST /api。按报告期整批拉取。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date, update_flag",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "end_date": "20251231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_indicator_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_indicator_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fina_mainbz_vip",
+  "title": "fina_mainbz_vip",
+  "subtitle": "fina_mainbz_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fina_mainbz_vip",
+  "description": "fina_mainbz_vip。积分接口，POST /api。按报告期整批拉取。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, bz_code, bz_item, update_flag",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "end_date": "20251231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_mainbz_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_mainbz_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "forecast_vip",
+  "title": "forecast_vip",
+  "subtitle": "forecast_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "forecast_vip",
+  "description": "forecast_vip。积分接口，POST /api。按报告期整批拉取。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, ann_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "end_date": "20251231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.forecast_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"forecast_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ft_limit",
+  "title": "ft_limit",
+  "subtitle": "ft_limit",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ft_limit",
+  "description": "期货涨跌停。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ft_limit(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ft_limit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_company",
+  "title": "fund_company",
+  "subtitle": "fund_company",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_company",
+  "description": "基金管理公司。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "name",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_company(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_company\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_div",
+  "title": "fund_div",
+  "subtitle": "fund_div",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_div",
+  "description": "基金分红。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, ex_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_div(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_div\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_manager",
+  "title": "fund_manager",
+  "subtitle": "fund_manager",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_manager",
+  "description": "基金经理。积分接口，POST /api",
+  "meta": {
+    "group": "基金",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, name, begin_date",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_manager(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_manager\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_sales_ratio",
+  "title": "基金销售机构持有占比",
+  "subtitle": "fund_sales_ratio",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_sales_ratio",
+  "description": "基金销售机构持有占比。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "基金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_sales_ratio(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_sales_ratio\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fund_sales_vol",
+  "title": "基金销售机构销售份额",
+  "subtitle": "fund_sales_vol",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fund_sales_vol",
+  "description": "基金销售机构销售份额。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "基金",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_sales_vol(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_sales_vol\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_daily_adj",
+  "title": "fut_daily_adj",
+  "subtitle": "fut_daily_adj",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_daily_adj",
+  "description": "fut_daily_adj。积分接口，POST /api。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "可选。交易日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "exchange",
+      "type": "string",
+      "desc": "可选。交易所：SSE 上交所 / SZSE 深交所 / HKEX 港交所"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_daily_adj(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_daily_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_index_daily",
+  "title": "fut_index_daily",
+  "subtitle": "fut_index_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_index_daily",
+  "description": "股指期货日线。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_index_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_mapping",
+  "title": "fut_mapping",
+  "subtitle": "fut_mapping",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_mapping",
+  "description": "期货合约映射。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_mapping(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_mapping\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_weekly_detail",
+  "title": "fut_weekly_detail",
+  "subtitle": "fut_weekly_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_weekly_detail",
+  "description": "期货周线明细。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, id",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_weekly_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_weekly_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_weekly_monthly",
+  "title": "fut_weekly_monthly",
+  "subtitle": "fut_weekly_monthly",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_weekly_monthly",
+  "description": "期货周月线行情。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date, freq",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_weekly_monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_weekly_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fut_wsr",
+  "title": "fut_wsr",
+  "subtitle": "fut_wsr",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fut_wsr",
+  "description": "期货仓单。积分接口，POST /api",
+  "meta": {
+    "group": "期货期权",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, symbol, warehouse",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_wsr(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_wsr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "fx_obasic",
+  "title": "fx_obasic",
+  "subtitle": "fx_obasic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "fx_obasic",
+  "description": "外汇基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fx_obasic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fx_obasic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ggt_monthly",
+  "title": "港股通月度统计",
+  "subtitle": "ggt_monthly",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ggt_monthly",
+  "description": "港股通月度统计。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "行情",
+    "dateField": "month",
+    "codeField": "ts_code",
+    "keyFields": "month",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "可选。月份，格式 YYYYMM"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "month": "202512"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ggt_monthly(\n    ts_code=\"600000.SH\",\n    month=\"202512\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ggt_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"month\":\"202512\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "gz_index",
+  "title": "gz_index",
+  "subtitle": "gz_index",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "gz_index",
+  "description": "gz_index。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.gz_index(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"gz_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hk_basic",
+  "title": "hk_basic",
+  "subtitle": "hk_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hk_basic",
+  "description": "港股基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "港美股",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hk_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hk_hold",
+  "title": "hk_hold",
+  "subtitle": "hk_hold",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hk_hold",
+  "description": "港股通持股明细。积分接口，POST /api",
+  "meta": {
+    "group": "港美股",
+    "dateField": "trade_date",
+    "codeField": "code",
+    "keyFields": "trade_date, code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hk_hold(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_hold\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hk_tradecal",
+  "title": "hk_tradecal",
+  "subtitle": "hk_tradecal",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hk_tradecal",
+  "description": "港股交易日历。积分接口，POST /api",
+  "meta": {
+    "group": "港美股",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hk_tradecal(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_tradecal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hm_detail",
+  "title": "hm_detail",
+  "subtitle": "hm_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hm_detail",
+  "description": "慧博调研明细。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, hm_name",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hm_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hm_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "hm_list",
+  "title": "hm_list",
+  "subtitle": "hm_list",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "hm_list",
+  "description": "慧博调研列表。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 1000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hm_list(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hm_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "idx_anns",
+  "title": "idx_anns",
+  "subtitle": "idx_anns",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "idx_anns",
+  "description": "指数公告。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ann_date, url",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 1000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.idx_anns(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"idx_anns\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "idx_factor_pro",
+  "title": "idx_factor_pro",
+  "subtitle": "idx_factor_pro",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "idx_factor_pro",
+  "description": "指数专业因子。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.idx_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"idx_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "income_vip",
+  "title": "income_vip",
+  "subtitle": "income_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "income_vip",
+  "description": "income_vip。积分接口，POST /api。按报告期整批拉取。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "财务",
+    "dateField": "end_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, end_date, report_type, comp_type, ann_date, update_flag",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD（含）"
+    },
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "可选。公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "end_date": "20251231"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.income_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"income_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_daily_vip",
+  "title": "index_daily_vip",
+  "subtitle": "index_daily_vip",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_daily_vip",
+  "description": "index_daily_vip。积分接口，POST /api。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "可选。交易日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily_vip(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_dailybasic",
+  "title": "index_dailybasic",
+  "subtitle": "index_dailybasic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_dailybasic",
+  "description": "指数每日指标。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_dailybasic(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_dailybasic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_member",
+  "title": "index_member",
+  "subtitle": "index_member",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_member",
+  "description": "指数成分。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "index_code",
+    "keyFields": "index_code, con_code, in_date",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_member(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "index_member_all",
+  "title": "index_member_all",
+  "subtitle": "index_member_all",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "index_member_all",
+  "description": "指数成分(全部)。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "l1_code, l2_code, l3_code, ts_code, in_date",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_member_all(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_member_all\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "kpl_concept",
+  "title": "kpl_concept",
+  "subtitle": "kpl_concept",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "kpl_concept",
+  "description": "开盘啦概念。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.kpl_concept(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"kpl_concept\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "kpl_concept_cons",
+  "title": "kpl_concept_cons",
+  "subtitle": "kpl_concept_cons",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "kpl_concept_cons",
+  "description": "开盘啦概念成分。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, con_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 3000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.kpl_concept_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"kpl_concept_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "kpl_list",
+  "title": "kpl_list",
+  "subtitle": "kpl_list",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "kpl_list",
+  "description": "开盘啦涨停股池。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, tag",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.kpl_list(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"kpl_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "limit_cpt_list",
+  "title": "limit_cpt_list",
+  "subtitle": "limit_cpt_list",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "limit_cpt_list",
+  "description": "涨停板块列表。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_cpt_list(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_cpt_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "limit_list",
+  "title": "limit_list",
+  "subtitle": "limit_list",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "limit_list",
+  "description": "limit_list。积分接口，POST /api。别名 limit_list_d 历史名",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "别名 limit_list_d 历史名"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "可选。交易日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "margin_target",
+  "title": "margin_target",
+  "subtitle": "margin_target",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "margin_target",
+  "description": "margin_target。积分接口，POST /api。对齐 28-ts-sync-query；查库见 query_apis.yaml",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "可选。交易日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_target(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_target\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "mkt_idx_bmk",
+  "title": "mkt_idx_bmk",
+  "subtitle": "mkt_idx_bmk",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "mkt_idx_bmk",
+  "description": "市场指数基准。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.mkt_idx_bmk(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"mkt_idx_bmk\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow_cnt_ths",
+  "title": "moneyflow_cnt_ths",
+  "subtitle": "moneyflow_cnt_ths",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow_cnt_ths",
+  "description": "同花顺资金流统计。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_cnt_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_cnt_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow_ind_dc",
+  "title": "moneyflow_ind_dc",
+  "subtitle": "moneyflow_ind_dc",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow_ind_dc",
+  "description": "moneyflow_ind_dc。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ind_dc(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ind_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow_ind_ths",
+  "title": "moneyflow_ind_ths",
+  "subtitle": "moneyflow_ind_ths",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow_ind_ths",
+  "description": "同花顺行业资金流。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ind_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ind_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow_mkt_dc",
+  "title": "moneyflow_mkt_dc",
+  "subtitle": "moneyflow_mkt_dc",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow_mkt_dc",
+  "description": "moneyflow_mkt_dc。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_mkt_dc(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_mkt_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "moneyflow_ths",
+  "title": "moneyflow_ths",
+  "subtitle": "moneyflow_ths",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "moneyflow_ths",
+  "description": "同花顺资金流向。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "sge_basic",
+  "title": "sge_basic",
+  "subtitle": "sge_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "sge_basic",
+  "description": "上金所基础信息。积分接口，POST /api",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sge_basic(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sge_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "shibor_quote",
+  "title": "shibor_quote",
+  "subtitle": "shibor_quote",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "shibor_quote",
+  "description": "SHIBOR 报价。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date, bank",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor_quote(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor_quote\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "slb_len",
+  "title": "slb_len",
+  "subtitle": "slb_len",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "slb_len",
+  "description": "转融券期限。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_len(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_len\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "slb_len_mm",
+  "title": "slb_len_mm",
+  "subtitle": "slb_len_mm",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "slb_len_mm",
+  "description": "转融券期限(券商维度)。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_len_mm(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_len_mm\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "slb_sec",
+  "title": "slb_sec",
+  "subtitle": "slb_sec",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "slb_sec",
+  "description": "转融券标的。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_sec(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_sec\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "slb_sec_detail",
+  "title": "slb_sec_detail",
+  "subtitle": "slb_sec_detail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "slb_sec_detail",
+  "description": "转融券交易明细。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code, sec_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_sec_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_sec_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "st",
+  "title": "st",
+  "subtitle": "st",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "st",
+  "description": "ST 股票名单。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.st(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"st\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_account",
+  "title": "stk_account",
+  "subtitle": "stk_account",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_account",
+  "description": "股票账户统计。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "m",
+    "codeField": "ts_code",
+    "keyFields": "month",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "月份，格式 YYYYMM，如 202408"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "month": "202608"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_account(\n    month=\"202608\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_account\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"month\":\"202608\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_account_old",
+  "title": "股票开户数据（旧）",
+  "subtitle": "stk_account_old",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_account_old",
+  "description": "股票开户数据（旧）。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "基础信息",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "可选。日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_account_old(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_account_old\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_ah_comparison",
+  "title": "stk_ah_comparison",
+  "subtitle": "stk_ah_comparison",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_ah_comparison",
+  "description": "A/H 股比价。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_ah_comparison(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_ah_comparison\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_alert",
+  "title": "stk_alert",
+  "subtitle": "stk_alert",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_alert",
+  "description": "股票风险预警。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "ann_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, ann_date, title",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "ann_date",
+      "type": "string",
+      "desc": "公告日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ann_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_alert(\n    ann_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_alert\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_factor",
+  "title": "stk_factor",
+  "subtitle": "stk_factor",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_factor",
+  "description": "技术因子。积分接口，POST /api",
+  "meta": {
+    "group": "资金",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_factor(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_high_shock",
+  "title": "stk_high_shock",
+  "subtitle": "stk_high_shock",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_high_shock",
+  "description": "高价股名单。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_high_shock(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_high_shock\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_nineturn",
+  "title": "stk_nineturn",
+  "subtitle": "stk_nineturn",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_nineturn",
+  "description": "九转序列。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_nineturn(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_nineturn\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_shock",
+  "title": "stk_shock",
+  "subtitle": "stk_shock",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_shock",
+  "description": "股票震动。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_shock(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_shock\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_surv",
+  "title": "stk_surv",
+  "subtitle": "stk_surv",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_surv",
+  "description": "机构调研。 字段数 9。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, surv_date, fund_visitors, rece_org",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 400；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_surv(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_surv\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stk_week_month_adj",
+  "title": "stk_week_month_adj",
+  "subtitle": "stk_week_month_adj",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stk_week_month_adj",
+  "description": "周月线复权。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date, freq",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_week_month_adj(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_week_month_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "stock_hsgt",
+  "title": "stock_hsgt",
+  "subtitle": "stock_hsgt",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "stock_hsgt",
+  "description": "沪深港通标的。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stock_hsgt(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stock_hsgt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "suspend",
+  "title": "suspend",
+  "subtitle": "suspend",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "suspend",
+  "description": "停复牌。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "suspend_date",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.suspend(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"suspend\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "tdx_daily",
+  "title": "tdx_daily",
+  "subtitle": "tdx_daily",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "tdx_daily",
+  "description": "通达信日线。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "ts_code, trade_date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tdx_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tdx_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "tdx_index",
+  "title": "tdx_index",
+  "subtitle": "tdx_index",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "tdx_index",
+  "description": "通达信指数。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "row_key",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码筛选（部分接口支持）"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "limit": 5
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tdx_index(\n    limit=5,\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tdx_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"limit\":5}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "ths_hot",
+  "title": "ths_hot",
+  "subtitle": "ths_hot",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "ths_hot",
+  "description": "同花顺热门。积分接口，POST /api",
+  "meta": {
+    "group": "行情",
+    "dateField": "trade_date",
+    "codeField": "ts_code",
+    "keyFields": "trade_date, ts_code",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "trade_date",
+      "type": "string",
+      "desc": "交易日期，格式 YYYYMMDD；单日查询推荐，可配合 limit/offset 分页"
+    },
+    {
+      "name": "start_date",
+      "type": "string",
+      "desc": "可选。开始日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "end_date",
+      "type": "string",
+      "desc": "可选。结束日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "trade_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_hot(\n    trade_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_hot\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "tmt_twincome",
+  "title": "台湾电子产业月营收",
+  "subtitle": "tmt_twincome",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "tmt_twincome",
+  "description": "台湾电子产业月营收。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "month",
+    "codeField": "ts_code",
+    "keyFields": "month",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "可选。月份，格式 YYYYMM"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "month": "202512"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tmt_twincome(\n    ts_code=\"600000.SH\",\n    month=\"202512\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tmt_twincome\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"month\":\"202512\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "tmt_twincomedetail",
+  "title": "台湾电子产业月营收明细",
+  "subtitle": "tmt_twincomedetail",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "tmt_twincomedetail",
+  "description": "台湾电子产业月营收明细。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "month",
+    "codeField": "ts_code",
+    "keyFields": "month",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "desc": "可选。月份，格式 YYYYMM"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "month": "202512"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tmt_twincomedetail(\n    ts_code=\"600000.SH\",\n    month=\"202512\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tmt_twincomedetail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"month\":\"202512\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "us_basic",
+  "title": "美股基础信息",
+  "subtitle": "us_basic",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "us_basic",
+  "description": "美股基础信息。积分接口，POST /api。全量快照",
+  "meta": {
+    "group": "港美股",
+    "dateField": "-",
+    "codeField": "ts_code",
+    "keyFields": "ts_code",
+    "account": "否",
+    "note": "全量快照"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_basic(\n    ts_code=\"600000.SH\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "us_tbr",
+  "title": "美国短期国债利率",
+  "subtitle": "us_tbr",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "us_tbr",
+  "description": "美国短期国债利率。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "可选。日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tbr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tbr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "us_tltr",
+  "title": "美国长期国债利率",
+  "subtitle": "us_tltr",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "us_tltr",
+  "description": "美国长期国债利率。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "可选。日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tltr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tltr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "us_tradecal",
+  "title": "美国交易日历",
+  "subtitle": "us_tradecal",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "us_tradecal",
+  "description": "美国交易日历。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "cal_date",
+    "codeField": "ts_code",
+    "keyFields": "cal_date",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "cal_date",
+      "type": "string",
+      "desc": "可选。日历日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "cal_date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tradecal(\n    ts_code=\"600000.SH\",\n    cal_date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tradecal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"cal_date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "us_trltr",
+  "title": "美国国债实际长期利率",
+  "subtitle": "us_trltr",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "us_trltr",
+  "description": "美国国债实际长期利率。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "可选。日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_trltr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_trltr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "us_trycr",
+  "title": "美国企业债利差",
+  "subtitle": "us_trycr",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "us_trycr",
+  "description": "美国企业债利差。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "可选。日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_trycr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_trycr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "us_tycr",
+  "title": "美国国债收益率",
+  "subtitle": "us_tycr",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "us_tycr",
+  "description": "美国国债收益率。积分接口，POST /api。对齐历史 valid-apis",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐历史 valid-apis"
+  },
+  "params": [
+    {
+      "name": "ts_code",
+      "type": "string",
+      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "可选。日期，格式 YYYYMMDD"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。返回条数上限，超出按 max_limit 截断"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 N 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "ts_code": "600000.SH",
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tycr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tycr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
+});
+
+API_CONFIG.push({
+  "id": "wz_index",
+  "title": "wz_index",
+  "subtitle": "wz_index",
+  "source": "credit",
+  "sourceLabel": "积分接口",
+  "endpoint": "/api",
+  "method": "POST",
+  "tokenKey": "auth_code",
+  "apiName": "wz_index",
+  "description": "wz_index。积分接口，POST /api",
+  "meta": {
+    "group": "宏观",
+    "dateField": "date",
+    "codeField": "ts_code",
+    "keyFields": "date",
+    "account": "否",
+    "note": "对齐 28-ts-sync-query；查库见 query_apis.yaml"
+  },
+  "params": [
+    {
+      "name": "date",
+      "type": "string",
+      "desc": "日期，格式 YYYYMMDD；单日查询推荐"
+    },
+    {
+      "name": "limit",
+      "type": "int",
+      "desc": "可选。单次返回条数上限，默认/最大 6000；配合 offset 分页"
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "desc": "可选。跳过前 offset 条，与 limit 配合分页"
+    },
+    {
+      "name": "fields",
+      "type": "string",
+      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
+    }
+  ],
+  "exampleParams": {
+    "date": "20261211"
+  },
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.wz_index(\n    date=\"20261211\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"wz_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "hideReturnFields": true
 });
 
 API_CONFIG.push({
@@ -740,7 +12146,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261210"
+    "trade_date": "20261211"
   },
   "defaultFields": [
     "ts_code",
@@ -756,8 +12162,8 @@ API_CONFIG.push({
     "seq",
     "trade_date"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261210'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bid_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261210\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261211'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bid_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -821,7 +12227,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "        ts_code  name  pre_close  bid_price  pct_chg   vol   amount  unmatched_vol  unmatched_amt  trend  seq trade_date\n0     000001.SZ  平安银行      10.50      10.46    -0.38  5586  5843000             90          94140     -1    0   20260707\n1     000002.SZ   万科A       3.07       3.06    -0.33  5072  1552000            774         236844     -1    0   20260707",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261210'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261211'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -2665,7 +14071,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "00001.HK",
-    "date": "20261210",
+    "date": "20261211",
     "limit": 5
   },
   "defaultFields": [
@@ -2679,8 +14085,8 @@ API_CONFIG.push({
     "amount",
     "preClose"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_hk_k(\n    ts_code=\"00001.HK\",\n    date=\"20261210\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"date\":\"20261210\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_hk_k(\n    ts_code=\"00001.HK\",\n    date=\"20261211\",\n    limit=\"5\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"date\":\"20261211\",\"limit\":5}\n  }'"
 });
 
 API_CONFIG.push({
@@ -2726,7 +14132,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "00001.HK",
-    "trade_date": "20261210",
+    "trade_date": "20261211",
     "limit": 5
   },
   "defaultFields": [
@@ -2742,8 +14148,8 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261210\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261210\",\n    end_date=\"20261210\"\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"trade_date\":\"20261210\",\"limit\":5}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261211\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261211\",\n    end_date=\"20261211\"\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"trade_date\":\"20261211\",\"limit\":5}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -2802,7 +14208,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "     ts_code  trade_date   open     high      low    close  pre_close  change  pct_change        vol        amount\n0    00001.HK   20260617  48.55    49.55   48.550   49.500    48.550   0.950     1.9567  111373865  5.489237e+09\n1    00002.HK   20260617  65.40    65.85   65.250   65.700    65.400   0.300     0.4587   15234567  1.000123e+09\n2    00003.HK   20260617   6.12     6.18    6.110    6.150     6.120   0.030     0.4902    8234567  5.064289e+07",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261210\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261210\",\n    end_date=\"20261210\"\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261211\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261211\",\n    end_date=\"20261211\"\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -2862,7 +14268,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261210",
+    "trade_date": "20261211",
     "limit": 5000,
     "offset": 0
   },
@@ -2880,8 +14286,8 @@ API_CONFIG.push({
     "transactions",
     "timestamp_ms"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261210',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261210\", end_date=\"20261210\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261210\",\"limit\":5000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261211',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261211\", end_date=\"20261211\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\",\"limit\":5000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -2950,7 +14356,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "     ts_code trade_date     open     high       low   close  pre_close  adj_factor       vol      vwap  transactions   timestamp_ms\n0       AAPL   20260831  319.600  321.235  312.8000  316.85     319.70           1  41254526  316.2301        847267  1788206400000\n1       AAPL   20260828  316.845  322.370  315.4504  319.70     314.58           1  38649399  319.5134        760062  1787947200000\n2       AAPL   20260827  310.545  315.400  309.4001  314.58     313.45           1  32419234  313.5291        716529  1787860800000",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261210',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261210\", end_date=\"20261210\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261211',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261211\", end_date=\"20261211\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -3037,7 +14443,7 @@ API_CONFIG.push({
     "distribution_type",
     "dividend_factor"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261210\",\n    end_date=\"20261210\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261210\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261210\",\n    end_date=\"20261210\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261211\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_dividends\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"AAPL\",\"start_date\":\"20240101\",\"end_date\":\"20251231\"}\n  }'",
   "returnFields": [
     {
@@ -3097,7 +14503,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code ex_dividend_date  cash_amount  split_adjusted_cash_amount currency declaration_date record_date   pay_date  frequency distribution_type  dividend_factor\n0    AAPL         20250815         0.26                      0.26      USD         20250731    20250818   20250814          4           recurring           0.997412\n1    AAPL         20250515         0.26                      0.26      USD         20250501    20250515   20250515          4           recurring           0.997412\n2    AAPL         20250214         0.25                      0.25      USD         20250130    20250218   20250213          4           recurring           0.997510",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261210\",\n    end_date=\"20261210\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261210\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261210\",\n    end_date=\"20261210\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261211\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -4879,16 +16285,16 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261210"
+    "date": "20261211"
   },
   "defaultFields": [
     "date",
     "title",
     "content"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261210'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cctv_news\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261210\"}\n  }'",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261210'\n)\nprint(df)"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261211'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cctv_news\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261211'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -4943,7 +16349,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261210"
+    "ann_date": "20261211"
   },
   "defaultFields": [
     "ann_date",
@@ -4952,8 +16358,8 @@ API_CONFIG.push({
     "title",
     "url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261210', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261210', end_date='20261210')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"anns_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261210\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261211', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"anns_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
   "returnFields": [
     {
       "name": "ann_date",
@@ -4982,7 +16388,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "      ann_date    ts_code  name                        title                                                url\n0     20260331  920505.BJ  九菱科技                  2025年年度报告摘要  https://s....\n1     20260331  002024.SZ  ST易购                    2025年年度报告  https://s....\n2     20260331  002024.SZ  ST易购                  2025年年度报告摘要  https://s....\n3     20260331  300750.SZ  宁德时代              H股公告（董事会会议召开日期）  https://s....",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261210', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261210', end_date='20261210')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261211', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5047,7 +16453,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261210"
+    "trade_date": "20261211"
   },
   "defaultFields": [
     "trade_date",
@@ -5060,8 +16466,8 @@ API_CONFIG.push({
     "ind_name",
     "url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261210')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261210', end_date='20261210')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261210',\n    end_date='20261210',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"research_report\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261210\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261211')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261211', end_date='20261211')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261211',\n    end_date='20261211',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"research_report\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
   "returnFields": [
     {
       "name": "trade_date",
@@ -5115,7 +16521,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  trade_date                                       title report_type  ...   inst_csname ind_name                                                url\n0   20260516                        北京市稀缺算力资源，北京数据集团控股赋能        个股研报  ...          中邮证券    IT服务Ⅱ  https://pdf.dfcfw.com/pdf/H3_AP202605151822359...\n1   20260516                                   科技行情结束了吗？        宏观研究  ...          华金证券      NaN  https://pdf.dfcfw.com/pdf/H3_AP202605161822376...",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261210')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261210', end_date='20261210')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261210',\n    end_date='20261210',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261211')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261211', end_date='20261211')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261211',\n    end_date='20261211',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5780,7 +17186,7 @@ API_CONFIG.push({
     "url",
     "pdf_url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261210', end_date='20261210')\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261211', end_date='20261211')\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"monetary_policy\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"start_date\":\"20240101\",\"end_date\":\"20260630\"}\n  }'",
   "returnFields": [
     {
@@ -5810,7 +17216,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "    pub_date                                              title                                                url                                            pdf_url\n0  20250213                            2024年第四季度中国货币政策执行报告  https://www.pbc.gov.cn/...  https://www.pbc.gov.cn/.../2025021315525735121.pdf\n1  20241108                            2024年第三季度中国货币政策执行报告  https://www.pbc.gov.cn/...  https://www.pbc.gov.cn/.../2024110815525735121.pdf",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261210', end_date='20261210')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261211', end_date='20261211')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5875,7 +17281,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261210",
+    "trade_date": "20261211",
     "limit": 1000,
     "offset": 0
   },
@@ -5887,8 +17293,8 @@ API_CONFIG.push({
     "a",
     "pub_time"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261210', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261210', end_date='20261210')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261210', end_date='20261210')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261210', end_date='20261210')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sh\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261210\",\"limit\":1000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sh\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\",\"limit\":1000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -5922,7 +17328,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code   name trade_date                                                  q                                                  a \n0  600509.SH 天富能源   20260512  请问董秘贵公司供应云计算基地电力有多大规模了，公司有计划自己做云计算吗这样不是更好的切合公司...  投资者您好，公司暂无相关计划，目前公司大数据服务相关的供电客户包括新疆泽峰云谷智算科技有限公...   \n1  600704.SH 物产中大   20260512              公司旗下元通电缆是否已参与浙江1000千伏特高压交流环网工程的投标或供货？  截至目前，公司旗下元通电缆暂未参与浙江1000千伏特高压交流环网工程的投标或供货。感谢您的关...   ",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261210', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261210', end_date='20261210')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261210', end_date='20261210')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261210', end_date='20261210')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -5987,7 +17393,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261210",
+    "trade_date": "20261211",
     "limit": 1000,
     "offset": 0
   },
@@ -6000,8 +17406,8 @@ API_CONFIG.push({
     "pub_time",
     "industry"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261210', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261210', end_date='20261210')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261210', end_date='20261210')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261210', end_date='20261210')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sz\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261210\",\"limit\":1000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261211', end_date='20261211')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sz\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\",\"limit\":1000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -6040,7 +17446,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code    name trade_date                                                  q                                                  a             pub_time industry\n0  002916.SZ  深南电路   20260512  您好，贵司在近期的调研以及2025年的年报中均提到“FC-BGA 类封装基板已实现 22 层...  尊敬的投资者，您好。公司广州封装基板项目分两期建设，该项目一期已于2023年10月下旬连线，...  2026-05-12 20:27:39      制造业\n1  300857.SZ  协创数据   20260512                              公司深耕存储产品包括消费级和企业级两大类吗  您好，公司深耕存储产品领域，产品覆盖消费级和企业级两大类，具体情况您可参考公司定期报告和相关...  2026-05-12 20:21:40      制造业",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261210', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261210', end_date='20261210')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261210', end_date='20261210')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261210', end_date='20261210')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261211', end_date='20261211')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -6116,7 +17522,7 @@ API_CONFIG.push({
     "curve_term",
     "yield"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261210',\n    end_date='20261210'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261210')\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261211',\n    end_date='20261211'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261211')\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"yc_cb\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"start_date\":\"20260701\",\"end_date\":\"20260707\"}\n  }'",
   "returnFields": [
     {
@@ -6151,7 +17557,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "   trade_date  ts_code curve_name curve_type  curve_term   yield\n0   20260302  1001.CB  中债国债收益率曲线          0        0.25  1.2900\n1   20260302  1001.CB  中债国债收益率曲线          0        0.50  1.2830\n2   20260302  1001.CB  中债国债收益率曲线          0        1.00  1.3093\n3   20260302  1001.CB  中债国债收益率曲线          0        3.00  1.3727\n4   20260302  1001.CB  中债国债收益率曲线          0        5.00  1.5379\n5   20260302  1001.CB  中债国债收益率曲线          0        7.00  1.6589\n6   20260302  1001.CB  中债国债收益率曲线          0       10.00  1.7761\n7   20260302  1001.CB  中债国债收益率曲线          0       30.00  2.2696",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261210',\n    end_date='20261210'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261210')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261211',\n    end_date='20261211'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261211')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -6211,7 +17617,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261210"
+    "trade_date": "20261211"
   },
   "defaultFields": [
     "trade_date",
@@ -6223,8 +17629,8 @@ API_CONFIG.push({
     "float_mv",
     "pre_close"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261210')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_premarket\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261210\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261211')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_premarket\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
   "returnFields": [
     {
       "name": "trade_date",
@@ -6268,7 +17674,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  trade_date    ts_code        name  total_share   float_share      total_mv       float_mv  pre_close\n0   20260522  000001.SZ      平安银行  19405918198  19405685028  2.076433e+11  2.076399e+11      10.77",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261210')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261211')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -6389,271 +17795,6 @@ API_CONFIG.push({
       "name": "total_minishare",
       "type": "int",
       "desc": "（废弃）同 total_solo"
-    }
-  ]
-});
-
-API_CONFIG.push({
-  "id": "credit-common",
-  "title": "其他常用积分接口",
-  "subtitle": "共 30 项",
-  "description": "这里只列举其他常用接口，方便挑选。调用方式见上方示例页与「积分接口自定义调用」。",
-  "guideOnly": true,
-  "sections": [
-    {
-      "title": "接口清单",
-      "table": {
-        "headers": [
-          "接口",
-          "说明",
-          "分组",
-          "日期参数",
-          "代码参数",
-          "主要返回字段"
-        ],
-        "rows": [
-          [
-            "`daily`",
-            "A 股日线行情",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, open, high, low, close, pre_close, change, pct_chg, vol, amount"
-          ],
-          [
-            "`daily_basic`",
-            "每日指标（市值、换手率、估值）",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, close, turnover_rate, turnover_rate_f, volume_ratio, pe, pe_ttm, pb, ps, ps_ttm, dv_ratio …"
-          ],
-          [
-            "`adj_factor`",
-            "复权因子",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, adj_factor"
-          ],
-          [
-            "`stk_factor_pro`",
-            "技术面因子（专业版）",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, open_qfq, high_qfq, low_qfq, close_qfq, ma_bfq_5, ma_bfq_10, ma_bfq_20, macd_qfq, kdj_qfq, rsi_bfq_6"
-          ],
-          [
-            "`weekly`",
-            "A 股周线",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, open, high, low, close, pre_close, change, pct_chg, vol, amount"
-          ],
-          [
-            "`monthly`",
-            "A 股月线",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, open, high, low, close, pre_close, change, pct_chg, vol, amount"
-          ],
-          [
-            "`index_daily`",
-            "指数日线",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, close, open, high, low, pre_close, change, pct_chg, vol, amount"
-          ],
-          [
-            "`index_weight`",
-            "指数成分与权重",
-            "行情",
-            "trade_date",
-            "index_code",
-            "index_code, con_code, trade_date, weight"
-          ],
-          [
-            "`stock_basic`",
-            "股票列表",
-            "基础信息",
-            "-",
-            "ts_code",
-            "ts_code, symbol, name, area, industry, market, list_date"
-          ],
-          [
-            "`trade_cal`",
-            "交易日历",
-            "基础信息",
-            "cal_date",
-            "exchange",
-            "exchange, cal_date, is_open, pretrade_date"
-          ],
-          [
-            "`moneyflow`",
-            "个股资金流向",
-            "资金",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, buy_sm_vol, buy_sm_amount, sell_sm_vol, sell_sm_amount, buy_md_vol, buy_md_amount, sell_md_vol, sell_md_amount, buy_lg_vol, buy_lg_amount …"
-          ],
-          [
-            "`margin`",
-            "融资融券汇总",
-            "资金",
-            "trade_date",
-            "-",
-            "trade_date, exchange_id, rzye, rzmre, rzche, rqye, rqmcl, rzrqye, rqyl"
-          ],
-          [
-            "`margin_detail`",
-            "融资融券明细",
-            "资金",
-            "trade_date",
-            "ts_code",
-            "trade_date, ts_code, name, rzye, rqye, rzmre, rqyl, rzche, rqchl, rqmcl, rzrqye"
-          ],
-          [
-            "`top_list`",
-            "龙虎榜每日明细",
-            "资金",
-            "trade_date",
-            "ts_code",
-            "trade_date, ts_code, name, close, pct_change, turnover_rate, amount, l_sell, l_buy, l_amount, net_amount, net_rate …"
-          ],
-          [
-            "`limit_list_d`",
-            "涨跌停列表",
-            "行情",
-            "trade_date",
-            "ts_code",
-            "trade_date, ts_code, name, close, pct_chg, amount, limit_times, limit"
-          ],
-          [
-            "`income`",
-            "利润表",
-            "财务",
-            "end_date",
-            "ts_code",
-            "ts_code, ann_date, f_ann_date, end_date, report_type, comp_type, total_revenue, revenue, operate_profit, total_profit, income_tax, n_income …"
-          ],
-          [
-            "`balancesheet`",
-            "资产负债表",
-            "财务",
-            "end_date",
-            "ts_code",
-            "ts_code, ann_date, f_ann_date, end_date, report_type, comp_type, total_share, total_assets, total_liab, total_hldr_eqy_exc_min_int, money_cap, accounts_receiv …"
-          ],
-          [
-            "`cashflow`",
-            "现金流量表",
-            "财务",
-            "end_date",
-            "ts_code",
-            "ts_code, ann_date, f_ann_date, end_date, report_type, comp_type, net_profit, finan_exp, c_fr_sale_sg, c_paid_goods_s, n_cashflow_act, n_cashflow_inv_act …"
-          ],
-          [
-            "`fina_indicator`",
-            "财务指标",
-            "财务",
-            "end_date",
-            "ts_code",
-            "ts_code, ann_date, end_date, eps, dt_eps, roe, roe_dt, roa, netprofit_margin, grossprofit_margin, debt_to_assets, current_ratio …"
-          ],
-          [
-            "`forecast`",
-            "业绩预告",
-            "财务",
-            "ann_date",
-            "ts_code",
-            "ts_code, ann_date, end_date, type, p_change_min, p_change_max, net_profit_min, net_profit_max, last_parent_net, summary, change_reason"
-          ],
-          [
-            "`dividend`",
-            "分红送股",
-            "资金",
-            "ann_date",
-            "ts_code",
-            "ts_code, end_date, ann_date, div_proc, stk_div, stk_bo_rate, stk_co_rate, cash_div, cash_div_tax, record_date, ex_date, pay_date …"
-          ],
-          [
-            "`stk_holdernumber`",
-            "股东户数",
-            "资金",
-            "ann_date",
-            "ts_code",
-            "ts_code, ann_date, end_date, holder_nums"
-          ],
-          [
-            "`stk_holdertrade`",
-            "股东增减持",
-            "资金",
-            "ann_date",
-            "ts_code",
-            "ts_code, ann_date, holder_name, holder_type, in_de, change_vol, change_ratio, after_share, after_ratio, avg_price, total_share, begin_date …"
-          ],
-          [
-            "`fund_daily`",
-            "基金日线",
-            "基金",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, open, high, low, close, pre_close, change, pct_chg, vol, amount"
-          ],
-          [
-            "`fund_nav`",
-            "基金净值",
-            "基金",
-            "nav_date",
-            "ts_code",
-            "ts_code, ann_date, nav_date, unit_nav, accum_nav, accum_div, net_asset, total_netasset, adj_nav"
-          ],
-          [
-            "`fut_daily`",
-            "期货日线",
-            "期货期权",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, pre_close, pre_settle, open, high, low, close, settle, change1, change2, vol …"
-          ],
-          [
-            "`opt_daily`",
-            "期权日线",
-            "期货期权",
-            "trade_date",
-            "ts_code",
-            "ts_code, trade_date, exchange, pre_settle, pre_close, open, high, low, close, settle, vol, amount …"
-          ],
-          [
-            "`hsgt_top10`",
-            "沪深股通十大成交股",
-            "资金",
-            "trade_date",
-            "ts_code",
-            "trade_date, ts_code, name, close, change, amount, net_amount, buy, sell, market_type"
-          ],
-          [
-            "`cn_cpi`",
-            "居民消费价格指数",
-            "宏观",
-            "month",
-            "-",
-            "month, nt_val, nt_yoy, nt_mom, ct_val, ct_yoy, ct_mom"
-          ],
-          [
-            "`cn_gdp`",
-            "国内生产总值",
-            "宏观",
-            "quarter",
-            "-",
-            "quarter, gdp, gdp_yoy, pi, pi_yoy, si, si_yoy, ti, ti_yoy"
-          ]
-        ]
-      }
     }
   ]
 });

@@ -4,7 +4,7 @@
 API_CONFIG.push({
   id: 'python-api',
   title: 'Python 调用',
-  description: '使用官方 tinyshare Python SDK（Tushare 风格 pro_api）调用积分接口与独立权限接口。',
+  description: '使用 tinyshare Python SDK（pro_api）调用积分接口与独立权限接口。',
   guideOnly: true,
   sections: [
     {

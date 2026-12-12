@@ -255,10 +255,6 @@
     return (node.children || []).reduce((sum, c) => sum + countNavLeaves(c), 0);
   }
 
-  function isSoloNavGroup(pathKey) {
-    return pathKey === '独立权限接口' || (pathKey && pathKey.startsWith('独立权限接口/'));
-  }
-
   function matchNavItem(item, q) {
     if (!q) return true;
     const hay = [item.title, item.subtitle, item.id].filter(Boolean).join(' ').toLowerCase();
@@ -328,9 +324,9 @@
     const storeKey = pathKey;
     const searching = !!searchState.q;
     const collapsed = !searching && navCollapsed.has(storeKey);
-    const soloCount = isSoloNavGroup(pathKey) ? countNavLeaves(node) : 0;
-    const countBadge = soloCount > 0
-      ? `<span class="nav-group-count" aria-label="${soloCount} 个接口">${soloCount}</span>` : '';
+    const groupCount = countNavLeaves(node);
+    const countBadge = groupCount > 0
+      ? `<span class="nav-group-count" aria-label="${groupCount} 个接口">${groupCount}</span>` : '';
     return `<li class="nav-group${collapsed ? ' is-collapsed' : ''}" data-nav-group-key="${escapeHtml(storeKey)}">
       <button type="button" class="nav-group-toggle" aria-expanded="${collapsed ? 'false' : 'true'}">
         <span class="nav-group-chevron" aria-hidden="true"></span>
@@ -573,29 +569,65 @@
   function renderOverview(summary) {
     const bySource = summary.bySource || {};
     const bySourceGroup = summary.bySourceGroup || {};
-    const sourceLabel = { credit: '积分接口', solo: '独立权限' };
+    const sourceLabel = { credit: '积分接口', solo: '独立权限接口', mini: '独立权限接口' };
     const nCredit = bySource.credit != null ? bySource.credit : bySource.tinyshare;
     const nMini = bySource.solo != null ? bySource.solo : (bySource.mini != null ? bySource.mini : bySource.minishare);
     const parts = [];
 
     const catalogCredit = summary.catalogCredit != null ? summary.catalogCredit : nCredit;
-    const creditLabel = catalogCredit >= 100 ? '100+' : String(catalogCredit || 0);
-    const samples = summary.creditDocSamples || [];
+    const creditDocCount = summary.creditDocCount != null ? summary.creditDocCount : catalogCredit;
+    const tsqCreditCount = summary.tsqCreditDocCount != null ? summary.tsqCreditDocCount : creditDocCount;
+    const creditLabel = String(creditDocCount || 0);
+    const creditGroups = summary.creditNavGroups || null;
+    const creditSections = summary.creditNavSections || [];
 
     parts.push(`<div class="section">
       <div class="ov-stats">
-        <div class="ov-stat"><b>${creditLabel}</b><span>积分接口</span></div>
-        <div class="ov-stat"><b>${nMini || 0}</b><span>独立权限</span></div>
+        <div class="ov-stat"><b>${creditDocCount}</b><span>积分文档页</span></div>
+        <div class="ov-stat"><b>${nMini || 0}</b><span>独立权限接口</span></div>
       </div>
     </div>`);
 
-    parts.push(`<div class="section">
-      <h3 class="section-title">积分接口（${creditLabel}）</h3>
-      <p class="hint">本站只保留 ${samples.length} 个调用示例页；更多积分接口按相同 HTTP 写法调用即可。</p>
-      <p class="ov-api-list">${samples.map((a) =>
-        `<a href="#${escapeHtml(a.id)}" title="${escapeHtml(a.title || '')}"><code>${escapeHtml(a.id)}</code></a>`,
-      ).join(' ')}</p>
-    </div>`);
+    if (creditGroups && Object.keys(creditGroups).length) {
+      const groupRows = [
+        ['接口总数', tsqCreditCount],
+        ...Object.entries(creditGroups),
+      ];
+      parts.push(`<div class="section">
+        <h3 class="section-title">积分接口 · 分类概况</h3>
+        <p class="hint">与左侧「积分接口」菜单分类一致；可逐接口查看请求参数与调用示例。</p>
+        <div class="overview-summary">${groupRows.map(([label, val]) =>
+          `<div class="overview-summary-item"><span>${escapeHtml(String(label))}</span><b>${escapeHtml(String(val))}</b></div>`,
+        ).join('')}</div>
+      </div>`);
+    }
+
+    if (creditSections.length) {
+      const creditTotal = creditSections.reduce((n, s) => n + (s.count || 0), 0);
+      parts.push(`<div class="section">
+        <h3 class="section-title">积分接口（${creditTotal}）</h3>
+        <p class="hint">分组与左侧「积分接口」菜单一致；每页含请求参数与 Python / HTTP 示例（不展示返回字段）。</p>
+        <table class="params-table">
+          <thead><tr><th>分组</th><th>接口数</th><th>接口</th></tr></thead>
+          <tbody>${creditSections.map((sec) => `<tr>
+              <td>${escapeHtml(sec.title)}</td>
+              <td>${sec.count || (sec.apis || []).length}</td>
+              <td class="ov-api-list">${(sec.apis || []).map((a) =>
+                `<a href="#${escapeHtml(a.id)}" title="${escapeHtml(a.name || '')}"><code>${escapeHtml(a.code || a.id)}</code></a>`,
+              ).join(' ')}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+      </div>`);
+    } else {
+      const samples = summary.creditDocSamples || [];
+      parts.push(`<div class="section">
+        <h3 class="section-title">积分接口（${creditLabel}）</h3>
+        <p class="hint">左侧「积分接口」菜单查看各接口文档。</p>
+        <p class="ov-api-list">${samples.map((a) =>
+          `<a href="#${escapeHtml(a.id)}" title="${escapeHtml(a.title || '')}"><code>${escapeHtml(a.id)}</code></a>`,
+        ).join(' ')}</p>
+      </div>`);
+    }
 
     const navSections = summary.miniNavSections || [];
     if (navSections.length) {
@@ -815,7 +847,9 @@
       if (api.returnExample) {
         parts.push(`<div class="section"><h3 class="section-title">返回示例</h3>${renderCodeBlock(withBase(api.returnExample))}</div>`);
       }
-      parts.push(renderReturnFieldsTable(api.returnFields));
+      if (!api.hideReturnFields) {
+        parts.push(renderReturnFieldsTable(api.returnFields));
+      }
       for (const sec of api.sections || []) {
         parts.push(`<div class="section"><h3 class="section-title">${escapeHtml(sec.title)}</h3>`);
         for (const p of sec.paragraphs || []) parts.push(`<p>${inline(p)}</p>`);
@@ -881,7 +915,9 @@
         ${renderCodeBlock(withBase(api.returnExample))}
       </div>`);
     }
-    parts.push(renderReturnFieldsTable(api.returnFields));
+    if (!api.hideReturnFields) {
+      parts.push(renderReturnFieldsTable(api.returnFields));
+    }
     for (const sec of api.sections || []) {
       parts.push(`<div class="section"><h3 class="section-title">${escapeHtml(sec.title)}</h3>`);
       for (const p of sec.paragraphs || []) parts.push(`<p>${inline(p)}</p>`);
@@ -895,10 +931,12 @@
       parts.push('</div>');
     }
 
-    parts.push(`<div class="section">
+    if (!api.hideReturnFields) {
+      parts.push(`<div class="section">
       <h3 class="section-title">返回结构</h3>
       <p class="hint">成功时 <code>code</code> 为 0，数据在 <code>data.fields</code> 与 <code>data.items</code> 中。</p>
     </div>`);
+    }
 
     return parts.join('');
   }
