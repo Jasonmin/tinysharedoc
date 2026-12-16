@@ -1734,10 +1734,13 @@
   function bindExampleTabs(root) {
     if (!root) return;
     root.querySelectorAll('[data-example-tabs]').forEach((wrap) => {
-      const tabs = wrap.querySelectorAll('.example-tab');
-      const panels = wrap.querySelectorAll('.example-tab-panel');
+      const bar = wrap.querySelector(':scope > .example-tabs-bar');
+      if (!bar) return;
+      const tabs = bar.querySelectorAll('.example-tab');
+      const panels = wrap.querySelectorAll(':scope > .example-tab-panel');
       tabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const tabId = btn.dataset.tab;
           tabs.forEach((t) => {
             const on = t === btn;
@@ -1752,7 +1755,10 @@
 
   function activateExampleTab(root, tabId) {
     if (!root || !tabId) return;
-    const btn = root.querySelector(`[data-example-tabs] .example-tab[data-tab="${tabId}"]`);
+    const guideWrap = root.querySelector('.guide-tabs-wrap > [data-example-tabs]');
+    const scope = guideWrap || root.querySelector('[data-example-tabs]');
+    if (!scope) return;
+    const btn = scope.querySelector(`:scope > .example-tabs-bar .example-tab[data-tab="${CSS.escape(tabId)}"]`);
     if (btn) btn.click();
   }
 
