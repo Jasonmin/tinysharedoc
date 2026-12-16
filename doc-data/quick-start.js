@@ -10,7 +10,7 @@ API_CONFIG.push({
     {
       title: '1. 两条产品线怎么选',
       paragraphs: [
-        'HTTP 调用使用 <code>POST /api</code> 或 <code>POST /api/{接口名}</code>（基址 <code>http://ts.mintree.site:9091</code>，见「HTTP 调用」）。授权范围见「有效期与权限查询」。',
+        'HTTP / HTTPS 调用使用 <code>POST /api</code> 或 <code>POST /api/{接口名}</code>（默认 HTTP 基址 <code>http://ts.mintree.site:9091</code>，见「调用说明」；<strong>HTTPS</strong> 需联系客服）。授权范围见「有效期与权限查询」。',
       ],
       table: {
         headers: ['产品线', '授权方式', '适用'],

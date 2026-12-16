@@ -11,6 +11,7 @@ API_CONFIG.push({
       title: '1. 统一入口',
       paragraphs: [
         '基址 <code>http://ts.mintree.site:9091</code>（下文 <code>${PUBLIC_BASE}</code> 即该地址）。',
+        '需要通过 <strong>HTTPS</strong> 方式调用，请联系客服获取专属接入地址；路径与 JSON 体与 HTTP 相同。',
         '<code>POST /api</code>：JSON 里写 <code>api_name</code>、<code>params</code> 与 <code>auth_code</code>。',
         '也可 <code>POST /api/{接口名}</code>：body 可省略 <code>api_name</code>，仍须带 <code>auth_code</code> 与 <code>params</code>。',
       ],

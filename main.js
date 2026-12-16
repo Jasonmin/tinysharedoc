@@ -40,6 +40,26 @@
     return String(text == null ? '' : text).replace(/\$\{PUBLIC_BASE\}/g, base);
   }
 
+  /** HTTPS 调用示例：公网基址由客服单独开通，示例仅替换为占位。 */
+  function renderHttpsCallTab(httpCode) {
+    const parts = [
+      '<p class="hint">需要通过 <strong>HTTPS</strong> 方式调用，请联系客服。</p>',
+      '<p class="hint">开通后将 HTTP 示例中的接入基址替换为客服提供的 HTTPS 地址；路径、请求方法与 JSON 体保持不变。</p>',
+    ];
+    const code = String(httpCode == null ? '' : httpCode).trim();
+    if (code) {
+      let sample = withBase(code);
+      const pub = (SITE_CONFIG.publicBase || '').replace(/\/$/, '');
+      if (pub && sample.includes(pub)) {
+        sample = sample.split(pub).join('https://<HTTPS基址>');
+      } else {
+        sample = sample.replace(/https?:\/\/[^\s"'\\]+/g, 'https://<HTTPS基址>');
+      }
+      parts.push(renderCodeBlock(sample));
+    }
+    return parts.join('');
+  }
+
   function apiById(id) {
     return API_CONFIG.find(a => a.id === id) || null;
   }
@@ -611,7 +631,7 @@
       ];
       parts.push(`<div class="section">
         <h3 class="section-title">积分接口 · 分类概况</h3>
-        <p class="hint">与左侧「积分接口」菜单分类一致；可逐接口查看请求参数与 Python / HTTP 调用示例。</p>
+        <p class="hint">与左侧「积分接口」菜单分类一致；可逐接口查看请求参数与 HTTP / HTTPS / Python 调用示例。</p>
         <div class="overview-summary">${groupRows.map(([label, val]) =>
           `<div class="overview-summary-item"><span>${escapeHtml(String(label))}</span><b>${escapeHtml(String(val))}</b></div>`,
         ).join('')}</div>
@@ -622,7 +642,7 @@
       const creditTotal = creditSections.reduce((n, s) => n + (s.count || 0), 0);
       parts.push(`<div class="section">
         <h3 class="section-title">积分接口（${creditTotal}）</h3>
-        <p class="hint">分组与左侧「积分接口」菜单一致；每页含请求参数与 Python / HTTP 示例（不展示返回字段）。</p>
+        <p class="hint">分组与左侧「积分接口」菜单一致；每页含请求参数与 HTTP / HTTPS / Python 示例（不展示返回字段）。</p>
         <table class="params-table">
           <thead><tr><th>分组</th><th>接口数</th><th>接口</th></tr></thead>
           <tbody>${creditSections.map((sec) => `<tr>
@@ -703,7 +723,14 @@
 
   function renderExampleCodeTabs(opts) {
     const items = [];
-    if (opts.httpHtml) items.push({ id: 'http', label: 'HTTP', html: opts.httpHtml });
+    if (opts.httpHtml) {
+      items.push({ id: 'http', label: 'HTTP', html: opts.httpHtml });
+      items.push({
+        id: 'https',
+        label: 'HTTPS',
+        html: opts.httpsHtml != null ? opts.httpsHtml : renderHttpsCallTab(opts.httpForHttps || ''),
+      });
+    }
     if (opts.python) items.push({ id: 'python', label: 'Python', html: renderCodeBlock(opts.python) });
     return renderTabGroup(items);
   }
@@ -724,7 +751,7 @@
         ? renderHttpPlaygroundInner(apiRef, httpEx, apiId)
         : renderCodeBlock(httpEx);
     }
-    return renderExampleCodeTabs({ python, httpHtml });
+    return renderExampleCodeTabs({ python, httpHtml, httpForHttps: httpEx });
   }
 
   function renderGuideSections(sections) {
@@ -748,6 +775,7 @@
         const tabHtml = renderExampleCodeTabs({
           python: sec.codePy || '',
           httpHtml: sec.codeHttp ? renderCodeBlock(sec.codeHttp) : '',
+          httpForHttps: sec.codeHttp || '',
         });
         if (tabHtml) parts.push(tabHtml);
       }

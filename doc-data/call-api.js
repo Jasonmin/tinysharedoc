@@ -4,7 +4,7 @@
 API_CONFIG.push({
   id: 'call-api',
   title: '调用说明',
-  description: '使用 tinyshare Python SDK 或 HTTP 直连调用积分接口与独立权限接口。',
+  description: '使用 tinyshare Python SDK，或通过 HTTP / HTTPS 直连调用积分接口与独立权限接口（HTTPS 需联系客服开通）。',
   guideOnly: true,
   guideTabs: [
     {
@@ -90,7 +90,7 @@ print(df)`,
           title: '5. 权限与试调',
           paragraphs: [
             '不确定可调哪些接口时，使用「有效期与权限查询」或 SDK 查询 <code>user</code>。',
-            '各接口详情页「调用示例」可切换 Python / HTTP；也可在「积分 / 独立权限 → 自定义调用」里试 <code>api_name</code>。',
+            '各接口详情页「调用示例」可切换 HTTP / HTTPS / Python；也可在「积分 / 独立权限 → 自定义调用」里试 <code>api_name</code>。',
           ],
           codePy: `df = pro.user()
 print(df)`,
@@ -106,6 +106,7 @@ print(df)`,
           title: '1. 统一入口',
           paragraphs: [
             '基址 <code>http://ts.mintree.site:9091</code>（下文 <code>${PUBLIC_BASE}</code> 即该地址）。',
+            '需要通过 <strong>HTTPS</strong> 方式调用，请联系客服获取专属接入地址；路径与 JSON 体与 HTTP 相同，可在各接口「调用示例」中切换 <strong>HTTPS</strong> 标签查看写法。',
             '<code>POST /api</code>：JSON 里写 <code>api_name</code>、<code>params</code> 与 <code>auth_code</code>。',
             '也可 <code>POST /api/{接口名}</code>：body 可省略 <code>api_name</code>，仍须带 <code>auth_code</code> 与 <code>params</code>。',
           ],
