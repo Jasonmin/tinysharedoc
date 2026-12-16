@@ -744,7 +744,7 @@
     const staticHttp = opts.staticHttp != null ? opts.staticHttp : isUserValidityPage(api);
     const usePlayground = !staticHttp && httpEx && (opts.playground != null
       ? opts.playground
-      : apiRef.source === 'solo');
+      : apiRef.source === 'solo' || apiRef.source === 'credit');
     let httpHtml = '';
     if (httpEx) {
       httpHtml = usePlayground
