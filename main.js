@@ -703,8 +703,8 @@
 
   function renderExampleCodeTabs(opts) {
     const items = [];
-    if (opts.python) items.push({ id: 'python', label: 'Python', html: renderCodeBlock(opts.python) });
     if (opts.httpHtml) items.push({ id: 'http', label: 'HTTP', html: opts.httpHtml });
+    if (opts.python) items.push({ id: 'python', label: 'Python', html: renderCodeBlock(opts.python) });
     return renderTabGroup(items);
   }
 
