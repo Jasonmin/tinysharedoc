@@ -2,9 +2,9 @@
  * 接口总览（由 scripts/gen-doc.js 生成，勿手工修改）
  */
 const OVERVIEW_SUMMARY = {
-  "total": 264,
+  "total": 263,
   "catalogCredit": 210,
-  "creditDocCount": 210,
+  "creditDocCount": 209,
   "tsqCreditDocCount": 179,
   "creditNavGroups": {
     "股票行情": 103,
@@ -976,7 +976,7 @@ const OVERVIEW_SUMMARY = {
     },
     {
       "title": "本站扩展",
-      "count": 31,
+      "count": 30,
       "apis": [
         {
           "id": "balancesheet_vip",
@@ -1002,11 +1002,6 @@ const OVERVIEW_SUMMARY = {
           "id": "ccass_hold_detail",
           "code": "ccass_hold_detail",
           "name": "沪深港通持股明细"
-        },
-        {
-          "id": "concept_detail",
-          "code": "concept_detail",
-          "name": "概念股成分"
         },
         {
           "id": "dividend",
@@ -1148,7 +1143,10 @@ const OVERVIEW_SUMMARY = {
     "rt_lof_k",
     "hk_daily_adj",
     "day_call",
-    "stk_mins_v2"
+    "rt_idx_k_v2"
+  ],
+  "credit_doc_excluded": [
+    "concept_detail"
   ],
   "miniNavSections": [
     {
@@ -1209,7 +1207,7 @@ const OVERVIEW_SUMMARY = {
         {
           "id": "rt_idx_k",
           "code": "rt_idx_k",
-          "name": "指数实时日线"
+          "name": "指数实时日线()"
         },
         {
           "id": "rt_idx_min",
@@ -1473,7 +1471,7 @@ const OVERVIEW_SUMMARY = {
   ],
   "byGroup": {
     "行情": 72,
-    "基础信息": 24,
+    "基础信息": 23,
     "资金": 41,
     "财务": 18,
     "基金": 12,

@@ -1112,11 +1112,6 @@ const NAV_STRUCTURE = [
             "subtitle": "沪深港通持股明细"
           },
           {
-            "id": "concept_detail",
-            "title": "concept_detail",
-            "subtitle": "概念股成分"
-          },
-          {
             "id": "dividend",
             "title": "dividend",
             "subtitle": "分红送股"
@@ -1315,7 +1310,7 @@ const NAV_STRUCTURE = [
           {
             "id": "rt_idx_k",
             "title": "rt_idx_k",
-            "subtitle": "指数实时日线"
+            "subtitle": "指数实时日线()"
           },
           {
             "id": "rt_idx_min",

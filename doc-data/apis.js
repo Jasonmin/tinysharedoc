@@ -59,10 +59,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -123,10 +123,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.weekly(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"weekly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.weekly(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"weekly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -182,10 +182,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.monthly(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -246,10 +246,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily_basic(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily_basic(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily_basic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -310,10 +310,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.adj_factor(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"adj_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.adj_factor(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"adj_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -374,10 +374,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_factor_pro(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -438,10 +438,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_weekly_monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_weekly_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_weekly_monthly(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_weekly_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -497,10 +497,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list_d(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list_d(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -556,10 +556,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily_info(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily_info\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.daily_info(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"daily_info\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -615,10 +615,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sz_daily_info(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sz_daily_info\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sz_daily_info(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sz_daily_info\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -674,10 +674,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bak_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bak_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bak_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bak_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -733,10 +733,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.block_trade(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"block_trade\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.block_trade(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"block_trade\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -792,10 +792,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_step(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_step\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_step(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_step\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -851,10 +851,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_limit(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_limit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_limit(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_limit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -910,10 +910,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.suspend_d(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"suspend_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.suspend_d(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"suspend_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -1014,10 +1014,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_auction(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_auction\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_auction(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_auction\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -1290,7 +1290,7 @@ API_CONFIG.push({
     "start_date": "20240101",
     "end_date": "20241231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.trade_cal(\n    exchange=\"SSE\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.trade_cal(\n    exchange=\"SSE\",\n    start_date=\"20261218\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"trade_cal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"exchange\":\"SSE\",\"start_date\":\"20240101\",\"end_date\":\"20241231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -1744,10 +1744,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -1799,10 +1799,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ccass_hold_detail(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ccass_hold_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ccass_hold_detail(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ccass_hold_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -1863,10 +1863,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_dc(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_dc(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -1922,10 +1922,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_hsgt(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_hsgt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_hsgt(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_hsgt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -1986,10 +1986,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2045,10 +2045,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_secs(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_secs\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_secs(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_secs\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2104,10 +2104,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_detail(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2163,10 +2163,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top_list(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top_list(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2222,10 +2222,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top_inst(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top_inst\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top_inst(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top_inst\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2281,10 +2281,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list_ths(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2340,10 +2340,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ggt_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ggt_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ggt_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ggt_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2399,10 +2399,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ggt_top10(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ggt_top10\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ggt_top10(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ggt_top10\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2458,10 +2458,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hsgt_top10(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hsgt_top10\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hsgt_top10(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hsgt_top10\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2507,10 +2507,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_holdertrade(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_holdertrade\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_holdertrade(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_holdertrade\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2556,10 +2556,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.share_float(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"share_float\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.share_float(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"share_float\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2607,7 +2607,7 @@ API_CONFIG.push({
   "exampleParams": {
     "end_date": "20260630"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.pledge_stat(\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.pledge_stat(\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"pledge_stat\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"end_date\":\"20260630\"}\n  }'",
   "hideReturnFields": true
 });
@@ -2654,10 +2654,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.pledge_detail(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"pledge_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.pledge_detail(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"pledge_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2703,10 +2703,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.repurchase(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"repurchase\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.repurchase(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"repurchase\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2763,10 +2763,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dividend(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dividend\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dividend(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dividend\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2812,10 +2812,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_holdernumber(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_holdernumber\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_holdernumber(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_holdernumber\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2861,10 +2861,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top10_holders(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top10_holders\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top10_holders(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top10_holders\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2910,10 +2910,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top10_floatholders(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top10_floatholders\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.top10_floatholders(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"top10_floatholders\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -2969,10 +2969,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_holding(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_holding\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_holding(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_holding\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3018,10 +3018,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_managers(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_managers\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_managers(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_managers\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3136,10 +3136,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stock_st(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stock_st\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stock_st(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stock_st\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3195,10 +3195,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sw_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sw_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sw_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sw_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3254,10 +3254,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3416,10 +3416,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cyq_perf(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cyq_perf\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cyq_perf(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cyq_perf\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3534,10 +3534,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_member(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_member(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3593,10 +3593,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3652,10 +3652,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_sh_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_sh_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_sh_cons(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_sh_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3711,10 +3711,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_sz_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_sz_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_sz_cons(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_sz_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -3770,10 +3770,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tdx_member(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tdx_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tdx_member(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tdx_member\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4144,10 +4144,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_audit(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_audit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_audit(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_audit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4193,10 +4193,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.forecast(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"forecast\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.forecast(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"forecast\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4242,10 +4242,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.disclosure_date(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"disclosure_date\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.disclosure_date(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"disclosure_date\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4301,10 +4301,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4352,7 +4352,7 @@ API_CONFIG.push({
   "exampleParams": {
     "nav_date": "20260828"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_nav(\n    nav_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_nav(\n    nav_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_nav\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"nav_date\":\"20260828\"}\n  }'",
   "hideReturnFields": true
 });
@@ -4409,10 +4409,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_share(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_share(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4468,10 +4468,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_adj(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_adj(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4517,10 +4517,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_portfolio(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_portfolio\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_portfolio(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_portfolio\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4581,10 +4581,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4640,10 +4640,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_weekly(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_weekly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_weekly(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_weekly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4699,10 +4699,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_monthly(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4812,10 +4812,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_weight(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_weight\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_weight(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_weight\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4871,10 +4871,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ci_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ci_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ci_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ci_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4930,10 +4930,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -4989,10 +4989,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_settle(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_settle\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_settle(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_settle\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5048,10 +5048,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.opt_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"opt_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.opt_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"opt_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5107,10 +5107,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_factor_pro(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5166,10 +5166,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5225,10 +5225,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.repo_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"repo_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.repo_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"repo_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5284,10 +5284,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fx_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fx_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fx_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fx_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5343,10 +5343,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sge_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sge_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.sge_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"sge_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5392,10 +5392,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.new_share(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"new_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.new_share(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"new_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5443,7 +5443,7 @@ API_CONFIG.push({
   "exampleParams": {
     "report_date": "20260828"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.report_rc(\n    report_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.report_rc(\n    report_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"report_rc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"report_date\":\"20260828\"}\n  }'",
   "hideReturnFields": true
 });
@@ -5490,10 +5490,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5539,10 +5539,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor_lpr(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor_lpr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor_lpr(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor_lpr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5588,10 +5588,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hibor(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hibor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hibor(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hibor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -5637,10 +5637,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.libor(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"libor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.libor(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"libor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6042,7 +6042,7 @@ API_CONFIG.push({
     "ts_code": "600000.SH",
     "end_date": "20251231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.balancesheet_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.balancesheet_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"balancesheet_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -6099,10 +6099,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bc_bestotcqt(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bc_bestotcqt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bc_bestotcqt(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bc_bestotcqt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6158,10 +6158,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bc_otcqt(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bc_otcqt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bc_otcqt(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bc_otcqt\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6217,10 +6217,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bond_blk(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bond_blk\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bond_blk(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bond_blk\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6276,10 +6276,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bond_blk_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bond_blk_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bond_blk_detail(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bond_blk_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6436,7 +6436,7 @@ API_CONFIG.push({
     "ts_code": "600000.SH",
     "end_date": "20251231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cashflow_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cashflow_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cashflow_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -6483,10 +6483,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_call(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_call\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_call(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_call\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6542,10 +6542,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_factor_pro(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6591,10 +6591,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_issue(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_issue\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_issue(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_issue\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6699,10 +6699,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_rate(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_rate\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_rate(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_rate\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6807,10 +6807,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_share(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cb_share(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cb_share\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6862,10 +6862,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ccass_hold(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ccass_hold\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ccass_hold(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ccass_hold\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -6960,10 +6960,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_schedule(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_schedule\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.cn_schedule(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cn_schedule\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7019,65 +7019,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.concept(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"concept\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
-  "hideReturnFields": true
-});
-
-API_CONFIG.push({
-  "id": "concept_detail",
-  "title": "概念股成分",
-  "subtitle": "concept_detail",
-  "source": "credit",
-  "sourceLabel": "积分接口",
-  "endpoint": "/api",
-  "method": "POST",
-  "tokenKey": "auth_code",
-  "apiName": "concept_detail",
-  "description": "概念股成分。积分接口，POST /api。对齐历史 valid-apis",
-  "meta": {
-    "group": "基础信息",
-    "dateField": "ann_date",
-    "codeField": "ts_code",
-    "keyFields": "ts_code, concept_name",
-    "account": "否",
-    "note": "对齐历史 valid-apis"
-  },
-  "params": [
-    {
-      "name": "ts_code",
-      "type": "string",
-      "desc": "可选。TS 代码，如 600000.SH；支持逗号分隔多个"
-    },
-    {
-      "name": "ann_date",
-      "type": "string",
-      "desc": "可选。公告日期，格式 YYYYMMDD"
-    },
-    {
-      "name": "limit",
-      "type": "int",
-      "desc": "可选。返回条数上限，超出按 max_limit 截断"
-    },
-    {
-      "name": "offset",
-      "type": "int",
-      "desc": "可选。跳过前 N 条，与 limit 配合分页"
-    },
-    {
-      "name": "fields",
-      "type": "string",
-      "desc": "可选。返回字段，逗号分隔；不传返回默认字段"
-    }
-  ],
-  "exampleParams": {
-    "ts_code": "600000.SH",
-    "ann_date": "20261211"
-  },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.concept_detail(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"concept_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.concept(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"concept\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7182,10 +7127,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_concept_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_concept_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_concept_cons(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_concept_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7241,10 +7186,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_hot(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_hot\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_hot(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_hot\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7300,10 +7245,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_index(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dc_index(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dc_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7349,10 +7294,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dividend_vip(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dividend_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.dividend_vip(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"dividend_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7398,10 +7343,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.eco_cal(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"eco_cal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.eco_cal(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"eco_cal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7506,10 +7451,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_share_size(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_share_size\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.etf_share_size(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"etf_share_size\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7566,10 +7511,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.express(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"express\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.express(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"express\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -7622,7 +7567,7 @@ API_CONFIG.push({
   "exampleParams": {
     "end_date": "20260630"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.express_vip(\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.express_vip(\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"express_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"end_date\":\"20260630\"}\n  }'",
   "hideReturnFields": true
 });
@@ -7682,7 +7627,7 @@ API_CONFIG.push({
     "ts_code": "600000.SH",
     "end_date": "20251231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_audit_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_audit_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_audit_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -7742,7 +7687,7 @@ API_CONFIG.push({
     "ts_code": "600000.SH",
     "end_date": "20251231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_indicator_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_indicator_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_indicator_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -7797,7 +7742,7 @@ API_CONFIG.push({
     "ts_code": "600000.SH",
     "end_date": "20251231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_mainbz_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fina_mainbz_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fina_mainbz_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -7857,7 +7802,7 @@ API_CONFIG.push({
     "ts_code": "600000.SH",
     "end_date": "20251231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.forecast_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.forecast_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"forecast_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -7914,10 +7859,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ft_limit(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ft_limit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ft_limit(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ft_limit\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8012,10 +7957,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_div(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_div\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_div(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_div\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8116,10 +8061,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_sales_ratio(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_sales_ratio\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_sales_ratio(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_sales_ratio\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8171,10 +8116,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_sales_vol(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_sales_vol\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fund_sales_vol(\n    ts_code=\"600000.SH\",\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fund_sales_vol\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8231,10 +8176,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_daily_adj(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_daily_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_daily_adj(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_daily_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8290,10 +8235,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_index_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_index_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_index_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8398,10 +8343,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_weekly_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_weekly_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_weekly_detail(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_weekly_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8457,10 +8402,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_weekly_monthly(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_weekly_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_weekly_monthly(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_weekly_monthly\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8516,10 +8461,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_wsr(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_wsr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.fut_wsr(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"fut_wsr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8669,10 +8614,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.gz_index(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"gz_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.gz_index(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"gz_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8777,10 +8722,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hk_hold(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_hold\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hk_hold(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_hold\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8885,10 +8830,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hm_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hm_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.hm_detail(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hm_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -8983,10 +8928,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.idx_anns(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"idx_anns\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.idx_anns(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"idx_anns\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9042,10 +8987,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.idx_factor_pro(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"idx_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.idx_factor_pro(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"idx_factor_pro\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9104,7 +9049,7 @@ API_CONFIG.push({
     "ts_code": "600000.SH",
     "end_date": "20251231"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.income_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261211\",\n)\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.income_vip(\n    ts_code=\"600000.SH\",\n    end_date=\"20261218\",\n)\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"income_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"end_date\":\"20251231\"}\n  }'",
   "hideReturnFields": true
 });
@@ -9157,10 +9102,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily_vip(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_daily_vip(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_daily_vip\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9216,10 +9161,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_dailybasic(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_dailybasic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.index_dailybasic(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"index_dailybasic\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9422,10 +9367,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.kpl_concept_cons(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"kpl_concept_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.kpl_concept_cons(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"kpl_concept_cons\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9481,10 +9426,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.kpl_list(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"kpl_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.kpl_list(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"kpl_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9540,10 +9485,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_cpt_list(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_cpt_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_cpt_list(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_cpt_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9595,10 +9540,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.limit_list(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"limit_list\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9650,10 +9595,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_target(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_target\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.margin_target(\n    ts_code=\"600000.SH\",\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"margin_target\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9709,10 +9654,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.mkt_idx_bmk(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"mkt_idx_bmk\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.mkt_idx_bmk(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"mkt_idx_bmk\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9768,10 +9713,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_cnt_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_cnt_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_cnt_ths(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_cnt_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9827,10 +9772,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ind_dc(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ind_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ind_dc(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ind_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9886,10 +9831,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ind_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ind_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ind_ths(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ind_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -9945,10 +9890,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_mkt_dc(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_mkt_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_mkt_dc(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_mkt_dc\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10004,10 +9949,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ths(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.moneyflow_ths(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"moneyflow_ths\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10102,10 +10047,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor_quote(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor_quote\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.shibor_quote(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"shibor_quote\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10161,10 +10106,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_len(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_len\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_len(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_len\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10220,10 +10165,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_len_mm(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_len_mm\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_len_mm(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_len_mm\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10279,10 +10224,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_sec(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_sec\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_sec(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_sec\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10338,10 +10283,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_sec_detail(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_sec_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.slb_sec_detail(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"slb_sec_detail\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10397,10 +10342,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.st(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"st\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.st(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"st\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10501,10 +10446,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_account_old(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_account_old\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_account_old(\n    ts_code=\"600000.SH\",\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_account_old\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10560,10 +10505,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_ah_comparison(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_ah_comparison\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_ah_comparison(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_ah_comparison\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10609,10 +10554,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_alert(\n    ann_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_alert\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_alert(\n    ann_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_alert\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10668,10 +10613,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_factor(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_factor(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_factor\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10727,10 +10672,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_high_shock(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_high_shock\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_high_shock(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_high_shock\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10786,10 +10731,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_nineturn(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_nineturn\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_nineturn(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_nineturn\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10845,10 +10790,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_shock(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_shock\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_shock(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_shock\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10904,10 +10849,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_surv(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_surv\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_surv(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_surv\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -10963,10 +10908,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_week_month_adj(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_week_month_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_week_month_adj(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_week_month_adj\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11061,10 +11006,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.suspend(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"suspend\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.suspend(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"suspend\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11120,10 +11065,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tdx_daily(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tdx_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.tdx_daily(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"tdx_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11228,10 +11173,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_hot(\n    trade_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_hot\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.ths_hot(\n    trade_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"ths_hot\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11442,10 +11387,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tbr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tbr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tbr(\n    ts_code=\"600000.SH\",\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tbr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11497,10 +11442,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tltr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tltr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tltr(\n    ts_code=\"600000.SH\",\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tltr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11552,10 +11497,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "cal_date": "20261211"
+    "cal_date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tradecal(\n    ts_code=\"600000.SH\",\n    cal_date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tradecal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"cal_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tradecal(\n    ts_code=\"600000.SH\",\n    cal_date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tradecal\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"cal_date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11607,10 +11552,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_trltr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_trltr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_trltr(\n    ts_code=\"600000.SH\",\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_trltr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11662,10 +11607,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_trycr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_trycr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_trycr(\n    ts_code=\"600000.SH\",\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_trycr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11717,10 +11662,10 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "600000.SH",
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tycr(\n    ts_code=\"600000.SH\",\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tycr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.us_tycr(\n    ts_code=\"600000.SH\",\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_tycr\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"600000.SH\",\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -11766,10 +11711,10 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.wz_index(\n    date=\"20261211\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"wz_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.wz_index(\n    date=\"20261218\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"wz_index\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
   "hideReturnFields": true
 });
 
@@ -12135,7 +12080,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
   "defaultFields": [
     "ts_code",
@@ -12151,8 +12096,8 @@ API_CONFIG.push({
     "seq",
     "trade_date"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261211'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bid_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261218'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"bid_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -12216,7 +12161,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "        ts_code  name  pre_close  bid_price  pct_chg   vol   amount  unmatched_vol  unmatched_amt  trend  seq trade_date\n0     000001.SZ  平安银行      10.50      10.46    -0.38  5586  5843000             90          94140     -1    0   20260707\n1     000002.SZ   万科A       3.07       3.06    -0.33  5072  1552000            774         236844     -1    0   20260707",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261211'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.bid_daily(\n    trade_date='20261218'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -12232,7 +12177,7 @@ API_CONFIG.push({
   "description": "获取指数实时日线/行情数据",
   "meta": {
     "group": "实时",
-    "dateField": "date",
+    "dateField": "trade_date",
     "codeField": "ts_code",
     "keyFields": "ts_code",
     "account": "否",
@@ -12250,7 +12195,6 @@ API_CONFIG.push({
   },
   "defaultFields": [
     "ts_code",
-    "name",
     "pre_close",
     "high",
     "open",
@@ -12260,8 +12204,6 @@ API_CONFIG.push({
     "amount",
     "change",
     "pct_chg",
-    "vr",
-    "turnover",
     "date"
   ],
   "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 指数实时行情\ndf = pro.rt_idx_k(\n    ts_code='*'\n)\nprint(df)",
@@ -12271,11 +12213,6 @@ API_CONFIG.push({
       "name": "ts_code",
       "type": "string",
       "desc": "指数代码"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "desc": "指数名称"
     },
     {
       "name": "pre_close",
@@ -12323,17 +12260,12 @@ API_CONFIG.push({
       "desc": "涨跌幅(%)"
     },
     {
-      "name": "vr",
-      "type": "float",
-      "desc": "量比"
-    },
-    {
-      "name": "turnover",
-      "type": "float",
-      "desc": "换手率(%)"
+      "name": "date",
+      "type": "string",
+      "desc": "数据时间（含日期与时分秒）"
     }
   ],
-  "returnExample": "   ts_code      name  pre_close     high     open      low    close          vol         amount  change  pct_chg    vr  turnover\n0  000001.SH      上证指数    4146.63  4166.23  4128.90  4128.36  4162.88  68204764600  1072367831610   16.25     0.39  1.15      1.42\n1  000002.SH      Ａ股指数    4348.05  4368.63  4329.42  4328.87  4365.11  68157414700  1071873122502   17.06     0.39  1.15      1.42\n2  000003.SH      Ｂ股指数     268.75   269.67   268.52   268.15   269.39     42528600      249342878    0.64     0.24  1.50      0.29\n3  000004.SH      工业指数    3965.30  3985.81  3939.81  3939.00  3983.98  44437271200   868794127043   18.68     0.47  1.15      2.18",
+  "returnExample": "   ts_code  pre_close      high      open       low     close        vol        amount  change  pct_chg                 date\n0    000001.SH   3622.139  3633.414  3627.656  3613.402  3619.036  298252416  486815990000  -3.103  -0.0857  2026-12-17 13:47:00\n1    000002.SH   3797.972  3809.752  3803.747  3788.729  3794.644  297966784  486179504000  -3.328  -0.0876  2026-12-17 13:47:00\n2    000003.SH    267.565   270.166   269.162   268.457   269.012     133934      90343200   1.447   0.5408  2026-12-17 13:47:00\n3    000004.SH   3236.458  3259.412  3247.593  3233.087  3240.653  187670784  396829000000   4.195   0.1296  2026-12-17 13:47:00",
   "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 指数实时行情\ndf = pro.rt_idx_k(\n    ts_code='*'\n)\nprint(df)"
 });
 
@@ -14045,7 +13977,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "00001.HK",
-    "date": "20261211",
+    "date": "20261218",
     "limit": 5
   },
   "defaultFields": [
@@ -14059,8 +13991,8 @@ API_CONFIG.push({
     "amount",
     "preClose"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_hk_k(\n    ts_code=\"00001.HK\",\n    date=\"20261211\",\n    limit=\"5\",\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"date\":\"20261211\",\"limit\":5}\n  }'"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.rt_hk_k(\n    ts_code=\"00001.HK\",\n    date=\"20261218\",\n    limit=\"5\",\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"rt_hk_k\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"date\":\"20261218\",\"limit\":5}\n  }'"
 });
 
 API_CONFIG.push({
@@ -14106,7 +14038,7 @@ API_CONFIG.push({
   ],
   "exampleParams": {
     "ts_code": "00001.HK",
-    "trade_date": "20261211",
+    "trade_date": "20261218",
     "limit": 5
   },
   "defaultFields": [
@@ -14122,8 +14054,8 @@ API_CONFIG.push({
     "vol",
     "amount"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261211\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261211\",\n    end_date=\"20261211\"\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"trade_date\":\"20261211\",\"limit\":5}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261218\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261218\",\n    end_date=\"20261218\"\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"hk_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"00001.HK\",\"trade_date\":\"20261218\",\"limit\":5}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -14182,7 +14114,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "     ts_code  trade_date   open     high      low    close  pre_close  change  pct_change        vol        amount\n0    00001.HK   20260617  48.55    49.55   48.550   49.500    48.550   0.950     1.9567  111373865  5.489237e+09\n1    00002.HK   20260617  65.40    65.85   65.250   65.700    65.400   0.300     0.4587   15234567  1.000123e+09\n2    00003.HK   20260617   6.12     6.18    6.110    6.150     6.120   0.030     0.4902    8234567  5.064289e+07",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261211\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261211\",\n    end_date=\"20261211\"\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日全市场）\ndf = pro.hk_daily(\n    trade_date=\"20261218\"\n)\nprint(df)\n\n# 调用示例 - 按股票代码 + 日期区间（单股）\ndf = pro.hk_daily(\n    ts_code=\"00001.HK\",\n    start_date=\"20261218\",\n    end_date=\"20261218\"\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -14242,7 +14174,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211",
+    "trade_date": "20261218",
     "limit": 5000,
     "offset": 0
   },
@@ -14260,8 +14192,8 @@ API_CONFIG.push({
     "transactions",
     "timestamp_ms"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261211',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261211\", end_date=\"20261211\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\",\"limit\":5000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261218',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261218\", end_date=\"20261218\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_daily\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\",\"limit\":5000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -14330,7 +14262,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "     ts_code trade_date     open     high       low   close  pre_close  adj_factor       vol      vwap  transactions   timestamp_ms\n0       AAPL   20260831  319.600  321.235  312.8000  316.85     319.70           1  41254526  316.2301        847267  1788206400000\n1       AAPL   20260828  316.845  322.370  315.4504  319.70     314.58           1  38649399  319.5134        760062  1787947200000\n2       AAPL   20260827  310.545  315.400  309.4001  314.58     313.45           1  32419234  313.5291        716529  1787860800000",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261211',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261211\", end_date=\"20261211\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - 按交易日（单日可分页，单次最多 5000 条）\ndf = pro.us_daily(\n    trade_date='20261218',\n    limit=5000,\n    offset=0\n)\n\n# 或按股票代码 + 日期区间\ndf = pro.us_daily(\n    ts_code=\"AAPL\", start_date=\"20261218\", end_date=\"20261218\"\n)\n\n# 前复权收盘价 = 不复权收盘价 × adj_factor\ndf[\"close_adj\"] = df[\"close\"] * df[\"adj_factor\"]\n\n# 成交额可由 vol × vwap 估算（与 VWAP 口径一致）\ndf[\"amount\"] = df[\"vol\"] * df[\"vwap\"]\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -14417,7 +14349,7 @@ API_CONFIG.push({
     "distribution_type",
     "dividend_factor"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261211\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261218\",\n    end_date=\"20261218\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261218\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261218\",\n    end_date=\"20261218\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"us_dividends\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ts_code\":\"AAPL\",\"start_date\":\"20240101\",\"end_date\":\"20251231\"}\n  }'",
   "returnFields": [
     {
@@ -14477,7 +14409,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code ex_dividend_date  cash_amount  split_adjusted_cash_amount currency declaration_date record_date   pay_date  frequency distribution_type  dividend_factor\n0    AAPL         20250815         0.26                      0.26      USD         20250731    20250818   20250814          4           recurring           0.997412\n1    AAPL         20250515         0.26                      0.26      USD         20250501    20250515   20250515          4           recurring           0.997412\n2    AAPL         20250214         0.25                      0.25      USD         20250130    20250218   20250213          4           recurring           0.997510",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261211\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261211\",\n    end_date=\"20261211\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 按股票 + 除息日区间\ndf = pro.us_dividends(\n    ts_code=\"AAPL\",\n    start_date=\"20261218\",\n    end_date=\"20261218\",\n)\n\n# 按除息日（trade_date 与 ex_dividend_date 等价，均按除息日过滤）\ndf = pro.us_dividends(trade_date=\"20261218\")\n\n# 仅常规分红\ndf = pro.us_dividends(\n    ts_code=\"MSFT\",\n    start_date=\"20261218\",\n    end_date=\"20261218\",\n    distribution_type=\"recurring\",\n)\n\n# 对历史价 D 做现金分红调整：连乘除息日严格晚于 D 的全部 dividend_factor\n# factors = df.loc[df[\"ex_dividend_date\"] > \"20240101\", \"dividend_factor\"]\n# adj = factors.prod() if len(factors) else 1.0\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -16244,16 +16176,16 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "date": "20261211"
+    "date": "20261218"
   },
   "defaultFields": [
     "date",
     "title",
     "content"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261211'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cctv_news\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261211\"}\n  }'",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261211'\n)\nprint(df)"
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261218'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"cctv_news\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"date\":\"20261218\"}\n  }'",
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\n# 调用示例 - CCTV 新闻\ndf = pro.cctv_news(\n    date='20261218'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -16308,7 +16240,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "ann_date": "20261211"
+    "ann_date": "20261218"
   },
   "defaultFields": [
     "ann_date",
@@ -16317,8 +16249,8 @@ API_CONFIG.push({
     "title",
     "url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261211', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"anns_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261218', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261218', end_date='20261218')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"anns_d\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"ann_date\":\"20261218\"}\n  }'",
   "returnFields": [
     {
       "name": "ann_date",
@@ -16347,7 +16279,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "      ann_date    ts_code  name                        title                                                url\n0     20260331  920505.BJ  九菱科技                  2025年年度报告摘要  https://s....\n1     20260331  002024.SZ  ST易购                    2025年年度报告  https://s....\n2     20260331  002024.SZ  ST易购                  2025年年度报告摘要  https://s....\n3     20260331  300750.SZ  宁德时代              H股公告（董事会会议召开日期）  https://s....",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261211', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按公告日（全市场某日）\ndf = pro.anns_d(ann_date='20261218', limit=2000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.anns_d(ts_code='600519.SH', start_date='20261218', end_date='20261218')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -16412,7 +16344,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
   "defaultFields": [
     "trade_date",
@@ -16425,8 +16357,8 @@ API_CONFIG.push({
     "ind_name",
     "url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261211')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261211', end_date='20261211')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261211',\n    end_date='20261211',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"research_report\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261218')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261218', end_date='20261218')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261218',\n    end_date='20261218',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"research_report\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "returnFields": [
     {
       "name": "trade_date",
@@ -16480,7 +16412,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  trade_date                                       title report_type  ...   inst_csname ind_name                                                url\n0   20260516                        北京市稀缺算力资源，北京数据集团控股赋能        个股研报  ...          中邮证券    IT服务Ⅱ  https://pdf.dfcfw.com/pdf/H3_AP202605151822359...\n1   20260516                                   科技行情结束了吗？        宏观研究  ...          华金证券      NaN  https://pdf.dfcfw.com/pdf/H3_AP202605161822376...",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261211')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261211', end_date='20261211')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261211',\n    end_date='20261211',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按研报日期（某日全市场）\ndf = pro.research_report(trade_date='20261218')\n\n# 按股票代码 + 起止日期\ndf = pro.research_report(ts_code='600519.SH', start_date='20261218', end_date='20261218')\n\n# 含研报摘要（默认不返回 abstr，需通过 fields 指定）\ndf = pro.research_report(\n    ts_code='600519.SH',\n    start_date='20261218',\n    end_date='20261218',\n    fields='trade_date,title,abstr,url'\n)\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -16888,7 +16820,7 @@ API_CONFIG.push({
   "description": "获取带标的（tickers）、关键词（keywords）及情绪分析（insights）的英文新闻。默认返回北京时间 datetime；可按 ticker、sentiment 筛选。单次最多返回 400 条",
   "meta": {
     "group": "资讯",
-    "dateField": "datetime",
+    "dateField": "published_utc",
     "codeField": "-",
     "keyFields": "datetime, title",
     "account": "否",
@@ -17145,7 +17077,7 @@ API_CONFIG.push({
     "url",
     "pdf_url"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261211', end_date='20261211')\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261218', end_date='20261218')\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"monetary_policy\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"start_date\":\"20240101\",\"end_date\":\"20260630\"}\n  }'",
   "returnFields": [
     {
@@ -17175,7 +17107,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "    pub_date                                              title                                                url                                            pdf_url\n0  20250213                            2024年第四季度中国货币政策执行报告  https://www.pbc.gov.cn/...  https://www.pbc.gov.cn/.../2025021315525735121.pdf\n1  20241108                            2024年第三季度中国货币政策执行报告  https://www.pbc.gov.cn/...  https://www.pbc.gov.cn/.../2024110815525735121.pdf",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261211', end_date='20261211')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\ndf = pro.monetary_policy(start_date='20261218', end_date='20261218')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -17240,7 +17172,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211",
+    "trade_date": "20261218",
     "limit": 1000,
     "offset": 0
   },
@@ -17252,8 +17184,8 @@ API_CONFIG.push({
     "a",
     "pub_time"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sh\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\",\"limit\":1000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261218', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261218', end_date='20261218')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261218', end_date='20261218')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261218', end_date='20261218')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sh\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\",\"limit\":1000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -17287,7 +17219,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code   name trade_date                                                  q                                                  a \n0  600509.SH 天富能源   20260512  请问董秘贵公司供应云计算基地电力有多大规模了，公司有计划自己做云计算吗这样不是更好的切合公司...  投资者您好，公司暂无相关计划，目前公司大数据服务相关的供电客户包括新疆泽峰云谷智算科技有限公...   \n1  600704.SH 物产中大   20260512              公司旗下元通电缆是否已参与浙江1000千伏特高压交流环网工程的投标或供货？  截至目前，公司旗下元通电缆暂未参与浙江1000千伏特高压交流环网工程的投标或供货。感谢您的关...   ",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261211', end_date='20261211')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sh(trade_date='20261218', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sh(ts_code='600000.SH', start_date='20261218', end_date='20261218')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sh(q='回购', start_date='20261218', end_date='20261218')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sh(a='分红', ts_code='600519.SH', start_date='20261218', end_date='20261218')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -17352,7 +17284,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211",
+    "trade_date": "20261218",
     "limit": 1000,
     "offset": 0
   },
@@ -17365,8 +17297,8 @@ API_CONFIG.push({
     "pub_time",
     "industry"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261211', end_date='20261211')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sz\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\",\"limit\":1000,\"offset\":0}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261218', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261218', end_date='20261218')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261218', end_date='20261218')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261218', end_date='20261218')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"irm_qa_sz\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\",\"limit\":1000,\"offset\":0}\n  }'",
   "returnFields": [
     {
       "name": "ts_code",
@@ -17405,7 +17337,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  ts_code    name trade_date                                                  q                                                  a             pub_time industry\n0  002916.SZ  深南电路   20260512  您好，贵司在近期的调研以及2025年的年报中均提到“FC-BGA 类封装基板已实现 22 层...  尊敬的投资者，您好。公司广州封装基板项目分两期建设，该项目一期已于2023年10月下旬连线，...  2026-05-12 20:27:39      制造业\n1  300857.SZ  协创数据   20260512                              公司深耕存储产品包括消费级和企业级两大类吗  您好，公司深耕存储产品领域，产品覆盖消费级和企业级两大类，具体情况您可参考公司定期报告和相关...  2026-05-12 20:21:40      制造业",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261211', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261211', end_date='20261211')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261211', end_date='20261211')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261211', end_date='20261211')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按交易日（全市场某日）\ndf = pro.irm_qa_sz(trade_date='20261218', limit=1000, offset=0)\n\n# 按股票代码 + 起止日期\ndf = pro.irm_qa_sz(ts_code='002916.SZ', start_date='20261218', end_date='20261218')\n\n# 按提问关键字搜索（须带起止日期，跨度不超过 1 年）\ndf = pro.irm_qa_sz(q='回购', start_date='20261218', end_date='20261218')\n\n# 按回复关键字搜索；可与 ts_code 组合\ndf = pro.irm_qa_sz(a='分红', ts_code='002916.SZ', start_date='20261218', end_date='20261218')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -17481,7 +17413,7 @@ API_CONFIG.push({
     "curve_term",
     "yield"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261211',\n    end_date='20261211'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261211')\nprint(df)",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261218',\n    end_date='20261218'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261218')\nprint(df)",
   "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"yc_cb\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"start_date\":\"20260701\",\"end_date\":\"20260707\"}\n  }'",
   "returnFields": [
     {
@@ -17516,7 +17448,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "   trade_date  ts_code curve_name curve_type  curve_term   yield\n0   20260302  1001.CB  中债国债收益率曲线          0        0.25  1.2900\n1   20260302  1001.CB  中债国债收益率曲线          0        0.50  1.2830\n2   20260302  1001.CB  中债国债收益率曲线          0        1.00  1.3093\n3   20260302  1001.CB  中债国债收益率曲线          0        3.00  1.3727\n4   20260302  1001.CB  中债国债收益率曲线          0        5.00  1.5379\n5   20260302  1001.CB  中债国债收益率曲线          0        7.00  1.6589\n6   20260302  1001.CB  中债国债收益率曲线          0       10.00  1.7761\n7   20260302  1001.CB  中债国债收益率曲线          0       30.00  2.2696",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261211',\n    end_date='20261211'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261211')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\npro = pro\n\n# 按日期区间\ndf = pro.yc_cb(\n    start_date='20261218',\n    end_date='20261218'\n)\nprint(df)\n\n# 按交易日（单日）\ndf = pro.yc_cb(trade_date='20261218')\nprint(df)"
 });
 
 API_CONFIG.push({
@@ -17576,7 +17508,7 @@ API_CONFIG.push({
     }
   ],
   "exampleParams": {
-    "trade_date": "20261211"
+    "trade_date": "20261218"
   },
   "defaultFields": [
     "trade_date",
@@ -17588,8 +17520,8 @@ API_CONFIG.push({
     "float_mv",
     "pre_close"
   ],
-  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261211')\nprint(df)",
-  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_premarket\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261211\"}\n  }'",
+  "code": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261218')\nprint(df)",
+  "httpCode": "curl -s -X POST \"${PUBLIC_BASE}/api\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"api_name\": \"stk_premarket\",\n    \"auth_code\": \"your_token\",\n    \"params\": {\"trade_date\":\"20261218\"}\n  }'",
   "returnFields": [
     {
       "name": "trade_date",
@@ -17633,7 +17565,7 @@ API_CONFIG.push({
     }
   ],
   "returnExample": "  trade_date    ts_code        name  total_share   float_share      total_mv       float_mv  pre_close\n0   20260522  000001.SZ      平安银行  19405918198  19405685028  2.076433e+11  2.076399e+11      10.77",
-  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261211')\nprint(df)"
+  "codePy": "import tinyshare as ts\n\nts.set_token(\"your_token\")\npro = ts.pro_api()\n\ndf = pro.stk_premarket(trade_date='20261218')\nprint(df)"
 });
 
 API_CONFIG.push({
