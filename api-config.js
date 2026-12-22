@@ -1187,11 +1187,6 @@ const NAV_STRUCTURE = [
             "subtitle": "股票开户数据（旧）"
           },
           {
-            "id": "stk_auction",
-            "title": "stk_auction",
-            "subtitle": "每日集合竞价"
-          },
-          {
             "id": "tmt_twincome",
             "title": "tmt_twincome",
             "subtitle": "台湾电子产业月营收"

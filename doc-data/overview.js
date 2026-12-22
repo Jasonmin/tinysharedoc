@@ -2,9 +2,9 @@
  * 接口总览（由 scripts/gen-doc.js 生成，勿手工修改）
  */
 const OVERVIEW_SUMMARY = {
-  "total": 263,
+  "total": 262,
   "catalogCredit": 210,
-  "creditDocCount": 209,
+  "creditDocCount": 208,
   "tsqCreditDocCount": 179,
   "creditNavGroups": {
     "股票行情": 103,
@@ -976,7 +976,7 @@ const OVERVIEW_SUMMARY = {
     },
     {
       "title": "本站扩展",
-      "count": 30,
+      "count": 29,
       "apis": [
         {
           "id": "balancesheet_vip",
@@ -1079,11 +1079,6 @@ const OVERVIEW_SUMMARY = {
           "name": "股票开户数据（旧）"
         },
         {
-          "id": "stk_auction",
-          "code": "stk_auction",
-          "name": "每日集合竞价"
-        },
-        {
           "id": "tmt_twincome",
           "code": "tmt_twincome",
           "name": "台湾电子产业月营收"
@@ -1146,7 +1141,8 @@ const OVERVIEW_SUMMARY = {
     "rt_idx_k_v2"
   ],
   "credit_doc_excluded": [
-    "concept_detail"
+    "concept_detail",
+    "stk_auction"
   ],
   "miniNavSections": [
     {
@@ -1470,7 +1466,7 @@ const OVERVIEW_SUMMARY = {
     }
   ],
   "byGroup": {
-    "行情": 72,
+    "行情": 71,
     "基础信息": 23,
     "资金": 41,
     "财务": 18,
