@@ -2,7 +2,7 @@
  * 接口总览（由 scripts/gen-doc.js 生成，勿手工修改）
  */
 const OVERVIEW_SUMMARY = {
-  "total": 262,
+  "total": 263,
   "catalogCredit": 210,
   "creditDocCount": 208,
   "tsqCreditDocCount": 179,
@@ -1128,7 +1128,7 @@ const OVERVIEW_SUMMARY = {
   ],
   "bySource": {
     "credit": 210,
-    "solo": 54
+    "solo": 55
   },
   "overlap_credit_hidden": [],
   "mini_doc_excluded": [
@@ -1475,12 +1475,12 @@ const OVERVIEW_SUMMARY = {
     "宏观": 23,
     "其他": 12,
     "港美股": 12,
-    "实时": 25,
+    "实时": 26,
     "资讯": 14
   },
   "bySourceGroup": {
     "solo": {
-      "实时": 25,
+      "实时": 26,
       "港美股": 8,
       "基础信息": 6,
       "资讯": 14,

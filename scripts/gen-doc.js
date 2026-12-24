@@ -30,7 +30,7 @@ if (extra.includes('--check')) {
 /** 将 ttshare-doc 生成物拷入本仓并替换品牌与 pip 源。 */
 function adaptTtshareToTinyshare(text) {
   return text
-    .replace(/import ttshare as ts/g, 'import tinyshare as ts')
+    .replace(/import ttshare as (ts|tt)\b/g, 'import tinyshare as $1')
     .replace(/https:\/\/ttsharedoc\.pages\.dev\//g, 'https://tinysharedoc.pages.dev/');
 }
 
