@@ -90,9 +90,10 @@ code {
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   font-weight: 700;
   margin: 0;
+  line-height: 1.35;
 }
 
 .logo-desc {
